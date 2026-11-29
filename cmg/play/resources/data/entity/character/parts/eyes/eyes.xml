@@ -1,0 +1,23 @@
+<part ignoreTimelines="true" >
+  <id>eyes</id>
+  <type>eyes</type>
+  <retrieveColors>
+	<part id="skinColor"/>
+  </retrieveColors>
+  <colors>
+	  <color id="skinColor"/>
+  </colors>
+  <colorables>
+	  <colorable id="skinColor">
+		  <clip instanceName="lids.lid1"/>
+		  <clip instanceName="lids.lid2"/>
+	  </colorable>
+	  <colorable id="skinColor" darken=".5">
+		  <clip instanceName="outlines"/>
+		  <clip instanceName="lidLineStatic"/>
+	  </colorable>
+  </colorables>
+  <components>
+	<component class="game.components.entity.character.part.eye.Eyes"></component>
+  </components>
+</part>

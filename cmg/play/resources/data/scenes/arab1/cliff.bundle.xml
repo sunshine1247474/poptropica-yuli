@@ -1,0 +1,217 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	
+	<hit color="0xff0099" id="camelWall">
+		<component type="wall"/>
+	</hit>
+	
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	
+	<hit color="0xffff00" id="climb">
+		<component type="climb"/>
+	</hit>
+	
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platformRebound">
+			<bounce>0</bounce>
+		</component>
+		<component type="platform"/>
+	</hit>
+	<hit color="0x009900" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>	
+	
+	
+	<hit color="0x00cc00" id="slide" platform="true">
+		<component type="platform">
+ 			<friction>
+				<x>-20</x>
+				<y>-20</y>
+			</friction> 
+		</component>
+		<component type="mover">
+			<acceleration>
+				<x>-2000</x>
+				<y>2000</y>
+			</acceleration>
+			<stickToPlatforms>false</stickToPlatforms>
+		</component>
+	</hit>
+	
+	<hit id="bones">
+		<component type="hazard">
+ 			<visible></visible>
+			<knockBackVelocity>
+				<x>400</x>
+				<y>500</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+	
+	<hit id="scorpHazard0">
+		<component type="hazard">
+ 			<visible>scorpion0</visible>
+			<knockBackVelocity>
+				<x>300</x>
+				<y>600</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+	<hit id="scorpHazard1">
+		<component type="hazard">
+ 			<visible>scorpion1</visible>
+			<knockBackVelocity>
+				<x>300</x>
+				<y>600</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+	<hit id="scorpHazard2">
+		<component type="hazard">
+ 			<visible></visible>
+			<knockBackVelocity>
+				<x>300</x>
+				<y>600</y>
+			</knockBackVelocity>
+		</component>
+	</hit>	
+	
+	<hit id="quickSandPlat0">
+		<component type="movingPlatform">
+	 		<velocity>0</velocity>
+	 		<loop>false</loop>
+		</component>
+	</hit>
+	<hit id="quickSandPlat1">
+		<component type="movingPlatform">
+	 		<velocity>0</velocity>
+	 		<loop>false</loop>
+		</component>
+	</hit>
+	<hit id="quickSandPlat2">
+		<component type="movingPlatform">
+	 		<velocity>0</velocity>
+	 		<loop>false</loop>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="slippery">this sand is too slippery!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="ambient">
+		<asset baseVolume="1.8" loop="true">winter_wind_01_loop.mp3</asset>
+	</sound>
+	
+	<sound type="music">
+		<asset baseVolume="1" loop="true">ancient_cavern.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="floor">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="bones">rock_hit_03.mp3</asset>
+		<asset id="scorpHazard0">porcupine_hit_01.mp3</asset>
+		<asset id="scorpHazard1">porcupine_hit_01.mp3</asset>
+		<asset id="scorpHazard2">porcupine_hit_01.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="floor">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>50</top>
+		<right>3350</right>
+		<bottom>1500</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>0</top>
+		<right>3400</right>
+		<bottom>1500</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<assets>layers.zip,interactive.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/arab1/shared/sounds.xml, scenes/arab1/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>200</x>
+			<y>1280</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door0">
+		<scene>game.scenes.arab1.adStreet3.AdStreet3</scene> 
+		<x>1874</x>
+		<y>1045</y>
+		<label>
+			<text>Go Left</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.arab1.desert.Desert</scene>
+				<x>5350</x>
+				<y>1500</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.arab1.cliff.Cliff</scene>
+				<x>150</x>
+				<y>1410</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	<door id="door1">
+		<scene>game.scenes.arab1.cave.Cave</scene>
+		<x>1245</x>
+		<y>1293</y>
+		<label>
+			<text>Exit</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

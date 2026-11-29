@@ -1,0 +1,127 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x0066ff" id="cave">
+		<component type="radial"/>
+	</hit>
+	<hit color="0x00ff00" id="bottomWall">
+		<component type="radial"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="cam">
+    	<statement id="watch_out_cliff">Be careful around that ledge! The sub isn't built for deeper water!</statement>
+   </character>
+   <character id="dummyPlayer">
+		<statement id="zap">Ahh!</statement>
+   </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset absoluteUrl="true" loop="true">ambient/underwater.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset loop="true">under_water_02_loop.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<!-- scene sounds -->
+		<asset triggeredByEvent="attack">electric_field_01_loop.mp3</asset>
+		<asset triggeredByEvent="zap">electric_zap_06.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset allowOverlap="false" baseVolume="0.5" id="cave">rock_hit_03.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2850</right>
+		<bottom>2450</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>2850</right>
+		<bottom>2450</bottom>	
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<absoluteFilePaths>scenes/deepDive1/shared/dialog.xml, scenes/deepDive1/shared/npcs.xml</absoluteFilePaths>
+	<assets>layers.zip, interactive.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>200</x>
+			<y>620</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorReef">
+		<scene>game.scenes.deepDive1.adMixed1.AdMixed1</scene>
+		<x>1870</x>
+		<y>1045</y>
+		<direction>left</direction>
+		<label>
+			<text>Exit</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.deepDive1.reef.Reef</scene>
+				<x>3403</x>
+				<y>2232</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.deepDive1.ledge.Ledge</scene>
+				<x>250</x>
+				<y>620</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	<door id="doorDepths">
+		<scene>game.scenes.deepDive1.deepestOcean.DeepestOcean</scene>
+		<x>250</x>
+		<y>125</y>
+		<direction>right</direction>
+		<openOnHit>true</openOnHit>
+		<label>
+			<text>Exit</text>
+			<type>exitDown</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

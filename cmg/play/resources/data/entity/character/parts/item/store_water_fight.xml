@@ -1,0 +1,15 @@
+<part>
+	<id>mem_water_fight</id>
+	<type>item</type>
+	<costumizable>false</costumizable>
+
+  	<specialAbility>
+  		<className>game.data.specialAbility.character.TimelineGun</className>
+  		<triggerable>true</triggerable>
+		<useButton>true</useButton>
+ 		<parameters>
+			<param id="animationClass">game.data.animation.entity.character.Salute</param>
+			<param id="triggerFrame">raised</param>
+  		</parameters>
+  	</specialAbility>
+</part>

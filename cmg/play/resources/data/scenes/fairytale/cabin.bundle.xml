@@ -1,0 +1,149 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+			<hit color="0xffff00" id="ceiling">
+				<component type="ceiling"/>
+			</hit>
+			<hit color="0x00ff00" id="floor" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit id="baseGround" platform="true">
+				<component type="platform"/>
+			</hit>
+		</hits>
+	</file>
+	<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement id="ride" triggerEvent="triggerEvent" triggerEventArgs="return">Can you take me back to town?</statement>
+			</character>
+		</dialogs>
+	</file>
+	<file path="/npcs.xml">
+		<npcs>
+			<npc id="granny" variant="movieclip" event="complete_redridinghood">
+				<movieClip>scenes/fairytale/cabin/granny_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>left</direction>
+				<position>
+					<x>986</x> <!-- from left edge of ad unit -->
+					<y>628</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+		</npcs>
+	</file>
+	<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">Quirky_Suspense.mp3</asset>
+			</sound>
+
+
+			<sound action="doorOpened" type="effects">
+				<asset id="doorThrone">door_hatch_01.mp3</asset>
+			</sound>
+
+				<sound type="effects">
+				<asset id="boulder" triggeredByEvent="move_boulder">heavy_rock_drag_01_loop.mp3</asset>
+				<asset exclusiveType="true" id="head1" triggeredByEvent="idle">myth_cerb_idle_01_loop.mp3</asset>
+				<asset exclusiveType="true" id="head1" triggeredByEvent="chomp1">dog_chomp_01.mp3</asset>
+				<asset exclusiveType="true" id="head2" triggeredByEvent="chomp2">dog_chomp_01.mp3</asset>
+				<asset exclusiveType="true" id="head3" triggeredByEvent="chomp3">dog_chomp_01.mp3</asset>
+				<asset triggeredByEvent="axe">arrow_whoosh_01.mp3</asset>
+				<asset triggeredByEvent="axeHit">wood_heavy_impact_01.mp3</asset>
+				<asset triggeredByEvent="counter">fs_hard_grass_01.mp3</asset>
+				<asset triggeredByEvent="shatter">glass_break_01.mp3</asset>
+				<asset triggeredByEvent="cabinet">compartment_open_01.mp3</asset>
+				<asset triggeredByEvent="lands">ls_old_wood_plank_01.mp3</asset>
+				<asset triggeredByEvent="fridge">fridge_door_open_01.mp3</asset>
+				<asset triggeredByEvent="scramble">whoosh_09.mp3</asset>
+				<asset triggeredByEvent="creep">Landing_gravelAndGrass.mp3</asset>
+				<asset triggeredByEvent="takes">whoosh_08.mp3</asset>
+				<asset triggeredByEvent="swipes">arrow_whoosh_01.mp3</asset>
+				<asset triggeredByEvent="swipeLand">flesh_impact_03.mp3</asset>
+				<asset triggeredByEvent="horror" baseVolume="0.5">creepy_monsters_1.mp3</asset>
+				<asset triggeredByEvent="soars" baseVolume="1.5">ls_tent_bounce_01.mp3</asset>
+				<asset triggeredByEvent="wolfReact">dog_barking_02.mp3</asset>
+				</sound>
+			<sound type="music">
+				<asset triggeredByEvent="creep">Twisted_Old_Forest.mp3</asset>
+				</sound>
+
+
+			<sound action="impact" type="effects">
+				<asset id="floor">ls_old_wood_plank_01.mp3, ls_old_wood_plank_02.mp3</asset>
+				<asset id="baseGround">ls_old_wood_plank_01.mp3, ls_old_wood_plank_02.mp3</asset>
+			</sound>
+			<sound action="step" type="effects">
+				<asset id="floor">fs_old_wood_plank_01.mp3, fs_old_wood_plank_02.mp3,fs_old_wood_plank_04.mp3</asset>
+				<asset id="baseGround">fs_old_wood_plank_01.mp3, fs_old_wood_plank_02.mp3,fs_old_wood_plank_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>2080</right>
+				<bottom>640</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>0</left>
+				<top>0</top>
+				<right>2080</right>
+				<bottom>615</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+			<assets>bundle.zip</assets>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer>
+					<asset>foreground.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<scale>.5</scale>
+				<defaultPosition>
+					<x>200</x>
+					<y>615</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+
+	<file path="/doors.xml">
+		<doors>
+			<door id="door1">
+				<scene>game.scenes.fairytale.forest.Forest</scene>
+				<x>3400</x>
+				<y>3150</y>
+				<label>
+					<text>Exit</text>
+					<type>exitLeft</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

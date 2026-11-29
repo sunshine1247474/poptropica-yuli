@@ -1,0 +1,28 @@
+<islands>
+	<island checksum="49">start</island> <!-- used for loading special assets needed on home island -->
+	<island checksum="3" start="false">grapplePap</island> <!-- used for loading special assets for grapple pap; set start to false to turn off -->
+	<island checksum="21" start="false">baronEvent</island> <!-- used for loading special assets for baron event; set start to false to turn off -->
+	<island checksum="1" start="false">hoptropica</island> <!-- used for loading special assets for Hoptropica; set start to false to turn off -->
+	<island checksum="3" start="false">candyGameEvent</island> <!-- used for loading special assets for CandyEvent; set start to false to turn off -->
+	<island checksum="2">arab1</island>
+	<island checksum="1">arab2</island>
+	<island checksum="2">carrot</island>
+	<island checksum="4">con1</island>
+	<island checksum="11">con2</island>
+	<island checksum="3">con3</island>
+	<island checksum="5">deepDive1</island>
+	<island checksum="10">deepDive2</island>
+	<island checksum="6">fairytale</island>
+	<island checksum="3">goofball</island>
+	<island checksum="11">jadeScarab</island>
+	<island checksum="8">myth</island>
+	<island checksum="8">prison</island>
+	<island checksum="3">survival1</island>
+	<island checksum="5">survival2</island>
+	<island checksum="2">survival3</island>
+	<island checksum="0">survival4</island>
+	<island checksum="5">time</island>
+	<island checksum="3">timmy</island>
+	<island checksum="1">tutorial</island>
+	<island checksum="3">zomberry2</island>
+</islands>

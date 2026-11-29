@@ -1,0 +1,142 @@
+<merged>
+
+<file path="/items.xml"><items>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0x669933" id="trapPlatform1" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x663366" id="trapPlatform2" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x6633cc" id="trapPlatform3" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x6699ff" id="trapPlatform4" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	
+	<hit color="0x717A65" id="pipes" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit id="ratHit">
+		<component type="hazard">
+			<visible>rat</visible>
+			<knockBackVelocity>
+				<x>2500</x>
+				<y>250</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Factory_Theme.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">sewers_or_cave_01.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset allowOverlap="false" id="rat" triggeredByEvent="rat_squeek">rat_squeks_02_L.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="pipes">ls_general_metal_verb_01.mp3, ls_general_metal_verb_02.mp3</asset>
+		<asset id="baseGround">ls_general_metal_verb_01.mp3, ls_general_metal_verb_02.mp3</asset>
+		
+		<asset id="platform1">ls_machinery_01.mp3, ls_machinery_02.mp3</asset>
+		<asset id="platform2">ls_machinery_01.mp3, ls_machinery_02.mp3</asset>
+		<asset id="platform3">ls_machinery_01.mp3, ls_machinery_02.mp3</asset>
+		<asset id="platform4">ls_machinery_01.mp3, ls_machinery_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="pipes">fs_general_metal_verb_01.mp3, fs_general_metal_verb_02.mp3, fs_general_metal_verb_03.mp3, fs_general_metal_verb_04.mp3</asset>
+		<asset id="baseGround">fs_general_metal_verb_01.mp3, fs_general_metal_verb_02.mp3, fs_general_metal_verb_03.mp3, fs_general_metal_verb_04.mp3</asset>
+		
+		<asset id="platform1">fs_machinery_01.mp3, fs_machinery_02.mp3, fs_machinery_03.mp3, fs_machinery_04.mp3</asset>
+		<asset id="platform2">fs_machinery_01.mp3, fs_machinery_02.mp3, fs_machinery_03.mp3, fs_machinery_04.mp3</asset>
+		<asset id="platform3">fs_machinery_01.mp3, fs_machinery_02.mp3, fs_machinery_03.mp3, fs_machinery_04.mp3</asset>
+		<asset id="platform4">fs_machinery_01.mp3, fs_machinery_02.mp3, fs_machinery_03.mp3, fs_machinery_04.mp3</asset>
+	</sound> 
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1830</right>
+		<bottom>1270</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>170</left>
+		<top>-200</top>
+		<right>1900</right>
+		<bottom>1198</bottom>
+	</bounds>
+	<assets>bundle.zip</assets>
+	<data>doors.xml,hits.xml,items.xml,sounds.xml</data>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1800</x>
+			<y>1198</y>
+		</defaultPosition>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.carrot.engine.Engine</scene>
+		<x>1128</x>
+		<y>1620</y>
+		<label>
+			<text>Exit</text>
+			<type>exitUp</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="door2">
+		<scene>game.scenes.carrot.factory.Factory</scene>
+		<x>3105</x>
+		<y>1696</y>
+		<label>
+			<text>Exit</text>
+			<type>exitRight</type>
+			<offset>
+				<x>-60</x>
+				<y>20</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

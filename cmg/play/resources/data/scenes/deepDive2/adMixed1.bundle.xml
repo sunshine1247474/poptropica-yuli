@@ -1,0 +1,116 @@
+<merged>
+
+<file path="/custom.xml"><ad>
+	<offset>
+		<x>965</x>
+		<y>1066</y>
+	</offset>
+</ad></file>
+
+<file path="/hits.xml"><hits>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x0000FF" id="stairs" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFF0000" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit id="water">
+		<!-- This causes a splash on the surface in a defined color range. -->
+		<component type="water">
+			<splashColor1>0x4B8E8D</splashColor1>
+			<splashColor2>0x4B8E8D</splashColor2>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">atlantis_2_main_theme.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="baseGround">ls_general_metal_01.mp3,ls_general_metal_02.mp3</asset>
+		<asset id="stairs">ls_sand_01.mp3, ls_sand_02.mp3</asset>
+		<asset id="water">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="baseGround">ls_general_metal_01.mp3,ls_general_metal_02.mp3</asset>
+		<asset id="stairs">fs_sand_01.mp3, fs_sand_02.mp3, fs_sand_03.mp3, fs_sand_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>mainstreet</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1930</right>
+		<bottom>1162</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>1930</right>
+		<bottom>1300</bottom>
+	</bounds>
+	<assets>bundle.zip</assets>
+	<data>doors.xml,hits.xml,custom.xml,sounds.xml</data>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>965</x>
+			<y>1065</y>
+		</defaultPosition>
+	</player>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorLeft">
+		<scene>game.scenes.deepDive2.alienDoor.AlienDoor</scene>
+		<x>2019</x>
+		<y>173</y>
+		<direction>down</direction>
+		<label>
+			<text>GO DOWN</text>
+			<type>exitDown</type>
+			<offset>
+				<x>0</x>
+				<y>150</y>
+			</offset>
+		</label>
+	</door>
+	<door id="doorRight">
+		<scene>game.scenes.deepDive2.predatorArea.PredatorArea</scene>
+		<x>350</x>
+		<y>3900</y>
+		<direction>up</direction>
+		<label>
+			<text>GO UP</text>
+			<type>exitUp</type>
+			<offset>
+				<x>0</x>
+				<y>-150</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

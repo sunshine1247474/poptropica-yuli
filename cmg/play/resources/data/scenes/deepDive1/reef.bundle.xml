@@ -1,0 +1,222 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x0066ff" id="cave">
+		<component type="radial"/>
+	</hit>
+	<hit color="0xCE86FF" id="airRight">
+		<component type="mover">
+			<acceleration>
+				<x>1000</x>
+				<y>0</y>
+			</acceleration>
+			<friction>
+				<x>6</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+	<hit color="0x00FB9D" id="airLeft">
+		<component type="mover">
+			<acceleration>
+				<x>-1000</x>
+				<y>0</y>
+			</acceleration>
+			<friction>
+				<x>6</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+	<hit color="0xCE86FF" id="airUp">
+		<component type="mover">
+			<acceleration>
+				<x>0</x>
+				<y>-1000</y>
+			</acceleration>
+			<friction>
+				<x>6</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+	<hit color="0x8DACFF" id="airDown">
+		<component type="mover">
+			<acceleration>
+				<x>0</x>
+				<y>1000</y>
+			</acceleration>
+			<friction>
+				<x>6</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="cam">
+	
+		<statement id="barrelEyeIntro">That's a Barreleye!  Find a way to flush it into the open.</statement>
+    	<statement id="barrelEyeVent">Looks like we can use the deep sea vents to scare it out of there, see if you can find more!</statement>
+    	<statement id="barrelEyeBlocked1">We can't get a shot while it's behind these rocks. We'll need to move it into the open.</statement>
+    	<statement id="barrelEyeBlocked2">The reef is blocking our shot, maybe we can move the fish to an opening.</statement>
+    	
+    	<statement id="stoneFishIntro">Look, there's a Stonefish hiding along the sea floor.</statement>
+    	<statement id="stoneFishHidden">Good idea, hiding behind the yellow coral will camouflage the sub!</statement>
+    	<statement id="stoneFishBlocked1">We can't get a shot while he's hiding, maybe if we weren't in the open he'd come out.</statement>
+    	<statement id="stoneFishBlocked2">He won't come out if he sees us, maybe we could find a place to hide.</statement>
+    	
+   		<statement id="cuttleFishIntro">There's a rare purple Cuttlefish using camouflage to hide in the coral.</statement>
+    	<statement id="cuttleFishChased">Hmmm, the other Cuttlefish don't like to share their coral patches, see if you can use that to get the shot.</statement>
+    	<statement id="cuttleFishBlocked1">Its colors blend with this coral patch. Maybe a different location would work better.</statement>
+    	<statement id="cuttleFishBlocked2">Its camouflage works too well. We need to move it somewhere it's less effective.</statement>
+    	
+    	<statement id="look_jellyfish">Look, a Hydromedusa! That's definitely a fish we should film. Don't let it get away!</statement>
+	
+	</character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+<!-- <npc id="npc"><skin><gender>male</gender><skinColor>0xB77E48</skinColor><hairColor>0x4A2C17</hairColor><eyes></eyes><mouth></mouth><marks></marks><facial></facial><hair></hair><shirt></shirt><pants></pants><pack></pack><item></item><overshirt></overshirt><overpants></overpants><lineColor></lineColor><eyeState></eyeState><lineWidth></lineWidth></skin><position><x>1100</x><y>920</y></position><range><x>0</x><y>0</y></range><direction>left</direction></npc> -->
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset absoluteUrl="true" loop="true">ambient/underwater.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset loop="true">under_water_02_loop.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset allowOverlap="false" baseVolume="0.5" id="cave">rock_hit_03.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<asset triggeredByEvent="jetBlockSound">stone_impact_05.mp3</asset>
+		<asset triggeredByEvent="fishMoveSound">myth_air_bubble_01.mp3</asset>
+		<asset triggeredByEvent="firejetSound">bubbles_03_loop.mp3</asset>
+		<asset triggeredByEvent="squidMoveSound">water_splash_03.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>shortmain</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>3389</right>
+		<bottom>2459</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-10</left>
+		<top>0</top>
+		<right>3489</right>
+		<bottom>2400</bottom>	
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<absoluteFilePaths>scenes/deepDive1/shared/dialog.xml, scenes/deepDive1/shared/npcs.xml</absoluteFilePaths>
+	<assets></assets>
+	<layers>
+		<layer>
+			<asset>backdrop.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>fishBackdrop.zip</asset>
+		</layer>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>2000</x>
+			<y>1600</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.deepDive1.adMixed2.AdMixed2</scene>
+		<x>1870</x>
+		<y>1045</y>
+		<direction>left</direction>
+		<label>
+			<text>Exit</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>20</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.deepDive1.maze.Maze</scene>
+				<x>2700</x>
+				<y>447</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.deepDive1.reef.Reef</scene>
+				<x>202</x>
+				<y>1024</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	<door id="doorLedge">
+		<scene>game.scenes.deepDive1.adMixed1.AdMixed1</scene>
+		<x>50</x>
+		<y>1045</y>
+		<direction>right</direction>
+		<label>
+			<text>Exit</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.deepDive1.reef.Reef</scene>
+				<x>3403</x>
+				<y>2232</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.deepDive1.ledge.Ledge</scene>
+				<x>250</x>
+				<y>620</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	<door id="doorShip">
+		<scene>game.scenes.deepDive1.shipUnderside.ShipUnderside</scene>
+		<x>1000</x>
+		<y>1500</y>
+		<direction>right</direction>
+		<label>
+			<text>Exit</text>
+			<type>exitUp</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+ 		<openOnHit>true</openOnHit>
+	</door>
+</doors></file>
+
+</merged>

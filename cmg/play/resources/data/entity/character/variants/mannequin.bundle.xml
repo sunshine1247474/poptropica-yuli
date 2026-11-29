@@ -1,0 +1,238 @@
+<merged><file path="/rigDefault.xml"><character assetPath="entity/character/" dataPath="entity/character/parts/" variant="mannequin">
+	<parts>
+		<part optional="true" id="pack">
+			<joint>pack</joint>
+			<partType>pack</partType>
+			<springTo>body</springTo>
+		</part>
+		<part optional="true" id="hair">
+			<joint>hair</joint>
+			<partType>hair</partType>
+			<springTo>head</springTo>
+		</part>
+		<part id="bodySkin">
+			<joint animDriven="true">body</joint>
+			<partType>bodySkin</partType>
+		</part>
+		<part optional="true" id="pants">
+			<joint animDriven="true">body</joint>
+			<partType>pants</partType>
+		</part>
+		<part optional="true" id="shirt">
+			<joint animDriven="true">body</joint>
+			<partType>shirt</partType>
+		</part>
+		<part optional="true" id="overpants">
+			<joint animDriven="true">body</joint>
+			<partType>overpants</partType>
+		</part>
+		<part optional="true" id="overshirt">
+			<joint animDriven="true">body</joint>
+			<partType>overshirt</partType>
+		</part>
+		<part id="neck">
+			<joint ignoreRotation="true" animDriven="true">neck</joint>
+		</part>
+		<part id="headSkin">
+			<joint>head</joint>
+			<partType>headSkin</partType>
+			<springTo>neck</springTo>
+		</part>
+		<part optional="true" id="marks">
+			<joint>head</joint>
+			<partType>marks</partType>
+			<springTo>neck</springTo>
+		</part>
+		<part optional="true" id="eyes">
+			<joint>head</joint>
+			<partType>eyes</partType>
+			<springTo>neck</springTo>
+		</part>
+		<part optional="true" id="mouth">
+			<joint>head</joint>
+			<partType>mouth</partType>
+			<springTo>neck</springTo>
+		</part>
+		<part optional="true" id="facial">
+			<joint>head</joint>
+			<partType>facial</partType>
+			<springTo>neck</springTo>
+		</part>
+		<part optional="true" id="item">
+			<joint>item</joint>
+			<partType>item</partType>
+			<springTo>hand1</springTo>
+		</part>
+	</parts>
+</character></file><file path="/springConfig.xml"><springSet beingType="mannequin">
+	
+	<springData>
+		<part>head</part>
+		<leader>neck</leader>
+		<spring>1.8</spring>
+		<damp>0.4</damp>
+		<rotateByLeader>true</rotateByLeader>
+		<offsetX>-17</offsetX>
+		<offsetY>-72</offsetY>
+	</springData>	
+		
+	<springData>
+		<part>hair</part>
+		<leader>head</leader>
+		<spring>1.5</spring>
+		<damp>0.35</damp>
+		<rotateByLeader>true</rotateByLeader>
+		<offsetX>11</offsetX>
+		<offsetY>-10</offsetY>
+	</springData>
+	
+	<springData>
+		<part>pack</part>
+		<leader>body</leader>
+		<spring>1.3</spring>
+		<damp>0.6</damp>
+		<rotateByVelocity>true</rotateByVelocity>
+		<offsetX>15</offsetX>
+		<offsetY>-10</offsetY>
+	</springData>
+	
+	<springData>
+		<part>item</part>
+		<leader>hand1</leader>
+		<spring>1.5</spring>
+		<damp>0.35</damp>
+		<rotateByLeader>true</rotateByLeader>
+		<offsetX>-4</offsetX>
+		<offsetY>-4</offsetY>
+	</springData>
+
+</springSet></file><file path="/drawLimbConfig.xml"><limbSet variant="ape">
+	<drawLimbData>
+		<part>arm1</part>
+		<leader>hand1</leader>
+		<lineWidth>4</lineWidth>
+		<maxDist>80</maxDist>
+		<offset>-36</offset>
+		<isBendForward>false</isBendForward>
+	</drawLimbData>
+		
+	<drawLimbData>
+		<part>arm2</part>
+		<leader>hand2</leader>
+		<lineWidth>4</lineWidth>
+		<maxDist>80</maxDist>
+		<offset>-36</offset>
+		<isBendForward>false</isBendForward>
+	</drawLimbData>
+	
+	<drawLimbData>
+		<part>leg1</part>
+		<leader>foot1</leader>
+		<lineWidth>4</lineWidth>
+		<maxDist>80</maxDist>
+		<offset>-36</offset>
+		<isBendForward>true</isBendForward>
+	</drawLimbData>
+	
+	<drawLimbData>
+		<part>leg2</part>
+		<leader>foot2</leader>
+		<lineWidth>4</lineWidth>
+		<maxDist>80</maxDist>
+		<offset>-36</offset>
+		<isBendForward>true</isBendForward>
+	</drawLimbData>
+</limbSet></file><file path="/sizeDefault.xml"><size variant="mannequin">
+	<scale>.36</scale>
+	<dialogPosition yPercent="1" xPercent="0"/>
+	<edges>
+		<edge top="-90" bottom="100" right="30" left="-30"/>
+	</edges>
+</size></file><file path="/skinDefault.xml"><skin beingType="mannequin" assetPath="entity/character/" dataPath="entity/character/parts/">
+	<skinParts>
+		<skinPart id="eyes">
+			<part>eyes</part>
+			<value>mannequin</value>
+			<colorSet/>
+			<state/>
+		</skinPart>
+		<skinPart id="marks">
+			<part>marks</part>
+			<value/>
+			<colorSet/>
+		</skinPart>
+		<skinPart id="mouth">
+			<part>mouth</part>
+			<value/>
+			<colorSet/>
+		</skinPart>
+		<skinPart id="facial">
+			<part>facial</part>
+			<value/>
+			<colorSet/>
+		</skinPart>
+		<skinPart id="hair">
+			<part>hair</part>
+			<value/>
+			<colorSet/>
+		</skinPart>
+		<skinPart id="pants">
+			<part>pants</part>
+			<value/>
+			<colorSet/>
+		</skinPart>
+		<skinPart id="shirt">
+			<part>shirt</part>
+			<value/>
+			<colorSet/>
+		</skinPart>
+		<skinPart id="overpants">
+			<part>overpants</part>
+			<value/>
+			<colorSet/>
+		</skinPart>
+		<skinPart id="overshirt">
+			<part>overshirt</part>
+			<value/>
+			<colorSet/>
+		</skinPart>
+		<skinPart id="item">
+			<part>item</part>
+			<value/>
+			<colorSet/>
+		</skinPart>
+		<skinPart id="pack">
+			<part>pack</part>
+			<value/>
+			<colorSet/>
+		</skinPart>
+		<skinPart id="head">
+			<part>headSkin</part>
+			<value>mannequin</value>
+			<colorSet/>
+		</skinPart>
+		<skinPart id="body">
+			<part>bodySkin</part>
+			<value>mannequin</value>
+			<colorSet/>
+		</skinPart>
+		
+		<skinPart id="hairColor">
+			<value numeric="true">0x7C5E23</value>
+			<colorSet>
+				<colorAspect id="hairColor"/>
+			</colorSet>
+			<metaData>
+				<colors>
+					<color id="hairColor"/>
+				</colors>
+				<applyColors>
+					<applyColor id="hairColor">
+						<part id="hair"/>
+					</applyColor>
+				</applyColors>
+			</metaData>
+		</skinPart>
+		
+	</skinParts>
+</skin></file></merged>

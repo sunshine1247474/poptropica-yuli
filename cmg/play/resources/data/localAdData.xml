@@ -1,0 +1,114 @@
+<localAdData>
+
+	<map>
+		<enabled>true</enabled>
+		<campaign_type>App of the Day</campaign_type>
+		<campaign_name>MapXML</campaign_name>
+		<campaign_file1>data/map/browser.xml</campaign_file1>
+		<campaign_file2>data/map/mobile.xml</campaign_file2>
+	</map>
+	
+	<home_intro>
+		<enabled>false</enabled>
+		<campaign_type>Home Intro</campaign_type>
+	</home_intro>
+	
+	<main_street_ad>
+		<enabled>true</enabled>
+		<campaign_type>Main Street</campaign_type>
+		<campaign_name>LPSVBB</campaign_name>
+		<clickURL>Gets overwritten by campaign.xml</clickURL>
+		<campaign_file1>images/videodbb/paw_patrol_mighty_fun_video_end_screen.png</campaign_file1>
+		<videoFile>video/paw_patrol_digital_mobile.m4v</videoFile>
+	</main_street_ad>
+
+	<main_street_ad_2>
+		<enabled>false</enabled>
+		<campaign_type>Main Street 2</campaign_type>
+		<campaign_name>PPMIMMSQ2</campaign_name>
+		<clickURL>Gets overwritten by campaign.xml</clickURL>
+		<campaign_file1>images/videodbb/ruby_gillman_vdbb.png</campaign_file1>
+		<videoFile>video/jurassic_world_mobile.m4v</videoFile>
+	</main_street_ad_2>
+	
+	<auto_card>
+		<enabled>false</enabled>
+		<campaign_type>AutoCard</campaign_type>
+		<campaign_name>SpaceJamAutoCard</campaign_name>
+		<clickURL>Gets overwritten by campaign.xml</clickURL>
+		<campaign_file2>2050,2051,2052</campaign_file2>
+	</auto_card>
+
+	<vendor_cart>
+		<enabled>false</enabled>
+		<campaign_type>Vendor Cart</campaign_type>
+		<campaign_name>PPMIIslandBooth</campaign_name>
+		<clickURL>Gets overwritten by campaign.xml</clickURL>
+		<campaign_file2>TMNTQuest_Interior</campaign_file2>
+	</vendor_cart>
+
+	<transition_screen_1>
+		<enabled>false</enabled>
+		<campaign_type>Transition Screen 1</campaign_type>
+		<campaign_name>RainbowHighVisionLoading</campaign_name>
+		<campaign_file1>ad_loading_screen_tmnt.png</campaign_file1>
+		<clickURL>https://www.google.com</clickURL>
+	</transition_screen_1>
+	
+	<transition_screen_2>
+		<enabled>false</enabled>
+		<campaign_type>Transition Screen 2</campaign_type>
+		<campaign_name>RainbowHighVisionLoading</campaign_name>
+		<campaign_file1>ad_loading_screen_pawsoffury.png</campaign_file1>
+		<clickURL>https://kids.pawsoffurymovie.com/</clickURL>
+	</transition_screen_2>
+
+	<map_driver_1>
+		<enabled>false</enabled>
+		<campaign_type>Web Map Ad 1</campaign_type>
+		<campaign_name>WinterEventDriver</campaign_name>
+		<clickURL>pop://gameplay/Hub/game.scenes.custom.questInterior.QuestInterior|campaignScene=PPMIQuest_Interior</clickURL>
+		<campaign_file2>mapdriver_paw_patrol_mighty.png</campaign_file2>
+	</map_driver_1>
+	
+	<map_driver_2>
+		<enabled>false</enabled>
+		<campaign_type>Web Map Ad 2</campaign_type>
+		<campaign_name>PawsOfFuryMapDriver</campaign_name>
+		<clickURL>pop://gameplay/Fairytale/game.scenes.fairytale.mainStreet.MainStreet/2956,906</clickURL>
+		<campaign_file2>paws-of-fury_mapdriver.png</campaign_file2>
+	</map_driver_2>
+	
+	<map_driver_3>
+		<enabled>false</enabled>
+		<campaign_type>Web Map Ad 3</campaign_type>
+		<campaign_name>HaxeLoggerGame</campaign_name>
+		<clickURL>pop://gameplay/arcade/Logger</clickURL>
+		<campaign_file2>logger_MapDriver.png</campaign_file2>
+	</map_driver_3>
+
+	<home_island_event>
+		<enabled>false</enabled>
+		<campaign_type>Home Island Event</campaign_type>
+		<campaign_name>BaronHomeEvent</campaign_name>
+		<clickURL>http://www.poptropica.com</clickURL>
+		<offMain>false</offMain>
+	</home_island_event>
+
+	<minibillboard_1>
+		<enabled>false</enabled>
+		<campaign_type>300x250 Billboard 1</campaign_type>
+		<campaign_name>RainbowHighVisionDBB</campaign_name>
+		<clickURL></clickURL>
+		<campaign_file2>paw_patrol_mighty_fun_dbb.png</campaign_file2>
+	</minibillboard_1>
+	
+	<minibillboard_2>
+		<enabled>false</enabled>
+		<campaign_type>300x250 Billboard 2</campaign_type>
+		<campaign_name>SeaBeastDBB</campaign_name>
+		<clickURL>pop://gameplay/Fairytale/game.scenes.fairytale.mainStreet.MainStreet/2956,906</clickURL>
+		<campaign_file2>seabeast_billboard-1.png</campaign_file2>
+	</minibillboard_2>
+	
+</localAdData>

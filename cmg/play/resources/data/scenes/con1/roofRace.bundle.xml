@@ -1,0 +1,215 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xACB7AF" id="stair" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xBECCC1" id="railing" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xDED1B2" id="flowerBed" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xE1E0D5" id="building" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x9BC5AD" id="dumpster" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xBFCAB3" id="shack" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xC1D8D5" id="waterTowerBase" platform="true">
+		<component type="platform">
+			<stickToPlatforms>true</stickToPlatforms>
+		</component>
+	</hit>
+	<hit color="0xD6B1A8" id="waterTowerRoof" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xDFAEF4" id="umberella" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-800</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xff0000" id="bounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1250</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit id="climb1">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb2">
+		<component type="climb"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="npc">
+		<statement id="first" triggerEventArgs="view_race" triggerEvent="triggerEvent">The first one to reach the top of the water tower takes home the prize!</statement>
+		<statement id="set" triggerEventArgs="head_start" triggerEvent="triggerEvent" link="go">1... 2... </statement>
+		<statement id="go" triggerEventArgs="start_race" triggerEvent="triggerEvent">3!</statement>
+		<statement id="win1">The power of good triumphs again!</statement>
+		<statement id="loose1">How could I have lost?</statement>
+		<statement id="fine">Fine, a deal is a deal. The amulet is yours.</statement>
+		
+		<statement id="win2">Ha, I didn't need that amulet after all!</statement>
+		<statement id="loose2" link="can i haz">I'm too slow with out my power amulet!</statement>
+		<statement linkEntityId="player" id="can i haz" link="nope">Can I have the power amulet back?</statement>
+    </character>
+    
+    <character id="player">
+		<statement id="cheetah">Cheetahs never prosper!</statement>
+		<statement id="nope">Nope!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="npc">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xd2aa72</skinColor>
+			<hairColor>0x0</hairColor>
+			<mouth>teethGrin2</mouth>
+			<facial>poptropicon_hero2</facial>
+			<hair>poptropicon_hero2</hair>
+			<shirt>poptropicon_hero2</shirt>
+			<pants>gsrprof</pants>
+			<pack>poptropicon_hero2</pack>
+			<overshirt>poptropicon_hero2</overshirt>
+			<overpants>poptropicon_hero2</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>250</x>
+			<y>3000</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	<npc event="won_race" id="npc">
+		<skin>
+			<overshirt>empty</overshirt>
+		</skin>
+		<position>
+			<x>250</x>
+			<y>3000</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">GrandUniversityB.mp3</asset>
+	</sound>
+	<!-- <sound type="music"><asset loop="true">Aztec_Theme.mp3</asset></sound> -->
+	<sound type="ambient">
+		<asset loop="true">sunny_clear_day_02_loop.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="building">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="railing">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+		<asset id="flowerBed">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+		<asset id="stair">ls_metal_01.mp3, ls_metal_02.mp3</asset>
+		<asset id="dumpster">ls_thin_metal_01.mp3, ls_thin_metal_02.mp3</asset>
+		<asset id="shack">ls_thin_metal_01.mp3, ls_thin_metal_02.mp3</asset>
+		<asset id="waterTowerBase">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+		<asset id="waterTowerRoof">ls_metal_shelf_01.mp3, ls_metal_shelf_02.mp3</asset>
+		<asset id="umberella">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+		<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="building">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="railing">fs_general_metal_01.mp3, fs_general_metal_02.mp3, fs_general_metal_03.mp3, fs_general_metal_04.mp3</asset>
+		<asset id="flowerBed">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+		<asset id="stair">fs_metal_01.mp3, fs_metal_02.mp3, fs_metal_03.mp3, fs_metal_04.mp3</asset>
+		<asset id="dumpster">fs_thin_metal_01.mp3, fs_thin_metal_02.mp3, fs_thin_metal_03.mp3, fs_thin_metal_04.mp3</asset>
+		<asset id="shack">fs_thin_metal_01.mp3, fs_thin_metal_02.mp3, fs_thin_metal_03.mp3, fs_thin_metal_04.mp3</asset>
+		<asset id="waterTowerBase">fs_general_metal_01.mp3, fs_general_metal_02.mp3, fs_general_metal_03.mp3, fs_general_metal_04.mp3</asset>
+		<asset id="waterTowerRoof">fs_metal_shelf_01.mp3, fs_metal_shelf_02.mp3, fs_metal_shelf_03.mp3, fs_metal_shelf_04.mp3</asset>
+	</sound>
+	
+	<sound action="climb" type="effects">
+		<asset allowOverlap="false" id="climb">climbing_metal_pole_01_loop.mp3</asset>
+	</sound>
+	
+	<sound action="climbDown" type="effects">
+		<asset allowOverlap="false" id="climb">climbing_metal_pole_01_loop.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1000</right>
+		<bottom>3050</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>1000</right>
+		<bottom>3000</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<absoluteFilePaths>scenes/con1/shared/dialog.xml</absoluteFilePaths>
+    <assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>100</x>
+			<y>3000</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.carrot.mainStreet.MainStreet</scene>
+		<x>500</x>
+		<y>500</y>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

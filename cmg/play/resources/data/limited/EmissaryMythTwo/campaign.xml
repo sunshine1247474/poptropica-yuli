@@ -1,0 +1,8 @@
+<campaign>
+  	<campaignId>EmissaryMythTwo</campaignId> <!-- *** Must match campaign folder name -->
+	<lockVideo>true</lockVideo> <!-- overrides locked video flag in hotspots.xml -->
+	 <version>2</version> <!-- version number that doesn't use steet paths -->
+	<clickUrls>
+		<clickUrl id="Default">pop://gameplay/hub/game.scenes.myth.mainStreet.MainStreet/400,840</clickUrl> <!-- Default clickURL as catch-all (use ad building clickURL)-->
+	</clickUrls>
+</campaign>

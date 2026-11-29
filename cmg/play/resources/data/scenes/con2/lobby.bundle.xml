@@ -1,0 +1,358 @@
+<merged>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="sasha">
+		<conversation>
+			<exchange>
+				<question>Excuse me, are you Sasha Capone?</question>
+				<answer>I may be. Who's asking?</answer>
+			</exchange>
+			<exchange>
+				<question>Someone in the market for a picture of Omegon. I heard you have one.</question>
+				<answer>You heard right, kemosabe. What will you give me for it?</answer>
+			</exchange>
+			<exchange>
+				<question>I could maybe scrounge up some loose change...</question>
+				<answer triggerEventArgs="sasha_card, sasha" triggerEvent="giveItem">When you've got a real offer, call me. Here's my card.</answer>
+			</exchange>
+		</conversation>
+		
+		<statement id="preview" triggerEventArgs="sasha_left_lobby, true" triggerEvent="triggerEvent">The closed-door preview is starting now? I'll be there!</statement>
+		<statement id="okay" triggerEventArgs="phone_in_box, true" triggerEvent="triggerEvent">Okay, here you go.</statement>
+    </character>
+    
+    <character id="player">
+   		<statement id="noSignal">No signal!</statement>
+   		<statement id="noPhone">Can't call someone without a phone!</statement>
+   		<statement id="gotPhoto">Got it! I'll just text myself this photo.</statement>
+   		<statement id="noTouch">I don't know which phone is sasha's.</statement>
+   		<statement id="noTouch2">I already have the photo from her phone.</statement>
+   		<statement id="noTouch3">Full of cell phones, who would have guessed?</statement>
+   		<statement id="okaythen">Wow, some people really get into their characters...</statement>
+   	</character>
+   	
+    <character id="guard">
+   		<statement linkEntityId="sasha" id="phonePlease" link="okay">Place your phone in the bin before you go in.</statement>
+   		<statement id="noEntry">Hey! Press members only, move along.</statement>
+   		<statement id="guardNoSignal">I get no service. No service, I tell you. Lousy network!</statement>
+   		<statement id="whatSignal">Hey, someone's network is getting service here, amazing!</statement>
+   		<statement>Brand new Tech Lounge down the hall, but i'm stuck here by this bin with no service!</statement>
+    </character>
+    
+    <character id="wizard">
+   		<statement>My drink got stuck! I hate these machines!</statement>
+   		<statement id="soda">That's not my soda!</statement>
+   		<statement event="tipped_soda_machine">The machine's still not working!</statement>
+   	</character>
+   	
+   	<character id="computer">
+   		<statement>This is the only place in this whole building I get a connection!</statement>
+   	</character>
+   	
+   	<character id="pinataMan">
+   		<statement linkEntityId="player" id="pin0" link="okaythen">Pinata-Man is ever vigilant!</statement>
+   		<statement linkEntityId="player" id="pin1" link="okaythen">Nothing escapes Pinata-Man's gaze.</statement>
+   		<statement linkEntityId="player" id="pin2" link="okaythen">Worry not citizen, Pinata-man is here!</statement>
+   	</character>
+   	
+   	<character id="card2">
+
+   		<statement event="starter_deck" link="question">A fellow Mighty Action Force fan? Want to play?</statement>
+   		<statement link="action">Have you heard about the Mighty Action Force Trading Card Game? its great!</statement>
+   		<statement id="action">They are giving out free starter decks in the demo hall, you should try it!</statement>
+   		
+   		<statement triggeredByEvent="lose">Better luck next time.</statement>
+   		<statement triggeredByEvent="win">I can't believe I lost!</statement>
+
+   		<conversation id="question">
+			<exchange>
+				<question>Sure.</question>
+				<answer triggerEventArgs="play_card2" triggerEvent="triggerEvent">Lets play!</answer>
+			</exchange>
+			<exchange>
+				<question>No thanks.</question>
+			</exchange>
+		</conversation>
+    </character>
+</dialogs></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.con2.expo.Expo</scene>
+		<x>3800</x>
+		<y>950</y>
+		<label>
+			<text>EXIT</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+<file path="/hits.xml"><hits>	
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x99ccff" id="carpet" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x666666" id="plastic" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff00ff" id="vend" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xff0000" id="bounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-800</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit color="0x0000ff" id="water" platform="true">
+		<component type="platform"/>
+		<component type="water">
+			<splashColor1>0xFF339900</splashColor1>
+			<splashColor2>0x33ccff33</splashColor2>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="sasha">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xfee0d8</skinColor>
+			<hairColor>0xe5ad58</hairColor>
+			<mouth>astroking</mouth>
+			<facial>poptropicon_sasha</facial>
+			<hair>poptropicon_sasha</hair>
+			<shirt>poptropicon_sasha</shirt>
+			<pants>policeman</pants>
+			<overshirt>poptropicon_sasha</overshirt>
+			<overpants>witch2</overpants>
+			<eyeState>squint</eyeState>
+			<item>mk_lead_designer01</item>
+		</skin>
+		<position>
+			<x>1100</x>
+			<y>760</y>
+		</position>
+		<direction>left</direction>
+	</npc>
+	
+	<npc id="guard">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfbdfcb</skinColor>
+			<hairColor>0x42321c</hairColor>
+			<mouth>HunterGiveUp</mouth>
+			<marks>mk_programmer01</marks>
+			<facial>poptropicon_guard3</facial>
+			<hair>ginnk</hair>
+			<shirt>poptropicon_consec</shirt>
+			<pants>wwmarshal</pants>
+			<overshirt>poptropicon_guard3</overshirt>
+			<overpants>poptropicon_guard3</overpants>
+			<eyeState>casual</eyeState>
+			<item>empty</item>
+		</skin>
+		<position>
+			<x>300</x>
+			<y>760</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	
+	<npc id="wizard">
+		<animations loop="true">
+			<animation duration="100">game.data.animation.entity.character.Push</animation>
+			<animation duration="20">game.data.animation.entity.character.Attack</animation>
+			<animation duration="80">game.data.animation.entity.character.Push</animation>
+			<animation duration="100">game.data.animation.entity.character.PointItem</animation>
+		</animations>
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xd2aa72</skinColor>
+			<hairColor>0x999999</hairColor>
+			<mouth>prisoner4</mouth>
+			<marks>vcdraculaold</marks>
+			<facial>poptropicon_wizard</facial>
+			<hair>vcchris</hair>
+			<shirt>mthninjablue</shirt>
+			<pants>mtsusanb</pants>
+			<pack>skullmoroguy3</pack>
+			<item>pointer</item>
+			<overshirt>mthfishmonger</overshirt>
+			<overpants>mthreferee</overpants>
+			<eyeState>casual</eyeState>
+		</skin>
+		<position>
+			<x>2245</x>
+			<y>378</y>
+		</position>
+		<direction>left</direction>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+	
+	<npc id="computer">
+		<animations loop="true">
+			<animation>game.data.animation.entity.character.Sit</animation>
+		</animations>
+			<skin>
+				<gender>female</gender>
+				<skinColor>0x8dc63f</skinColor>
+				<hairColor>0x8dc63f</hairColor>
+				<mouth>sheep</mouth>
+				<marks>pwolf1</marks>
+				<facial>lc_astronaut</facial>
+				<hair>fm16</hair>
+				<shirt>ppromqueen1e</shirt>
+				<pants>pegyptq</pants>
+				<pack>monkey</pack>
+				<overshirt>probot1b</overshirt>
+				<overpants>ubelt2</overpants>
+				<eyeState>open</eyeState>
+			</skin>
+		<position>
+			<x>1890</x>
+			<y>355</y>
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+		<direction>right</direction>
+	</npc>
+	
+	<npc id="pinataMan">
+		<animations loop="true">
+			<animation>game.data.animation.entity.character.StandNinja</animation>
+		</animations>
+		<skin>
+			<gender>male</gender>
+			<skinColor>0x7c5d3e</skinColor>
+			<hairColor>0x0</hairColor>
+			<mouth>leo</mouth>
+			<facial>poptropicon_eahero03</facial>
+			<hair>9</hair>
+			<shirt>1</shirt>
+			<pants>astrocurrator</pants>
+			<pack>poptropicon_eahero03</pack>
+			<overshirt>poptropicon_elfarcher2</overshirt>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1500</x>
+			<y>425</y>
+		</position>
+		<direction>right</direction>
+	</npc>
+	
+	<npc id="card2">
+		<animations loop="true">
+			<animation>game.data.animation.entity.character.Sit</animation>
+		</animations>
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfae0c9</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>astroguard1</mouth>
+			<marks>goat4</marks>
+			<facial>3</facial>
+			<hair>agentguy</hair>
+			<shirt>boyshirt1</shirt>
+			<pants>nw_costume1</pants>
+			<overshirt>geditor</overshirt>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1940</x>
+			<y>708</y>
+		</position>
+		<direction>right</direction>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+</npcs></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2500</right>
+		<bottom>844</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>2490</right>
+		<bottom>775</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1500</x>
+			<y>769</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">poptropicon2_main_theme.mp3</asset>
+	</sound>
+	<sound action="doorOpened" type="effects">
+		<asset>openDoor_pushBar.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="bounce">ls_spring_01.mp3, ls_spring_misc_furniture_01.mp3</asset>
+		<asset id="floor">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="plastic">ls_plastic_01.mp3, ls_plastic_02.mp3</asset>
+		<asset id="baseGround">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+		<asset id="carpet">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+		<asset id="vend">ls_hollow_plastic_01.mp3, ls_hollow_plastic_02.mp3</asset>
+		<asset id="water">fs_water_01.mp3, fs_water_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="floor">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="plastic">fs_plastic_01.mp3, fs_plastic_02.mp3,fs_plastic_03.mp3, fs_plastic_04.mp3</asset>
+		<asset id="baseGround">fs_carpet_01.mp3, fs_carpet_02.mp3, fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+		<asset id="carpet">fs_carpet_01.mp3, fs_carpet_02.mp3, fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+		<asset id="vend">fs_hollow_plastic_01.mp3, fs_hollow_plastic_02.mp3, fs_hollow_plastic_03.mp3, fs_hollow_plastic_04.mp3</asset>
+		<asset id="water">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+</merged>

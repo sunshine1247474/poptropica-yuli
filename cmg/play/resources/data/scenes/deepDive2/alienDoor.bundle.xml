@@ -1,0 +1,175 @@
+<merged>
+	
+	
+<file path="/hits.xml"><hits>
+	<hit color="0x0066ff" id="cave">
+		<component type="radial"/>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+</hits></file>
+	
+<file path="/dialog.xml"><dialogs>
+	<character id="cam">
+		<statement id="what">What is this place?</statement>
+		<statement id="doorway">Is that a doorway? There must be a way to open it. Look around!</statement>
+		<statement id="found">What have you found? Tell me what you see!</statement>
+		<statement id="come_in">Are you there? Come in!</statement>
+		<statement id="who">Who - or what - was that?</statement>
+		<statement id="glyphs">adrkv jgepko qwihy zjskbqjf ojqj osndl mfoaj aegh anhxry</statement>
+		<statement id="film_this">Can you get a shot of those markings on the wall?</statement>
+	</character>
+	<character id="dummyPlayer">
+		<statement id="city">It's a city! An enormous underwater city!</statement>
+		<statement id="no_power">Nothing happened. Perhaps it needs to be powered up first.</statement>
+		<statement id="no_piece">I must be missing something...</statement>
+	</character>
+</dialogs></file>
+	
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">atlantis_2_main_theme.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset loop="true">under_water_02_loop.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<asset triggeredByEvent="glassHit">glass_break_02.mp3,glass_break_01.mp3</asset>
+		<asset triggeredByEvent="glassBreak">glass_break_03.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset allowOverlap="false" baseVolume="0.5" id="cave">cart_bump_01.mp3, cart_bump_02.mp3, cart_bump_03.mp3</asset>
+	</sound>
+</sounds></file>
+	
+<file path="/scene.xml"><scene>
+	<sceneType>shortmain</sceneType>
+	<cameraLimits>
+		<left>100</left>
+		<top>0</top>
+		<right>2673</right>
+		<bottom>1254</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>100</left>
+		<top>-200</top>
+		<right>2850</right>
+		<bottom>1400</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<absoluteFilePaths>scenes/deepDive2/shared/dialog.xml</absoluteFilePaths>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>200</x>
+			<y>200</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+	
+<file path="/doors.xml"><doors>
+	<door id="medusaDoor">
+		<scene>game.scenes.deepDive2.adMixed2.AdMixed2</scene>
+		<x>50</x>
+		<y>1080</y>
+		<direction>right</direction>
+		<label>
+			<text>GO RIGHT</text>
+			<type>exitRight</type>
+			<offset>
+				<x>150</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.deepDive2.alienDoor.AlienDoor</scene>
+				<x>2510</x>
+				<y>650</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.deepDive2.medusaArea.MedusaArea</scene>
+				<x>197</x>
+				<y>1048</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	
+	<door id="pipeDoor">
+		<scene>game.scenes.deepDive2.adStreet3.AdStreet3</scene>
+		<x>290</x>
+		<y>172</y>
+		<direction>down</direction>
+		<label>
+			<text>GO DOWN</text>
+			<type>exitDown</type>
+			<offset>
+				<x>0</x>
+				<y>150</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.deepDive2.alienDoor.AlienDoor</scene>
+				<x>2020</x>
+				<y>1150</y>
+				<direction>up</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.deepDive2.pipeRoom.PipeRoom</scene>
+				<x>440</x>
+				<y>150</y>
+				<direction>down</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	
+	<door id="predatorDoor">
+		<scene>game.scenes.deepDive2.adMixed1.AdMixed1</scene>
+		<x>275</x>
+		<y>1125</y>
+		<direction>up</direction>
+		<label>
+			<text>GO UP</text>
+			<type>exitUp</type>
+			<offset>
+				<x>0</x>
+				<y>150</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.deepDive2.alienDoor.AlienDoor</scene>
+				<x>2019</x>
+				<y>173</y>
+				<direction>down</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.deepDive2.predatorArea.PredatorArea</scene>
+				<x>350</x>
+				<y>3900</y>
+				<direction>up</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+</doors></file>
+
+</merged>

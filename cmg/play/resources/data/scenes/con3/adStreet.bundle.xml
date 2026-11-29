@@ -1,0 +1,99 @@
+<merged>
+
+<file path="/custom.xml"><ad>
+	<offset>
+		<x>925</x>
+		<y>990</y>
+	</offset>
+</ad></file>
+
+<file path="/doors.xml"><doors>
+	<door id="exitLeft">
+		<scene>game.scenes.con3.menagerie.Menagerie</scene>
+		<x>300</x>
+		<y>1200</y>
+		<direction>right</direction>
+		<label>
+			<text>EXIT</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>150</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="exitRight">		
+		<scene>game.scenes.con3.hq.Hq</scene>
+		<x>300</x>
+		<y>50</y>
+		<direction>right</direction>
+		<label>
+			<text>EXIT</text>
+			<type>exitRight</type>
+			<offset>
+				<x>-150</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+<file path="/hits.xml"><hits>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>billboard</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1920</right>
+		<bottom>1100</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>30</left>
+		<top>0</top>
+		<right>1870</right>
+		<bottom>1015</bottom>
+	</bounds>
+	<data>doors.xml,sounds.xml,hits.xml,custom.xml</data>
+	<absoluteFilePaths>scenes/con3/shared/dialog.xml</absoluteFilePaths>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1000</x>
+			<y>920</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">reign_of_omegon.mp3</asset>
+	</sound>
+	<sound action="doorOpened" type="effects">
+		<asset>door_squeaky_metal_swing_01.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="baseGround">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="baseGround">fs_carpet_01.mp3, fs_carpet_02.mp3, fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+</merged>

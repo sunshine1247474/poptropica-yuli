@@ -1,0 +1,59 @@
+<quests>
+	<quest id="test_quest">
+		<startEvent island="hub">start_amelias_quest</startEvent>
+		<completeEvent island="hub">complete_amelias_quest</completeEvent>
+		<startPopup>scenes/hub/ameliaHouse/start_amelia_cargo.zip</startPopup>
+		<completePopup>scenes/hub/ameliaHouse/end_amelia_cargo.zip</completePopup>
+		<rewards>7396</rewards>
+		<step id="step1">
+			<startEvent island="hub">start_amelias_quest</startEvent>
+			<completeEvent island="hub">got_cargo</completeEvent>
+		</step>
+	</quest>
+	<quest id="rumples_quest">
+		<initEvent island="fairytale">complete_rumpelstiltskin</initEvent>
+		<startEvent island="hub">start_rumples_quest</startEvent>
+		<completeEvent island="hub">complete_rumples_quest</completeEvent>
+		<startPopup>scenes/hub/sidequests/rumples_challenge/start_rumples_challenge.zip</startPopup>
+		<completePopup>scenes/hub/sidequests/rumples_challenge/sidequestComplete.zip</completePopup>
+		<memberPopup>scenes/hub/sidequests/rumples_challenge/start_rumples_challenge.zip</memberPopup>
+		<memberOnly>false</memberOnly><!--not gonna test this until the quest itself is tested more-->
+		<step id="step1">
+			<startEvent island="hub">start_rumples_quest</startEvent>
+			<completeEvent island="hub">found_clue_2</completeEvent>
+		</step>
+		<step id="step2">
+			<startEvent island="hub">found_clue_2</startEvent>
+			<completeEvent island="hub">found_clue_3</completeEvent>
+		</step>
+		<step id="step3">
+			<startEvent island="hub">found_clue_3</startEvent>
+			<completeEvent island="hub">rescued_king</completeEvent>
+		</step>
+	</quest>
+	<quest id="barons_quest">
+		<initEvent island="hub">started</initEvent>
+		<startEvent island="hub">start_barons_quest</startEvent>
+		<completeEvent island="hub">complete_barons_quest</completeEvent>
+		<startPopup>scenes/hub/sidequests/baron_event/baronHouse/start_baron_bash.zip</startPopup>
+		<completePopup>scenes/hub/sidequests/baron_event/baronCave/end_baron_bash.zip</completePopup>
+		<rewards>3846</rewards>
+		<step id="step1">
+			<startEvent island="hub">start_amelias_quest</startEvent>
+			<completeEvent island="hub">got_treasure</completeEvent>
+		</step>
+	</quest>
+	<quest id="goofball_quest">
+		<initEvent island="goofball">fate_sealed</initEvent>
+		<startEvent island="hub">start_goofball_quest</startEvent>
+		<completeEvent island="hub">complete_goofball_quest</completeEvent>
+		<startPopup>scenes/goofball/sidequest/start_blitz_fritz.zip</startPopup>
+		<completePopup>scenes/goofball/sidequest/end_blitz_fritz.zip</completePopup>
+		<memberPopup>scenes/goofball/sidequest/start_blitz_fritz.zip</memberPopup>
+		<memberOnly>true</memberOnly>
+		<step id="step1">
+			<startEvent island="hub">start_goofball_quest</startEvent>
+			<completeEvent island="hub">restored_goofballquest</completeEvent>
+		</step>
+	</quest>
+</quests>

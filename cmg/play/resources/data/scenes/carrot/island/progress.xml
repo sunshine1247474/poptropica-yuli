@@ -1,0 +1,17 @@
+<progress>
+	<island>carrot</island>
+	<events>
+		<event>milk_given</event>
+		<event>sewer_opened</event>
+		<event>security_disabled</event>
+		<event>gotItem_droneEars</event>
+		<event>gotItem_medalCarrot</event>
+	</events>
+	<popup>
+		<event id="milk_given" show="true">Give milk to cat</event>
+		<event id="sewer_opened" show="true">Open sewer</event>
+		<event id="security_disabled" show="true">Disable security</event>
+		<event id="gotItem_droneEars" show="true">Get Drone Ears</event>
+		<event id="gotItem_medalCarrot">Get Medal!</event>
+	</popup>
+</progress>

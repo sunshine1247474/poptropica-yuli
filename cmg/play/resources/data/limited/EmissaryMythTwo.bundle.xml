@@ -1,0 +1,102 @@
+<merged>
+	
+<file path="/campaign.xml"><campaign>
+  	<campaignId>EmissaryMythTwo</campaignId> <!-- *** Must match campaign folder name -->
+	<lockVideo>true</lockVideo> <!-- overrides locked video flag in hotspots.xml -->
+	 <version>2</version> <!-- version number that doesn't use steet paths -->
+	<clickUrls>
+		<clickUrl id="Default">pop://gameplay/hub/game.scenes.hub.starcade.Starcade/400,840</clickUrl> <!-- Default clickURL as catch-all (use ad building clickURL)-->
+	</clickUrls>
+</campaign></file><file path="/custom.xml"><ad>
+	<offset>
+		<x>-349</x>
+		<y>-739</y>
+	</offset>
+</ad></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="limited_Aeolus">
+		<statement link="myth1">You think these snacks look good?</statement>
+		<statement id="myth1" link="questions_arcade">There's a fruit on Mythology Island that can make you a god, like me!</statement>
+		<conversation id="questions_arcade">
+			<exchange>
+				<question>I'll check it out.</question>
+				<answer triggerEventArgs="game.scenes.myth.mainStreet.MainStreet" triggerEvent="loadScene">Let's go!</answer>
+			</exchange>
+			<exchange>
+				<question>I'm not hungry.</question>
+				<answer>Come back soon!</answer>
+			</exchange>
+			<exchange>
+				<question>Who are you?</question>
+				<answer link="myth2" linkEntityId="player">Aeolus, Keeper of the Winds!</answer>
+			</exchange>
+		</conversation>
+		<statement id="myth4" link="myth5">I owe Zeus some money. You don't want to mess with that guy.</statement>
+		<conversation id="myth5">
+			<exchange>
+				<question>I'll check it out.</question>
+				<answer triggerEventArgs="game.scenes.myth.mainStreet.MainStreet" triggerEvent="loadScene">Let's go!</answer>
+			</exchange>
+			<exchange>
+				<question>I gotta go</question>
+				<answer>Come back soon!</answer>
+			</exchange>
+		</conversation>
+	</character>
+    <character id="player">
+ 		<statement id="myth2" linkEntityId="limited_Aeolus" link="myth4">Why is the Keeper of the Winds selling snacks?</statement>
+    </character>
+</dialogs></file>
+
+<file path="/doors.xml"><doors>
+</doors></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x333333" id="customHitOne" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/hotspots.xml"><hotspots>
+</hotspots></file>
+
+<file path="/npcs.xml"><npcs>
+	<!-- use this for bitmapped NPC -->
+	<npc id="limited_Aeolus" variant="movieclip">
+		<movieClip>limited/EmissaryMyth/aeolus.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>aeolusMouth</talkMouth>
+		<direction>right</direction>
+		<position>
+			<x>20</x> <!-- from left edge of ad unit -->
+			<y>745</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+</npcs></file>
+
+<file path="/scene.xml"><scene>
+	<data>custom.xml,dialog.xml,doors.xml,hits.xml,hotspots.xml,npcs.xml,tracking.xml</data>
+
+	<layers>
+		<layer id="custom_background_myth">
+			<asset>background_myth.zip</asset>
+		</layer>
+		<layer id="custom_bitmap_hits">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer id="custom_interactive_myth" hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+</scene></file>
+
+<file path="/tracking.xml"><tracking>
+	<track id="limited_Aeolus">
+		<event>EngagedOutsideNPC</event>
+		<choice>Aeolus</choice> <!-- *** npc name -->
+		<triggerImpression>true</triggerImpression>
+	</track>
+</tracking></file>
+
+</merged>

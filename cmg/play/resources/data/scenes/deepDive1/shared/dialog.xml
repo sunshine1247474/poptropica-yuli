@@ -1,0 +1,17 @@
+<dialogs>
+	<character id="cam">
+		<statement id="tooFar">That fish is too far away, let's get closer.</statement>  
+		<statement id="filmStart">Great, now keep him in front of the camera to finish the shot.</statement> 
+		<statement id="filmBlock">We can't get a good shot, we'll need another solution.</statement> 
+		<statement id="filmStop">Looks like we lost him.</statement> 
+		<statement id="filmComplete">You got the shot. Nice work!</statement> 
+		<statement id="fishNotNeeded">We need a shot of the purple Cuttlefish, not the red one.</statement> 
+		<statement id="fishAlreadyCaptured">We already have footage of that fish, keep looking.</statement> 
+		<statement id="intro">Go catch me some fish!</statement>
+   </character>
+    
+   <character id="dummyPlayer">
+   		<statement id="tooFar">That fish is too far away, I'll need to get closer.</statement> 
+   </character>
+    
+</dialogs>

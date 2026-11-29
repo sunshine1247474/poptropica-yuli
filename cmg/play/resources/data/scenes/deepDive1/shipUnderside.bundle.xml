@@ -1,0 +1,130 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="radial"/>
+	</hit>
+	
+	<hit color="0x99CC00" id="ship">
+		<component type="radial"/>
+	</hit>
+	
+	<hit color="0x996600" id="rock">
+		<component type="radial"/>
+	</hit>
+
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="cam">
+		<statement id="filmBlockSeaHorse">We can't get a good shot when it hides behind the coral like that.</statement> 
+		<statement id="seaHorse">There's a sea dragon. Track it down and click on it to record some footage!</statement> 
+		<statement id="filmCompleteSeaHorse">Good work, but the really good stuff is down a lot deeper!</statement> 
+   </character>
+   
+	<character id="dummyPlayer">
+    	<statement id="subOperation">How do I use this thing?</statement>
+   </character>
+   
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="cam" variant="head">
+		<skin>
+			  <gender>male</gender>
+		      <skinColor>0xf9e4ce</skinColor>
+		      <hairColor>0x5e0d11</hairColor>
+		      <mouth>15</mouth>
+		      <hair>is_scien</hair>
+		      <eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>0</x>
+			<y>0</y>
+		</position>
+		<direction>right</direction>	
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset absoluteUrl="true" loop="true">ambient/underwater.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="ship">ls_general_metal_01.mp3,ls_general_metal_02.mp3</asset>
+		<asset id="rock">rock_hit_03.mp3</asset>	
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>shortmain</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>3100</right>
+		<bottom>2025</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>3100</right>
+		<bottom>2025</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<absoluteFilePaths>scenes/deepDive1/shared/dialog.xml, scenes/deepDive1/shared/npcs.xml</absoluteFilePaths>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>100</x>
+			<y>190</y>
+		</defaultPosition>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	
+	<door event="tutorial_complete" id="doorReef" triggeredByEvent="tutorial_complete">
+		<scene>game.scenes.deepDive1.reef.Reef</scene>
+		<openOnHit>true</openOnHit>
+		<x>1400</x>
+		<y>300</y>
+		<label>
+			<text>Exit</text>
+			<type>exitDown</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="doorToShip">
+		<scene>game.scenes.deepDive1.ship.Ship</scene>
+		<x>500</x>
+		<y>2050</y>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	
+</doors></file>
+
+</merged>

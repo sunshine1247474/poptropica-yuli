@@ -1,0 +1,151 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>droneEars</id>
+		<asset>droneEars.zip</asset>
+		<x>1493</x>
+		<y>318</y>
+		<label>
+			<text>Examine</text>
+			<type>exitDown</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	
+	<hit color="0x48B6FF" id="thinPipes" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xD1D1D4" id="machinery" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0x660099" id="conveyorBelt" platform="true">
+		<component type="platform"/>
+		<component type="mover">
+			<velocity>
+				<x>-250</x>
+				<y>0</y>
+			</velocity>
+		</component>
+	</hit>
+	
+	<hit id="hazardMolten1">
+		<component type="hazard">
+			<knockBackVelocity>
+				<x>1000</x>
+				<y>500</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+	
+	<hit id="hazardMolten2">
+		<component type="hazard">
+			<knockBackVelocity>
+				<x>1000</x>
+				<y>500</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Deadly_Virus.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">production_factory.mp3</asset>
+	</sound>
+	
+	<sounds type="effects">
+		<asset triggeredByEvent="smasher_hit">giant_crusher_01.mp3</asset>
+		<!-- <asset triggeredByEvent="gotItem_droneEars">card_get.mp3</asset> -->
+		
+		<asset id="squirter1" triggeredByEvent="drop_molten_1">steam_01.mp3</asset>
+		<asset id="squirter2" triggeredByEvent="drop_molten_2">steam_01.mp3</asset>
+		
+		<asset exclusiveType="true" id="conveyorBelt" triggeredByEvent="conveyor_start">conveyor_belt_02_L.mp3</asset>
+		<asset exclusiveType="true" id="conveyorBelt" triggeredByEvent="conveyor_stop">creaky_metal_01.mp3</asset>
+
+		<asset exclusiveType="true" triggeredByEvent="molten_hit">sizzle_01.mp3</asset>
+		<asset triggeredByEvent="squished">splat_01.mp3</asset>
+		<asset triggeredByEvent="unsquished">rubber_stretch_01.mp3</asset>
+	</sounds>
+	
+	<sound action="impact" type="effects">
+		<asset id="thinPipes">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+		<asset id="machinery">ls_heavy_metal_01.mp3, ls_heavy_metal_02.mp3</asset>
+		<asset id="conveyerBelt">ls_machinery_01.mp3, ls_machinery_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="thinPipes">fs_general_metal_01.mp3, fs_general_metal_02.mp3, fs_general_metal_03.mp3, fs_general_metal_04.mp3</asset>
+		<asset id="machinery">fs_heavy_metal_01.mp3, fs_heavy_metal_02.mp3, fs_heavy_metal_03.mp3, fs_heavy_metal_04.mp3</asset>
+		<asset id="conveyerBelt">fs_machinery_01.mp3, fs_machinery_02.mp3, fs_machinery_03.mp3, fs_machinery_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1954</right>
+		<bottom>862</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>60</left>
+		<top>0</top>
+		<right>1900</right>
+		<bottom>796</bottom>
+	</bounds>
+	<data>doors.xml,items.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>		
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1284</x> 
+			<y>96</y> 
+		</defaultPosition>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.carrot.processing.Processing</scene>
+		<x>1166</x>
+		<y>1400</y>
+		<label>
+			<text>Enter</text>
+			<asset>exit3D</asset>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

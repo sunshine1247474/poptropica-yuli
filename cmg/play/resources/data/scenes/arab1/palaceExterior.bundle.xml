@@ -1,0 +1,228 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFFCC66" id="sand" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit color="0xffff00" id="climb">
+		<component type="climb"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement linkEntityId="guard1" id="wait5" link="wait6">I guess.</statement>
+	</character>
+	<character id="guard1">
+		<statement id="halt">Halt!</statement>
+		<statement linkEntityId="guard2" id="bored2" link="bored3" forceOnScreen="true">40 what?</statement>
+		<statement linkEntityId="guard2" id="bored4" link="bored5" forceOnScreen="true">Oh, yeah! I knew that.</statement>
+		<statement linkEntityId="guard1" id="bored6" link="bored7" forceOnScreen="true">Really?  Let's have a look.</statement>
+		<statement linkEntityId="guard2" id="bored7" link="bored8" forceOnScreen="true">Why, that's just a rusted old dagger.</statement>
+		<statement linkEntityId="guard2" id="bored9" link="bored10" forceOnScreen="true">Those scratches? What's so special about that?</statement>
+		<statement linkEntityId="guard2" id="bored13" triggerEventArgs="splitGuard" link="bored14" triggerEvent="triggerEvent" forceOnScreen="true">Hey, we're still on duty. Let's get back into character.</statement>
+		
+		<statement linkEntityId="guard2" id="betM" link="bet2" forceOnScreen="true">Told you they'd be back</statement>
+		<statement linkEntityId="guard2" id="bet3" link="bet4" forceOnScreen="true">And I believe I have won the bet!</statement>
+		<statement linkEntityId="guard2" id="bet5" triggerEventArgs="gotoGuard" link="bet6" triggerEvent="triggerEvent" forceOnScreen="true">Well then, tell me a joke.</statement>
+		<statement linkEntityId="guard2" id="bet8" link="bet9">Who's there?</statement>
+		<statement linkEntityId="guard2" id="bet10" link="bet11">Sultan who?</statement>
+		<statement linkEntityId="guard1" id="bet12" link="bet13">Good one!</statement>
+		<statement linkEntityId="guard2" id="bet13" triggerEventArgs="splitGuard" link="bored14" triggerEvent="triggerEvent" forceOnScreen="true">Well, let's get back to work.</statement>
+		
+		<statement linkEntityId="guard2" id="wait" link="wait2" forceOnScreen="true">Hey! How did you come out of there?</statement>
+		<statement linkEntityId="guard2" id="wait3" link="wait4" forceOnScreen="true">I can't lose this job. This is all I have left!</statement>
+		<statement id="wait6" triggerEventArgs="guards_stand_down,true" triggerEvent="triggerEvent" forceOnScreen="true">After all, what happens in the desert stays in the desert!</statement>
+    </character>
+	<character id="guard2">
+		<statement id="halt">None may pass!</statement>
+		<statement linkEntityId="guard2" id="continue" link="bored">As I was saying...</statement>
+		<statement linkEntityId="guard1" id="bored" link="bored2">So do you really think there are 40?</statement>
+		<statement linkEntityId="guard1" id="bored3" link="bored4">40 thieves! That helmet of yours is too thick.</statement>
+		<statement linkEntityId="guard1" id="bored5" triggerEventArgs="gotoGuard" link="bored6" triggerEvent="triggerEvent">I found something the other day that belongs to them.</statement>
+		<statement linkEntityId="guard1" id="bored8" link="bored9">Yes, but look at the markings!</statement>
+		<statement id="bored10" triggerEventArgs="awkwardPause" triggerEvent="triggerEvent">There are 40 of them.</statement>
+		<statement linkEntityId="guard1" id="bored12" link="bored13">No, really. Count them.</statement>
+		<statement id="bored14" triggerEventArgs="finishGossip" triggerEvent="triggerEvent">Right!</statement>
+		
+		<statement linkEntityId="guard1" id="bet2" link="bet3">Those nosey kids! The sultan has more than enough to worry about.</statement>
+		<statement linkEntityId="guard1" id="bet4" link="bet5">Bet?! But I have nothing left!</statement>
+		<statement linkEntityId="guard2" id="bet6" link="bet7">Okay, I've got one but I don't want the boss to hear.</statement>
+		<statement linkEntityId="guard1" id="bet7" link="bet8">Knock knock.</statement>
+		<statement linkEntityId="guard1" id="bet9" link="bet10">Sultan.</statement>
+		<statement linkEntityId="guard1" id="bet11" triggerEventArgs="guardsLaugh" triggerEvent="triggerEvent">Sultan Pepper!</statement>
+		
+		<statement linkEntityId="guard1" id="wait2" link="wait3">If the boss finds out about this, we'll be in big trouble.</statement>
+		<statement linkEntityId="player" id="wait4" link="wait5">Can you do us a favor and keep this between us?</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="guard1">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xd2aa72</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>shark</mouth>
+			<marks>beardshort3</marks>
+			<facial>an_soldier</facial>
+			<hair>1</hair>
+			<shirt>an_soldier</shirt>
+			<pants>an_soldier</pants>
+			<item>an_soldier</item>
+			<overpants>an_soldier</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>650</x>
+			<y>1280</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	<npc id="guard2">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xd2aa72</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>pPharaoh</mouth>
+			<marks>beardmed3</marks>
+			<facial>an_soldier</facial>
+			<hair>1</hair>
+			<shirt>an_soldier</shirt>
+			<pants>an_soldier</pants>
+			<item>an_soldier</item>
+			<overpants>an_soldier</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>980</x>
+			<y>1280</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" baseVolume="0.8" loop="true">arab1_main_theme_b.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="baseGround">ls_tile_01.mp3, ls_tile_02.mp3</asset>
+		<asset id="sand">ls_sand_01.mp3, ls_sand_02.mp3</asset>
+		<asset id="floor">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="baseGround">fs_tile_01.mp3, fs_tile_02.mp3, fs_tile_03.mp3, fs_tile_04.mp3</asset>
+		<asset id="sand">fs_sand_01.mp3, fs_sand_02.mp3, fs_sand_03.mp3, fs_sand_04.mp3</asset>
+		<asset id="floor">fs_concrete_01.mp3, fs_concrete_02.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2600</right>
+		<bottom>1300</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>0</top>
+		<right>2600</right>
+		<bottom>1280</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<absoluteFilePaths>scenes/arab1/shared/dialog.xml</absoluteFilePaths>
+	<assets>bundle.zip,backdrop.zip</assets>
+	<layers>
+		<layer>
+			<asset>backdrop.zip</asset>
+		</layer>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>2500</x>
+			<y>1280</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.arab1.palaceInterior.PalaceInterior</scene>
+		<x>1800</x>
+		<y>920</y>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="door2">
+		<scene>game.scenes.arab1.adMixed1.AdMixed1</scene>
+		<x>50</x>
+		<y>1045</y>
+		<direction>right</direction>
+		<label>
+			<text>Exit</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.arab1.palaceExterior.PalaceExterior</scene>
+				<x>2500</x>
+				<y>1280</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.arab1.bazaar.Bazaar</scene>
+				<x>150</x>
+				<y>1550</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+</doors></file>
+
+</merged>

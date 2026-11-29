@@ -1,0 +1,215 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x666666" id="stone" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff9900" id="sand" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00ff99" id="awning" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x999900" id="entranceStone" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x0099ff" id="water">
+		<!-- This causes a splash on the surface in a defined color range. -->
+		<component type="water">
+			<splashColor1>0x61DEE433</splashColor1>
+			<splashColor2>0x489AD033</splashColor2>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="brokeMerchant">
+		<conversation>
+			<exchange>
+				<question>What's going on here?</question>
+				<answer>This used to be the bazaar, but we moved to the other side of the town after the 40 thieves kept raiding us.</answer>
+			</exchange>
+			<exchange>
+				<question>Sounds like the thieves are pretty bold.</question>
+				<answer>Tell me about it -- if you set down something valuable on this stone dais, they'll steal it before you can even turn around!</answer>
+			</exchange>
+			<exchange>
+				<question>Where do you think the 40 thieves have their hideout?</question>
+				<answer>They've got to be hiding in the caves. It's the only place that makes sense.</answer>
+			</exchange>
+		</conversation>
+		<statement linkEntityId="brokeMerchant" id="whereGo2" link="whereGo3">It must have been the thieves!</statement>
+		<statement id="whereGo3">Maybe you can spy on them from somewhere else.</statement>
+		<statement id="warn1">That looks like a nice thing to lose.</statement>
+		<statement id="warn2">Maybe you didn't hear about the 40 reasons not to place that there?</statement>
+		<statement id="warn3">Kids... they never listen.</statement>
+    </character>
+	<character id="player">
+		<statement id="whatDias">Look's like something can be placed here.</statement>
+		<statement id="openSesame">Open sesame!</statement>
+		<statement id="notMoving">Doesn't look like he wants to move.</statement>
+		<statement linkEntityId="brokeMerchant" id="whereGo" link="whereGo2">Where did that go?</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="brokeMerchant">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xd2aa72</skinColor>
+			<hairColor>0x999999</hairColor>
+			<mouth>scuba</mouth>
+			<marks>an_brokemerch</marks>
+			<hair>an_brokemerch</hair>
+			<shirt>an_brokemerch</shirt>
+			<pants>an_brokemerch</pants>
+			<overshirt>an_brokemerch</overshirt>
+			<overpants>an_brokemerch</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1260</x>
+			<y>1438</y>
+		</position>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" baseVolume="0.8" loop="true">arab1_main_theme.mp3</asset>
+		<asset exclusiveType="true" triggeredByEvent="openSesame">arab1_open_sesame.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset baseVolume="1.8" loop="true">winter_wind_01_loop.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="baseGround">ls_water_splash_01.mp3, ls_water_splash_02.mp3, ls_water_splash_03.mp3</asset>
+		<asset id="sand">ls_sand_01.mp3, ls_sand_02.mp3</asset>
+		<asset id="floor">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="stone">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="entranceStone">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="awning">fs_sand_01.mp3, fs_sand_02.mp3, fs_sand_03.mp3, fs_sand_04.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="baseGround">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3</asset>
+		<asset id="sand">fs_sand_01.mp3, fs_sand_02.mp3, fs_sand_03.mp3, fs_sand_04.mp3</asset>
+		<asset id="floor">fs_concrete_01.mp3, fs_concrete_02.mp3</asset>
+		<asset id="stone">fs_concrete_01.mp3, fs_concrete_02.mp3</asset>
+		<asset id="entranceStone">fs_concrete_01.mp3, fs_concrete_02.mp3</asset>
+		<asset id="awning">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>5445</right>
+		<bottom>1490</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>0</top>
+		<right>5545</right>
+		<bottom>1455</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<absoluteFilePaths>scenes/arab1/shared/dialog.xml</absoluteFilePaths>
+	<assets>bundle.zip,backdrop.zip</assets>
+	<layers>
+		<layer>
+			<asset>backdrop.zip</asset>
+		</layer>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>120</x>
+			<y>1440</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.arab1.adMixed2.AdMixed2</scene> 
+		<x>1874</x>
+		<y>1045</y>
+		<label>
+			<text>Go Left</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>250</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.arab1.bazaar.Bazaar</scene>
+				<x>3400</x>
+				<y>1550</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.arab1.desert.Desert</scene>
+				<x>120</x>
+				<y>1440</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	<door id="door2">
+		<scene>game.scenes.arab1.adStreet3.AdStreet3</scene>
+		<x>50</x>
+		<y>1045</y>
+		<direction>right</direction>
+		<label>
+			<text>Go Right</text>
+			<type>exitRight</type>
+			<offset>
+				<x>-250</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.arab1.desert.Desert</scene>
+				<x>5303</x>
+				<y>1455</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.arab1.cliff.Cliff</scene>
+				<x>250</x>
+				<y>1420</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+</doors></file>
+
+</merged>

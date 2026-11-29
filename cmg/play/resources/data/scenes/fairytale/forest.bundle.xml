@@ -1,0 +1,203 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+			<hit color="0xffff00" id="ceiling">
+				<component type="ceiling"/>
+			</hit>
+			<hit color="0x00ff00" id="floor" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit id="baseGround" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x00FFFF" id="wood" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x6600CC" id="plank" platform="true">
+				<component type="platform"/>
+			</hit>
+		</hits>
+	</file>
+	<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement id="owl">Hoo knows when she might wake up?</statement>
+				<statement triggeredByEvent="oh_boy">Oh boy... He's here.</statement>
+				<statement triggeredByEvent="nice_wolfy">Nice wolfy... Do you like... Hotdogs?... Candy?... Beans?... Pizza?</statement>
+				<statement triggeredByEvent="hes_bonkers">Wow, he really likes it. Better tell the others.</statement>
+			</character>
+		</dialogs>
+	</file>
+	<file path="/npcs.xml">
+		<npcs>
+			<npc id="red">
+				<skin>
+					<gender>female</gender>
+					<skinColor>0xD18F6B</skinColor>
+					<hairColor>0x442419</hairColor>
+					<eyes>eyes</eyes>
+					<mouth>skullchinamerch</mouth>
+					<hair>ev_red_riding_hood</hair>
+					<shirt>ev_red_riding_hood</shirt>
+					<pants>ev_red_riding_hood</pants>
+					<overpants>ev_red_riding_hood</overpants>
+					<eyeState>squint</eyeState>
+				</skin>
+				<position>
+					<x>3900</x>
+					<y>415</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+		</npcs>
+	</file>
+	<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">Twisted_Old_Forest.mp3</asset>
+			</sound>
+
+			<sound type="ambient">
+				<asset loop="true" baseVolume="2.0">forest_loop.mp3</asset>
+			</sound>
+
+			<sound action="doorOpened" type="effects">
+				<asset id="doorThrone">door_hatch_01.mp3</asset>
+			</sound>
+				
+			<sound action="start" type="effects">
+				<asset id="owlInteraction" loop="true" modifiers="effects,position">owl_snore.mp3</asset>
+				<asset id="flies1" loop="true" modifiers="effects,position" >myth_sparkle_loop_01.mp3</asset>
+				<asset id="flies2" loop="true" modifiers="effects,position" >myth_sparkle_loop_01.mp3</asset>
+				<asset id="flies3" loop="true" modifiers="effects,position" >myth_sparkle_loop_01.mp3</asset>
+				<asset id="flies4" loop="true" modifiers="effects,position" >myth_sparkle_loop_01.mp3</asset>
+				<asset id="flies5" loop="true" modifiers="effects,position" >myth_sparkle_loop_01.mp3</asset>
+			</sound>
+				
+			<sound type="effects">
+				<asset triggeredByEvent="bush">bush_rustle_01.mp3</asset>
+				<asset triggeredByEvent="growl">bear_growl_02.mp3</asset>
+				<asset triggeredByEvent="growl2">bear_growl_01.mp3</asset>
+				<asset triggeredByEvent="bush2">fs_hard_grass_02.mp3</asset>
+				<asset triggeredByEvent="growling" baseVolume=".3">savage_wolf_growl_01_L.mp3</asset>
+				<asset triggeredByEvent="growling2" baseVolume=".5">bear_growl_01.mp3</asset>
+				<asset triggeredByEvent="toss">whoosh_08.mp3</asset>
+				<asset triggeredByEvent="lands">whoosh_02.mp3</asset>
+				<asset triggeredByEvent="slides">slide_card_01.mp3</asset>
+				<asset triggeredByEvent="surprise">event_07.mp3</asset>
+				<asset triggeredByEvent="sniff" baseVolume=".5">dog_sniffing_01_loop.mp3</asset>
+				<asset triggeredByEvent="happy">fs_hard_grass_02.mp3</asset>
+				<asset triggeredByEvent="bite" baseVolume=".5">dog_chomp_01.mp3</asset>
+				<asset triggeredByEvent="jumps">wolf_happy.mp3</asset>
+				<!--<asset triggeredByEvent="lands">ls_gravel_02.mp3</asset>-->
+			</sound>
+			
+			<sound action="impact" type="effects">
+				<asset id="floor">ls_grass_01.mp3, fs_grass_02.mp3</asset>
+				<asset id="baseGround">ls_grass_01.mp3, fs_grass_02.mp3</asset>
+				<asset id="wood">ls_tree_01.mp3, ls_tree_02.mp3</asset>
+				<asset id="plank">ls_old_wood_plank_01.mp3, ls_old_wood_plank_02.mp3</asset>
+			</sound>
+			
+			<sound action="step" type="effects">
+				<asset id="floor">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+				<asset id="baseGround">fs_sand_01.mp3, fs_sand_02.mp3, fs_sand_03.mp3, fs_sand_04.mp3</asset>
+				<asset id="wood">fs_tree_01.mp3, fs_tree_02.mp3, fs_tree_03.mp3, fs_tree_04.mp3</asset>
+				<asset id="plank">fs_old_wood_plank_01.mp3, fs_old_wood_plank_02.mp3, fs_old_wood_plank_03.mp3, fs_old_wood_plank_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>387</left>
+				<top>100</top>
+				<right>3920</right>
+				<bottom>3220</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>387</left>
+				<top>100</top>
+				<right>3920</right>
+				<bottom>3270</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+			<assets>interactive.zip,layers.zip</assets>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<defaultPosition>
+					<x>3700</x>
+					<y>415</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+	<file path="/doors.xml">
+		<doors>
+			<door id="door1">
+				
+				<scene>game.scenes.fairytale.mainStreet.MainStreet</scene>
+				<x>500</x>
+				<y>900</y>
+				<label>
+					<text>Go Back</text>
+					<type>exitRight</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+			<door id="door2">
+				<scene>game.scenes.fairytale.cabin.Cabin</scene>
+				<x>200</x>
+				<y>614</y>
+				<label>
+					<text>Enter</text>
+					<type>exit3D</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+			<door id="doorQuest" triggeredByEvent="test_quest_step2_started">
+				<visual>animVisual</visual>
+				<inverseVisual>false</inverseVisual>
+				<scene>game.scenes.hub.winterEventTown.WinterEventTown</scene>
+				<x>532</x>
+				<y>1823</y>
+				<label>
+					<text>Enter</text>
+					<type>exit3D</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

@@ -1,0 +1,113 @@
+<merged>
+
+<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true" baseVolume="0.5">haunted_house.mp3</asset>
+			</sound>
+
+			<sound type="ambient">
+				<asset loop="true">fire_01_L.mp3</asset>
+			</sound>
+
+			<sound action="doorOpened" type="effects">
+				<asset id="doorThrone">door_hatch_01.mp3</asset>
+			</sound>
+			
+			<sound type="music">
+				<asset triggeredByEvent="surprise">catastrophicevent.mp3</asset>
+				</sound>
+
+			<sound type="effects">
+				<asset id="boulder" triggeredByEvent="move_boulder">heavy_rock_drag_01_loop.mp3</asset>
+				<asset exclusiveType="true" id="head1" triggeredByEvent="idle">myth_cerb_idle_01_loop.mp3</asset>
+				<asset exclusiveType="true" id="head1" triggeredByEvent="chomp1">dog_chomp_01.mp3</asset>
+				<asset exclusiveType="true" id="head2" triggeredByEvent="chomp2">dog_chomp_01.mp3</asset>
+				<asset exclusiveType="true" id="head3" triggeredByEvent="chomp3">dog_chomp_01.mp3</asset>
+				<asset triggeredByEvent="hops">whoosh_08.mp3</asset>
+				<asset triggeredByEvent="lands">ls_gold_01.mp3</asset>
+				<asset triggeredByEvent="laughs">rumple_laugh1.mp3</asset>
+				<asset triggeredByEvent="lunges">arrow_whoosh_01.mp3</asset>
+				<asset triggeredByEvent="lands2">ls_gold_02.mp3</asset>
+				<asset triggeredByEvent="stepsBack">metal_shake_01</asset>
+				<asset triggeredByEvent="falls">gold_impact.mp3</asset>
+				<asset triggeredByEvent="scoots">ls_chains_01.mp3</asset>
+				<asset triggeredByEvent="kicks">coins_large_rustle_01.mp3</asset>
+				<asset triggeredByEvent="giggle">metal_bounce_01.mp3</asset>
+				<asset triggeredByEvent="laughs2">rumple_laugh2.mp3</asset>
+				<asset triggeredByEvent="lunges2">whoosh_05.mp3</asset>
+				<asset triggeredByEvent="lands3">ls_gold_03.mp3</asset>
+				<asset triggeredByEvent="transform">gust_of_wind.mp3</asset>
+				<asset triggeredByEvent="transform2">transition_05.mp3</asset>
+				<asset triggeredByEvent="monster">creepy_monsters_2.mp3</asset>
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="floor">ls_sand_01.mp3, ls_sand_02.mp3</asset>
+				<asset id="baseGround">ls_sand_01.mp3, ls_sand_02.mp3</asset>
+			</sound>
+			<sound action="step" type="effects">
+				<asset id="floor">fs_sand_01.mp3, fs_sand_02.mp3, fs_sand_03.mp3, fs_sand_04.mp3</asset>
+				<asset id="baseGround">fs_sand_01.mp3, fs_sand_02.mp3, fs_sand_03.mp3, fs_sand_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>1080</right>
+				<bottom>670</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>0</left>
+				<top>0</top>
+				<right>1080</right>
+				<bottom>570</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+			<assets>bundle.zip</assets>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive2.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<scale>.5</scale>
+				<defaultPosition>
+					<x>380</x>
+					<y>570</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+
+	<file path="/doors.xml">
+		<doors>
+			<door id="door1">
+				<scene>game.scenes.fairytale.forest.Forest</scene>
+				<x>3400</x>
+				<y>3150</y>
+				<label>
+					<text>Exit</text>
+					<type>exitLeft</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

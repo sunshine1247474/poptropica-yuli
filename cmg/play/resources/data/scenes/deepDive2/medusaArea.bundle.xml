@@ -1,0 +1,165 @@
+<merged>
+	
+<file path="/hits.xml"><hits>
+	<hit color="0x0066ff" id="cave">
+		<component type="radial"/>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit id="d1" platform="true">
+		<component type="wall"/>
+	</hit>
+	<hit id="d2" platform="true">
+		<component type="wall"/>
+	</hit>
+	<hit id="d3" platform="true">
+		<component type="wall"/>
+	</hit>
+	<hit id="d4" platform="true">
+		<component type="wall"/>
+	</hit>
+	<hit id="d5" platform="true">
+		<component type="wall"/>
+	</hit>
+	<hit id="d6" platform="true">
+		<component type="radial"/>
+	</hit>
+	<hit id="d7" platform="true">
+		<component type="wall"/>
+	</hit>
+</hits></file>
+	
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+    </character>
+	<character id="cam">
+		<statement id="circuitry">Is that circuitry? It looks like an electrical system!</statement>
+		<statement id="keepDistance">Keep your distance! They'll overload your ship.</statement>
+		<statement id="openDoors">It opened that door. Maybe you can use the hydromedusae to open the others!</statement>
+		<statement id="astonishing">Astonishing... The energy from that fish is powering something somewhere else!</statement>
+	</character>
+	<character id="dummyPlayer">
+		<statement id="zap">Ahh!</statement>
+	</character>
+</dialogs></file>
+	
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">atlantis_2_main_theme.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset loop="true">under_water_02_loop.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<!-- scene sounds -->
+		<asset triggeredByEvent="attack">electric_field_01_loop.mp3</asset>
+		<asset triggeredByEvent="zap">electric_zap_06.mp3</asset>
+		<asset triggeredByEvent="doorOpen">door_hatch_01.mp3</asset>
+		<asset triggeredByEvent="got_puzzle_piece_1">points_ping_01c.mp3</asset>
+		<asset triggeredByEvent="got_puzzle_piece_3">points_ping_01c.mp3</asset>
+		<asset triggeredByEvent="tankOn">power_on_07.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset allowOverlap="false" baseVolume="0.5" id="cave">cart_bump_01.mp3,cart_bump_02.mp3,cart_bump_03.mp3</asset>
+	</sound>
+</sounds></file>
+	
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>72</left>
+		<top>73</top>
+		<right>3526</right>
+		<bottom>1833</bottom>
+	</cameraLimits>
+	<bounds>
+		<left>-150</left>
+		<top>-150</top>
+		<right>3526</right>
+		<bottom>2033</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<absoluteFilePaths>scenes/deepDive2/shared/dialog.xml</absoluteFilePaths>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>197</x>
+			<y>1048</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+	
+<file path="/doors.xml"><doors>
+	<door id="predatorDoor">
+		<scene>game.scenes.deepDive2.predatorArea.PredatorArea</scene>
+		<x>2322</x>
+		<y>3950</y>
+		<label>
+			<text>GO UP</text>
+			<type>exitUp</type>
+			<offset>
+				<x>0</x>
+				<y>150</y>
+			</offset>
+		</label>
+	</door>
+	<door id="pipesDoor">
+		<scene>game.scenes.deepDive2.pipeRoom.PipeRoom</scene>
+		<x>1550</x>
+		<y>70</y>
+		<label>
+			<text>GO DOWN</text>
+			<type>exitDown</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="alienDoor">
+		<scene>game.scenes.deepDive2.adMixed2.AdMixed2</scene>
+		<x>1880</x>
+		<y>1080</y>
+		<direction>left</direction>
+		<label>
+			<text>GO LEFT</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>-150</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.deepDive2.alienDoor.AlienDoor</scene>
+				<x>2510</x>
+				<y>650</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.deepDive2.medusaArea.MedusaArea</scene>
+				<x>197</x>
+				<y>1048</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+</doors></file>
+
+</merged>

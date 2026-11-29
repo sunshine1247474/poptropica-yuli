@@ -1,0 +1,205 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>wireCutters</id>
+		<asset>wireCutters.zip</asset>
+		<x>1026</x>
+		<y>2050</y>
+		<label>
+			<text>Examine</text>
+			<type>exitDown</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit color="0x00eeff" id="air">
+		<component type="mover">
+			<acceleration>
+				<x>0</x>
+				<y>-1800</y>
+			</acceleration>
+			<friction>
+				<x>600</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+	
+	<hit color="0x009900" id="underVent" platform="true">
+		<component type="platform">
+			<stickToPlatforms>false</stickToPlatforms>
+		</component>
+	</hit>
+	<hit color="0x9966ff" id="underVentSnow" platform="true">
+		<component type="platform">
+			<stickToPlatforms>false</stickToPlatforms>
+		</component>
+	</hit>
+	<hit color="0xCCB5CB" id="ventFloor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x15A2FF" id="snow" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xD25131" id="barrels" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xC7A223" id="sand" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xA97138" id="dirt" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x677C63" id="muck" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement triggeredByEvent="gotItem_wireCutters">Hmm, these might come in handy.</statement>
+		<statement triggeredByEvent="entered_vents">I wonder where these vents lead to...</statement>
+	</character>
+</dialogs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Factory_Theme.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">air_ducts_1.mp3</asset>
+	</sound>
+	
+	<sound action="doorOpened" type="effects">
+		<asset>door_squeaky_metal_swing_01.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<!-- <asset triggeredByEvent="gotItem_wireCutters">card_get.mp3</asset> -->
+	</sound>
+	
+	<sounds action="impact" type="effects">
+		<asset id="air">air_ducts_1.mp3</asset>
+		<asset id="underVent">ls_thin_metal_verb_01.mp3, ls_thin_metal_verb_02.mp3</asset>
+		<asset id="ventFloor">ls_thin_metal_verb_01.mp3, ls_thin_metal_verb_02.mp3</asset>
+		<asset id="snow">ls_crisp_snow_01.mp3</asset>
+		<asset id="underVentSnow">ls_crisp_snow_01.mp3</asset>
+		<asset id="barrels">ls_metal_verb_01.mp3, ls_metal_verb_02.mp3</asset>
+		<asset id="sand">ls_sand_01.mp3, ls_sand_02.mp3</asset>
+		<asset id="dirt">ls_dirt_01.mp3, ls_dirt_02.mp3</asset>
+		<asset id="muck">ls_squishy_muck_01.mp3, ls_squishy_muck_02.mp3</asset>
+	</sounds>
+	
+	<sounds action="step" type="effects">
+		<asset id="underVent">fs_thin_metal_verb_01.mp3, fs_thin_metal_verb_02.mp3, fs_thin_metal_verb_03.mp3, fs_thin_metal_verb_04.mp3</asset>		
+		<asset id="ventFloor">fs_thin_metal_verb_01.mp3, fs_thin_metal_verb_02.mp3, fs_thin_metal_verb_03.mp3, fs_thin_metal_verb_04.mp3</asset>
+		<asset id="snow">fs_crisp_snow_01.mp3, fs_crisp_snow_02.mp3, fs_crisp_snow_03.mp3, fs_crisp_snow_04.mp3</asset>
+		<asset id="underVentSnow">fs_crisp_snow_01.mp3, fs_crisp_snow_02.mp3, fs_crisp_snow_03.mp3, fs_crisp_snow_04.mp3</asset>
+		<asset id="barrels">fs_metal_verb_01.mp3, fs_metal_verb_02.mp3, fs_metal_verb_03.mp3, fs_metal_verb_04.mp3</asset>
+		<asset id="sand">fs_sand_01.mp3, fs_sand_02.mp3, fs_sand_03.mp3, fs_sand_04.mp3</asset>
+		<asset id="dirt">fs_dirt_01.mp3, fs_dirt_02.mp3, fs_dirt_03.mp3, fs_dirt_04.mp3</asset>
+		<asset id="muck">fs_squishy_muck_01.mp3, fs_squishy_muck_02.mp3, fs_squishy_muck_03.mp3, fs_squishy_muck_04.mp3</asset>
+	</sounds>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>5268</right>
+		<bottom>2632</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>25</left>
+		<top>0</top>
+		<right>5268</right>
+		<bottom>2672</bottom>
+	</bounds>
+	<assets>bundle.zip</assets>
+	<data>doors.xml,items.xml,hits.xml,sounds.xml,dialog.xml</data>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>2525</x>
+			<y>160</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.carrot.processing.Processing</scene>
+		<x>300</x>
+		<y>404.1</y>
+		<label>
+			<text>Enter</text>
+			<asset>exit3D</asset>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="door2">
+		<scene>game.scenes.carrot.engine.Engine</scene>
+		<x>3132</x>
+		<y>704</y>
+		<label>
+			<text>Enter</text>
+			<asset>exit3D</asset>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="door3">
+		<scene>game.scenes.carrot.freezer.Freezer</scene>
+		<x>532</x>
+		<y>296.8</y>
+		<label>
+			<text>Enter</text>
+			<asset>exit3D</asset>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="door4">
+		<scene>game.scenes.carrot.loading.Loading</scene>
+		<x>467</x>
+		<y>760.8</y>
+		<label>
+			<text>Enter</text>
+			<asset>exit3D</asset>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

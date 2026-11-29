@@ -1,0 +1,128 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xA8CFFF" id="ice" platform="true">
+		<component type="platform">
+		<stickToPlatforms>true</stickToPlatforms>
+			<friction>
+				<x>500</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+	<hit color="0x00E1E1" id="lamp" platform="true">
+		<component type="platform">
+		<stickToPlatforms>true</stickToPlatforms>
+			<friction>
+				<x>500</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform">
+			<friction>
+				<x>500</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+	<hit id="reflectiveFloor">
+		<component type="reflective">
+		    <surface>1</surface>
+		    <type>default</type>
+		    <offsetX>0</offsetX>
+		    <offsetY>0</offsetY>
+		    <alpha>0.25</alpha>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement triggeredByEvent="teleport_finished">Brrr. How do I get out of here and around that drone?</statement>
+		<statement id="console">A security system. And a note!</statement>
+	</character>
+</dialogs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">freezer_room.mp3</asset>
+	</sound>
+	
+	<sound action="doorOpened" type="effects">
+		<asset>door_squeaky_metal_swing_01.mp3</asset>
+	</sound>
+
+	<sound type="effects">
+		<asset triggeredByEvent="wire_cut_0">cut_wire_01.mp3</asset>
+		<asset triggeredByEvent="wire_cut_1">cut_wire_01.mp3</asset>
+		<asset triggeredByEvent="wire_cut_2">cut_wire_01.mp3</asset>
+		<asset triggeredByEvent="security_disabled">machine_state_01.mp3</asset>
+		<asset triggeredByEvent="security_open_close">metal_panel_open_01.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="ice">ls_crisp_snow_slide_01.mp3, ls_crisp_snow_01.mp3, ls_crisp_snow_02.mp3</asset>
+		<asset id="lamp">ls_crisp_snow_slide_01.mp3, ls_crisp_snow_01.mp3, ls_crisp_snow_02.mp3</asset>
+		<asset id="baseGround">ls_glass_01.mp3, ls_glass_02.mp3, ls_glass_slide_01.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="ice">fs_crisp_snow_01.mp3, fs_crisp_snow_02.mp3, fs_crisp_snow_03.mp3, fs_crisp_snow_04.mp3</asset>
+		<asset id="lamp">fs_crisp_snow_01.mp3, fs_crisp_snow_02.mp3, fs_crisp_snow_03.mp3, fs_crisp_snow_04.mp3</asset>
+		<asset id="baseGround">fs_glass_01.mp3, fs_glass_02.mp3, fs_glass_03.mp3, fs_glass_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1045</right>
+		<bottom>1052</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>45</left>
+		<top>0</top>
+		<right>1000</right>
+		<bottom>970</bottom>
+	</bounds>
+	<assets>bundle.zip</assets>
+	<data>doors.xml,sounds.xml,hits.xml,dialog.xml</data>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>345</x>
+			<y>970</y>
+		</defaultPosition>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.carrot.vent.Vent</scene>
+		<x>4567</x>
+		<y>2580.8</y>
+		<label>
+			<text>Enter</text>
+			<asset>exit3D</asset>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

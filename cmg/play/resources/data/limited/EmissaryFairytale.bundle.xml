@@ -1,0 +1,81 @@
+<merged>
+	
+<file path="/campaign.xml"><campaign>
+  	<campaignId>EmissaryFairytale</campaignId> <!-- *** Must match campaign folder name -->
+	<lockVideo>true</lockVideo> <!-- overrides locked video flag in hotspots.xml -->
+	 <version>2</version> <!-- version number that doesn't use steet paths -->
+	<clickUrls>
+		<clickUrl id="Default">pop://gameplay/hub/game.scenes.fairytale.mainStreet.MainStreet/1250,910</clickUrl> <!-- Default clickURL as catch-all (use ad building clickURL)-->
+	</clickUrls>
+</campaign></file><file path="/custom.xml"><ad>
+	<offset>
+		<x>-349</x>
+		<y>-739</y>
+	</offset>
+</ad></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="limited_ft">
+		<statement link="response_fairytale">Will you help take back the happy endings for the people of fairytale island?</statement>
+		<conversation id="response_fairytale">
+			<exchange>
+				<question triggerEventArgs="load_island_fairytale_mainStreet" triggerEvent="triggerEvent">Sure.</question>
+			</exchange>
+			<exchange>
+				<question>Perhaps later.</question>
+			</exchange>
+		</conversation>
+	</character>
+</dialogs></file>
+
+<file path="/doors.xml"><doors>
+</doors></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x333333" id="customHitOne" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/hotspots.xml"><hotspots>
+</hotspots></file>
+
+<file path="/npcs.xml"><npcs>
+	<!-- use this for bitmapped NPC -->
+	<npc id="limited_ft" variant="movieclip">
+		<movieClip>limited/EmissaryFairytale/fairytaleNPC.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>right</direction>
+		<position>
+			<x>100</x> <!-- from left edge of ad unit -->
+			<y>745</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+</npcs></file>
+
+<file path="/scene.xml"><scene>
+	<data>custom.xml,dialog.xml,doors.xml,hits.xml,hotspots.xml,npcs.xml,tracking.xml</data>
+
+	<layers>
+		<layer id="custom_background_fairytale">
+			<asset>background.zip</asset>
+		</layer>
+		<layer id="custom_bitmap_hits">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer id="custom_interactive_fairytale" hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+</scene></file>
+
+<file path="/tracking.xml"><tracking>
+	<track id="limited_ft">
+		<event>EngagedOutsideNPC</event>
+		<choice>Fairytale</choice> <!-- *** npc name -->
+		<triggerImpression>true</triggerImpression>
+	</track>
+</tracking></file>
+
+</merged>

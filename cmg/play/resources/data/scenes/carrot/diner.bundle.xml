@@ -1,0 +1,220 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xff0000" id="bounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-600</y>
+			</velocity>
+		</component>
+	</hit>
+	
+	<hit color="0x4E8CCC" id="counterTops" platform="true">
+		<component type="platform"/>		
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit id="reflectiveFloor">
+		<component type="ignore-reflective">
+		    <surface>1</surface>
+		    <type>default</type>
+		    <offsetX>0</offsetX>
+		    <offsetY>0</offsetY>
+		    <alpha>0.25</alpha>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="char1">
+		<conversation>
+			<exchange>
+				<question>Who are those people on the bulletin?</question>
+				<answer triggerEventArgs="show_poster" triggerEvent="triggerEvent">Those are some of the people who went missing with the carrots. Recognize any of them?</answer>
+			</exchange>
+		</conversation>
+		<statement event="destroyed_rabbot">Grazie tanto! Thank you for bringing back business!</statement>
+	</character>
+	<character id="waitress">
+		<conversation>
+			<exchange>
+				<question>Did you see where all the carrots went?</question>
+				<answer triggerEventArgs="talked_with_waitress" triggerEvent="completeEvent">No, kid. This place is deserted. Not even Charlie's cat comes for milk anymore.</answer>
+			</exchange>
+		</conversation>
+		<conversation event="destroyed_rabbot">
+			<exchange>
+				<question>How's work?</question>
+				<answer>Things are going much better now!</answer>
+			</exchange>
+		</conversation>
+		<conversation event="gotItem_bowlOfMilk">
+			<exchange>
+				<question>Thanks for the milk.</question>
+				<answer>No problem, honey.</answer>
+			</exchange>
+		</conversation>
+		<conversation event="gotItem_emptyBowl">
+			<exchange>
+				<question>Can you fill this bowl with milk?</question>
+				<answer triggerEventArgs="emptyBowl,bowlOfMilk" triggerEvent="exchangeItems">Sure!</answer>
+			</exchange>
+		</conversation>
+	</character>
+	<character id="char3">
+		<statement>I wouldn't be here if it weren't for you!</statement>
+	</character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xF4D8B0</skinColor>
+			<hairColor>0x55402D</hairColor>
+			<mouth>14</mouth>
+			<marks>shadow2</marks>
+			<hair>dinercook</hair>
+			<shirt>1</shirt>
+			<pants>2</pants>
+			<item>spatula</item>
+			<overshirt>dinercook</overshirt>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>232</x>
+			<y>473</y>
+		</position>
+		<range>
+			<x>150</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc event="destroyed_rabbot" id="char1">
+		<skin>
+			<mouth>5</mouth>
+		</skin>
+	</npc>
+	<npc id="waitress" questMarker="talked_with_mayor,talked_with_waitress">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xFFD7BB</skinColor>
+			<hairColor>0xF2C100</hairColor>
+			<mouth>10</mouth>
+			<hair>dinerwaitress</hair>
+			<shirt>dinerwaitress</shirt>
+			<pants>dinerwaitress</pants>
+			<item>pitcher</item>
+			<overpants>dinerwaitress</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1007</x>
+			<y>473</y>
+		</position>
+		<range>
+			<x>150</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc event="destroyed_rabbot" id="waitress">
+		<skin>
+			<mouth>11</mouth>
+		</skin>
+	</npc>
+	<npc event="destroyed_rabbot" id="char3">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xB77E48</skinColor>
+			<hairColor>0x000000</hairColor>
+			<mouth>11</mouth>
+			<hair>39</hair>
+			<shirt>23</shirt>
+			<pants>9</pants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1638</x>
+			<y>473</y>
+		</position>
+		<range>
+	<x>0</x>
+<y>0</y>
+</range>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">ghost_town_indoors.mp3</asset>
+	</sound>
+	
+	<sound action="doorOpened" type="effects">
+		<asset>openDoor_pushBar.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="bounce">ls_spring_misc_furniture_01.mp3, ls_spring_misc_furniture_02.mp3, ls_spring_misc_furniture_03.mp3</asset>
+		<asset id="counterTops">ls_hard_plastic_01.mp3, ls_hard_plastic_02.mp3</asset>
+		<asset id="baseGround">ls_linoleum_01.mp3, ls_linoleum_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="counterTops">fs_hard_plastic_01.mp3, fs_hard_plastic_02.mp3, fs_hard_plastic_03.mp3, fs_hard_plastic_04.mp3</asset>
+		<asset id="baseGround">fs_linoleum_01.mp3, fs_linoleum_02.mp3, fs_linoleum_03.mp3, fs_linoleum_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1916</right>
+		<bottom>532</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>40</left>
+		<top>0</top>
+		<right>1880</right>
+		<bottom>475</bottom>
+	</bounds>
+	<assets>bundle.zip</assets>
+	<data>doors.xml,dialog.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset><tileSize>1024</tileSize>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1515</x>
+			<y>475</y>
+		</defaultPosition>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.carrot.mainStreet.MainStreet</scene>
+		<x>923</x>
+		<y>940</y>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

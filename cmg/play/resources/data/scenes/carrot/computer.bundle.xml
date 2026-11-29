@@ -1,0 +1,70 @@
+<merged>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="drHare">
+		<statement event="RabbotHit1">You fool! Watch where you're going!</statement>
+		<statement event="RabbotHit2">What are you doing!? You'll destroy my Rabbot!</statement>
+		<statement event="RabbotHit3">You'll pay for this!!!</statement>
+		<statement event="RabbotHit4">Aaaaaaaah!!!!</statement>
+	</character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="drHare" variant="head">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0x4A2C17</hairColor>
+			<mouth>drhare</mouth>
+			<facial>drhare</facial>
+			<hair>35</hair>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>0</x>
+			<y>0</y>
+		</position>
+		<direction>right</direction>	
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true" triggeredByEvent="rabbot_launch">Train_Finale_B.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset triggeredByEvent="keyboard_press_1">keyboard_type_01.mp3</asset>
+		<asset triggeredByEvent="keyboard_press_2">keyboard_type_02.mp3</asset>
+		<asset triggeredByEvent="keyboard_press_3">keyboard_type_03.mp3</asset>
+		<asset triggeredByEvent="enter_press">keyboard_enter_01.mp3</asset>
+		
+		<asset triggeredByEvent="rabbot_launch">rabbot_launch_scene_01.mp3</asset>
+		
+		<asset triggeredByEvent="rabbot_hit">console_rabbot_damage.mp3</asset>
+		<asset triggeredByEvent="dr_hare_talk">console_speech_bubble.mp3</asset>
+		
+		<asset triggeredByEvent="destroyed_rabbot">console_rabbot_destroyed.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<bounds>
+		<left>20</left>
+		<top>0</top>
+		<right>1397</right>
+		<bottom>653</bottom>
+	</bounds>
+	<assets>bundle.zip</assets>
+	<data>npcs.xml,dialog.xml,sounds.xml</data>
+	<player>
+		<defaultPosition>
+			<x>260</x>
+			<y>615</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+</merged>

@@ -1,0 +1,134 @@
+<merged>
+	
+<file path="/hits.xml"><hits>
+	<hit color="0x0066ff" id="metalWalls">
+		<component type="radial"/>
+	</hit>
+</hits></file>
+	
+<file path="/dialog.xml"><dialogs>
+	<character id="cam">
+		<statement id="predatorScene">I've got a bad feeling about this place. Be careful.</statement>
+		<statement id="getFish">Those little fish are sticking close by you. It's like they're afraid of something.</statement>
+		<statement id="filmGlyph">What could these markings mean?</statement>
+		<statement id="getStone">These stone fragments are all over the place. Maybe they're related to one another.</statement>
+		<statement id="trapShark">Goblin sharks have been around for 125 million years!</statement>
+		<statement id="trapShark2">Why was it trapped here for so long?</statement>
+	</character>
+	<character id="dummyPlayer">
+    	<statement id="trapShark3">Maybe it was waiting for me.</statement>
+   </character>
+</dialogs></file>
+	
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">dark_atmosphere.mp3</asset>
+		<asset fade="true" exclusiveType="true" loop="true" triggeredByEvent="revealShark">Boss_Battle_Theme.mp3</asset>
+		<asset fade="true" exclusiveType="true" loop="true" triggeredByEvent="sharkTrapped">dark_atmosphere.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset loop="true">dark_low_ambient.mp3</asset>
+	</sound>
+	<sound action="randomEvents" type="effects">
+		<asset triggeredByEvent="getFish">ping_18.mp3</asset>
+		<asset triggeredByEvent="revealShark">frightening_reveal_uw.mp3</asset>
+		<asset triggeredByEvent="glassCrush">break_block_02.mp3</asset>
+		<asset triggeredByEvent="glassHit">glass_break_02.mp3,glass_break_01.mp3</asset>
+		<asset triggeredByEvent="glassBreak">glass_break_03.mp3</asset>
+		<asset triggeredByEvent="sharkChomp">big_pow_04.mp3</asset>
+		<asset triggeredByEvent="sharkEat">chewing_2a.mp3</asset>
+		<asset triggeredByEvent="sharkCharge">myth_air_bubble_01.mp3</asset>
+		<asset triggeredByEvent="sharkTrapped">power_on_07.mp3</asset>
+		<asset triggeredByEvent="got_puzzle_piece_2">points_ping_01c.mp3</asset>
+		<asset triggeredByEvent="got_puzzle_piece_6">points_ping_01c.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset allowOverlap="false" baseVolume="0.5" id="metalWalls">cart_bump_01.mp3,cart_bump_02.mp3,cart_bump_03.mp3</asset>
+	</sound>
+</sounds></file>
+	
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>44</left>
+		<top>754</top>
+		<right>2749</right>
+		<bottom>3895</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>95</left>
+		<top>801</top>
+		<right>2700</right>
+		<bottom>4095</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<absoluteFilePaths>scenes/deepDive2/shared/dialog.xml</absoluteFilePaths>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>350</x>
+			<y>3900</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+	
+<file path="/doors.xml"><doors>
+	<door id="alienDoor">
+		<scene>game.scenes.deepDive2.adMixed1.AdMixed1</scene>
+		<x>1662</x>
+		<y>0</y>
+		<direction>down</direction>
+		<label>
+			<text>GO DOWN</text>
+			<type>exitDown</type>
+			<offset>
+				<x>0</x>
+				<y>-150</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.deepDive2.alienDoor.AlienDoor</scene>
+				<x>2019</x>
+				<y>173</y>
+				<direction>down</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.deepDive2.predatorArea.PredatorArea</scene>
+				<x>350</x>
+				<y>3900</y>
+				<direction>up</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	<door id="medusaDoor">
+		<scene>game.scenes.deepDive2.medusaArea.MedusaArea</scene>
+		<x>1993</x>
+		<y>100</y>
+		<label>
+			<text>GO DOWN</text>
+			<type>exitDown</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

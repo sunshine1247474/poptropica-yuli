@@ -1,0 +1,8 @@
+<!-- set "Click through URL" field in CMS to campaign.xml to support handling of cards -->
+<campaign>
+  	<campaignId>LPSVBB</campaignId> <!-- *** MUST match campaign folder name -->
+	<lockVideo>false</lockVideo> <!-- overrides locked video flag in hotspots.xml -->
+	<clickUrls>
+		<clickUrl id="Default">https://www.roblox.com/games/15536298749/NEW-UGC-Littlest-Pet-Shop</clickUrl>
+	</clickUrls>
+</campaign>

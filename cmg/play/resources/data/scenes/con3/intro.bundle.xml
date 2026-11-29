@@ -1,0 +1,15 @@
+<merged>
+	
+<file path="/scene.xml"><scene>
+	<sceneType>cutscene</sceneType>
+	<data>sounds.xml</data>
+	<assets>intro.zip</assets>
+</scene></file>
+	
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">reign_of_omegon.mp3</asset>
+	</sound>
+</sounds></file>
+
+</merged>

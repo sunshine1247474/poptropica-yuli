@@ -1,0 +1,11 @@
+<part>
+	<id>frozenkid</id>
+	<type>facial</type>
+	<hide>
+		<part>overshirt</part>
+		<part>overpants</part>
+		<part>shirt</part>
+		<part>pants</part>
+		<part>hair</part>
+	</hide>
+</part>
