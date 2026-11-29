@@ -1,0 +1,172 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xAEBBE8" id="snow" platform="true">
+		<component type="platformRebound">
+			<bounce>0</bounce>
+		</component>
+		<component type="platform"/>
+	</hit>
+	<hit color="0xC47B39" id="cobble" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xC4A67D" id="stone" platform="true">
+		<component type="platformRebound">
+			<bounce>0</bounce>
+		</component>
+		<component type="platform"/>
+	</hit>
+	<hit color="0x09C479" id="shingles" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x660000" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xA768A8" id="ice" platform="true">
+		<component type="platform">
+			<friction>
+				<x>1.1</x>
+				<y>0</y>
+			</friction>
+		</component>
+		<component type="platformRebound">
+			<bounce>0</bounce>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement triggeredByEvent="snowFalls" link="line2">If you don't spread cheer,</statement>
+		<statement id="line2">Grapple-Pap'll get ya for one whole year...</statement>
+		<statement triggeredByEvent="ranOff" triggerEvent="triggerEvent" triggerEventArgs="changeScene">Oh man, I better go after her!</statement>
+	</character>
+	</dialogs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">realms_snow.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">cold_winds.mp3</asset>
+	</sound>
+	<sound action="climb" type="effects">
+		<asset allowOverlap="false" id="climb1">rope_strain_02.mp3</asset>
+		<asset allowOverlap="false" id="climb2">rope_strain_02.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="stone">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="cobble">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="bounce">ls_spring_02.mp3, ls_spring_03.mp3</asset>
+		<asset id="snow">ls_crisp_snow_01.mp3, ls_crisp_snow_02.mp3</asset>
+		<asset id="ice">ls_ice_01.mp3, ls_ice_02.mp3</asset>
+		<asset id="shingles">ls_linoleum_01.mp3, ls_linoleum_02.mp3</asset>
+		<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="stone">fs_concrete_01.mp3, fs_concrete_02.mp3</asset>
+		<asset id="cobble">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="snow">fs_crisp_snow_01.mp3, fs_crisp_snow_02.mp3, fs_crisp_snow_03.mp3, fs_crisp_snow_04.mp3</asset>
+		<asset id="ice">fs_ice_01.mp3, fs_ice_02.mp3, fs_ice_03.mp3, fs_ice_04.mp3</asset>
+		<asset id="shingles">fs_linoleum_01.mp3, fs_linoleum_02.mp3, fs_linoleum_03.mp3, fs_linoleum_04.mp3</asset>
+		<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<!--snowFall animation triggers after kicked out of shack scene-->
+		<asset triggeredByEvent="yells">witch_snarlling.mp3</asset>
+		<asset triggeredByEvent="slam">wood_heavy_impact_01.mp3</asset>
+		<asset triggeredByEvent="rumble">heavy_gritty_drag_03.mp3</asset>
+		<asset triggeredByEvent="collapse">Landing_snowMetal.mp3</asset>
+<!--		<asset triggeredByEvent="snowFalls"></asset>
+-->		<!--statueCrash animation triggers after snowFall animation when user clicks statue-->
+		<asset triggeredByEvent="statueClick">knock_snow_01.mp3</asset>
+		<asset triggeredByEvent="slide" baseVolume="2">ls_snow_slide_01.mp3</asset>
+		<asset triggeredByEvent="crash">witch_explosion.mp3</asset>
+		<asset triggeredByEvent="eek">witch_squeal.mp3</asset>
+		<asset triggeredByEvent="doorOpens">witch_door.mp3</asset>
+		<asset triggeredByEvent="runs">witch_run.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>800</top>
+		<right>3490</right>
+		<bottom>4000</bottom>
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>800</top>
+		<right>3490</right>
+		<bottom>4000</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<assets>interactive.zip,layers.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>221</x>
+			<y>3480</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorTown">
+		<scene>game.scenes.hub.winterEventTown.WinterEventTown</scene>
+		<x>3900</x>
+		<y>928</y>
+		<label>
+			<text>Go Left</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="doorShack">
+		<scene>game.scenes.hub.winterEventShack.WinterEventShack</scene>
+		<x>136</x>
+		<y>362</y>
+		<direction>right</direction>
+		<label>
+			<text>Enter</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

@@ -1,0 +1,104 @@
+<merged>
+
+<file path="/custom.xml"><ad>
+	<offset>
+		<x>695</x>
+		<y>1023</y>
+	</offset>
+</ad></file>
+
+<file path="/hits.xml"><hits>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFF0066" id="hiddenHit" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">calm_seas.mp3</asset>
+	</sound>
+<!--	<sound type="ambient">
+		<asset fade="true" loop="true">sunny_clear_day_02_loop.mp3</asset>
+		<asset fade="true" loop="true">light_wind_01_loop.mp3</asset>
+	</sound>-->
+	<sound action="impact" type="effects">
+		<asset id="baseGround">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="baseGround">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>billboard</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1400</right>
+		<bottom>1080</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>0</top>
+		<right>1500</right>
+		<bottom>1040</bottom>
+	</bounds>
+	<data>custom.xml,doors.xml,hits.xml,sounds.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>50</x>
+			<y>1040</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+	<saveLocation>false</saveLocation>
+	<suppressAdPopup>true</suppressAdPopup>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="exitLeft">
+		<scene>dest</scene>
+		<x>0</x>
+		<y>0</y>
+		<direction>left</direction>
+		<label>
+			<text>Go Left</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>60</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="exitRight">
+		<scene>dest</scene>
+		<x>0</x>
+		<y>0</y>
+		<direction>right</direction>
+		<label>
+			<text>Go Right</text>
+			<type>exitRight</type>
+			<offset>
+				<x>-60</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

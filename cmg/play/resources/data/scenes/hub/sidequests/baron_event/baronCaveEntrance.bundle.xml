@@ -1,0 +1,171 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit id="climb1">
+		<component type="climb"/>
+	</hit>
+	<hit id="beach" color="0xFF33CC" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="sand" color="0x00FF00" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x0000ff" id="water">
+		<component type="water">
+			<splashColor1>0xFF339900</splashColor1>
+			<splashColor2>0x33ccff33</splashColor2>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/npcs.xml">
+	<npcs>
+		<npc id="baron">
+			<skin>
+				<gender>female</gender>
+				<skinColor>0xFDDED6</skinColor>
+				<hairColor>0x000000</hairColor>
+				<eyeState>squint</eyeState>
+				<facial>baron</facial>
+				<mouth>sponsormargo</mouth>
+				<pants>ftue_baron</pants>
+				<pack>stor_horseman</pack>
+				<item>baron_torch</item>
+				<shirt>baron</shirt>
+				<overpants>baron</overpants>
+			</skin>
+			<position>
+				<x>3500</x>
+				<y>730</y>
+			</position>
+			<range>
+				<x>0</x>
+				<y>0</y>
+			</range>
+			<direction>right</direction>
+		</npc>
+	</npcs>
+</file>
+
+<file path="/dialog.xml">
+	<dialogs>
+		<character id="baron">
+			<conversation id="a1">
+				<exchange>
+					<question>Where are we?</question>
+					<answer>Somewhere you won't find on your map.</answer>
+				</exchange>
+			</conversation>
+			<statement id="a2">Ack's been hard at work at the dig site.</statement>
+			<statement id="a3">The dig site is just up the hill.</statement>
+			<statement id="a4">I cannot wait to get in there!</statement>
+		</character>
+	</dialogs>
+</file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" baseVolume="0.5" loop="true">ancient_temple.mp3</asset>
+	</sound>
+<sound type="ambient">
+		<!--<asset fade="true" exclusiveType="true" baseVolume="1.2" loop="true">cold_winds.mp3</asset>-->
+		<asset fade="true" exclusiveType="true" baseVolume="1" loop="true">beach_waves_loop.mp3</asset>
+	</sound>
+	
+	<sound action="start" type="effects">
+				<asset id="anim_torch1" loop="true" modifiers="effects,position" baseVolume="2">fire_01_L.mp3</asset>
+				<asset id="anim_torch2" loop="true" modifiers="effects,position" baseVolume="2">fire_01_L.mp3</asset>
+	</sound>
+	
+	<sound type="effects" action="impact">
+		<asset id="sand">ls_sand_01.mp3,ls_sand_02.mp3</asset>
+		<asset id="climb1">ls_grass_01.mp3,ls_grass_02.mp3</asset>
+		<asset id="beach">ls_water_splash_01.mp3,ls_water_splash_02.mp3,ls_water_splash_03.mp3</asset>
+		<asset id="water">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+	</sound>
+	<sound type="effects" action="step">
+		<asset id="sand">fs_sand_01.mp3,fs_sand_02.mp3,fs_sand_03.mp3,fs_sand_04.mp3</asset>
+		<asset id="climb1">fs_grass_01.mp3,fs_grass_02.mp3,fs_grass_03.mp3,fs_grass_04.mp3</asset>
+		<asset id="beach">ls_pond_water_splash_01.mp3,ls_pond_water_splash_02.mp3</asset>
+		<asset id="water">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3, fs_swim_water_01.mp3, fs_swim_water_02.mp3, fs_swim_water_03.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<asset triggeredByEvent="dirt">arrow_hit_dirt_01.mp3</asset>
+		<asset triggeredByEvent="shovel">shovel_dirt_02.mp3</asset>
+		<asset triggeredByEvent="squak">monkey_squawk.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>5190</right>
+		<bottom>825</bottom>
+	</cameraLimits>
+	<bounds>
+		<left>150</left>
+		<top>0</top>
+		<right>5200</right>
+		<bottom>850</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>backdrop.zip</asset>
+		</layer>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>3600</x>
+			<y>730</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door_exit">
+		<scene>game.scenes.hub.baronHouse.BaronHouse</scene>
+		<x>1600</x>
+		<y>600</y>
+		<label>
+			<text>Exit</text>
+			<type>exitUp</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="door_enter">
+		<scene>game.scenes.hub.baronCave.BaronCave</scene>
+		<x>150</x>
+		<y>340</y>
+		<label>
+			<text>Enter</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

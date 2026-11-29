@@ -1,0 +1,93 @@
+<merged>
+
+<file path="/dialog.xml">
+		<dialogs>
+			<character id="blandston">
+				<statement forceOnScreen="true" id="callout5">This is what the ancestors wanted.</statement>
+				<statement forceOnScreen="true" id="callout4">My machine will change all of Goofball Island.</statement>
+				<statement forceOnScreen="true" id="callout3">I couldn't do it all by myself you know.</statement>
+				<statement forceOnScreen="true" id="callout2">Remember.</statement>
+				<statement forceOnScreen="true" id="callout1">Remember!</statement>
+			</character>
+		</dialogs>
+	</file>
+	<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">Villain_Theme.mp3</asset>
+			</sound>
+			<sound action="doorOpened" type="effects">
+				<asset id="doorThrone">door_hatch_01.mp3</asset>
+			</sound>
+			
+	
+			
+			<sound type="effects">
+				<asset triggeredByEvent="popup">spring_string_01.mp3, spring_string_02.mp3, spring_string_03.mp3, spring_string_04.mp3</asset>
+				<asset triggeredByEvent="liftgun">whoosh_05.mp3, whoosh_06.mp3, whoosh_07.mp3, whoosh_08.mp3, whoosh_09.mp3</asset>
+				<asset triggeredByEvent="shoot">raygun_01.mp3, raygun_02.mp3, raygun_03.mp3, raygun_04.mp3</asset>
+				<asset triggeredByEvent="hit">electric_zap_01.mp3, electric_zap_03.mp3, electric_zap_04.mp3, electric_zap_05.mp3, electric_zap_06.mp3</asset>
+				<asset triggeredByEvent="ding2" baseVolume="0.5">churchBell.mp3</asset>
+				<asset triggeredByEvent="ding3" baseVolume="0.2">churchBell.mp3</asset>
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="mud">ls_mud_01.mp3, ls_mud_02.mp3</asset>
+				<asset id="baseGround">ls_mud_01.mp3, ls_mud_02.mp3</asset>
+				<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+				<asset id="stone">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+				<asset id="muck">ls_squishy_muck_01.mp3, ls_squishy_muck_02.mp3</asset>
+				<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+				<asset id="concrete">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+				<asset id="gravel">ls_gravel_01.mp3, ls_gravel_02.mp3</asset>
+				<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+				<asset id="root">ls_hard_plastic_01.mp3, ls_hard_plastic_02.mp3</asset>
+				<asset id="tower">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+				<asset id="basket">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+
+			</sound>
+			
+			<sound action="step" type="effects">
+				<asset id="mud">fs_mud_01.mp3, fs_mud_02.mp3, fs_mud_03.mp3, fs_mud_04.mp3</asset>
+				<asset id="baseGround">fs_mud_01.mp3, fs_mud_02.mp3, fs_mud_03.mp3, fs_mud_04.mp3</asset>
+				<asset id="stone">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+				<asset id="muck">fs_squishy_muck_01.mp3, fs_squishy_muck_02.mp3, fs_squishy_muck_03.mp3, fs_squishy_muck_04.mp3</asset>
+				<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+				<asset id="concrete">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="gravel">fs_gravel_01.mp3, fs_gravel_02.mp3, fs_gravel_03.mp3, fs_gravel_04.mp3</asset>
+				<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+				<asset id="root">fs_hard_plastic_01.mp3, fs_hard_plastic_02.mp3, fs_hard_plastic_03.mp3, fs_hard_plastic_04.mp3</asset>
+				<asset id="tower">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+				<asset id="basket">fs_carpet_01.mp3, fs_carpet_02.mp3, fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>1920</right>
+				<bottom>540</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>0</left>
+				<top>0</top>
+				<right>1920</right>
+				<bottom>470</bottom>
+			</bounds>
+			<data>dialog.xml,sounds.xml</data>
+			<assets>bundle.zip</assets>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+			</layers>
+		</scene>
+	</file>
+
+</merged>

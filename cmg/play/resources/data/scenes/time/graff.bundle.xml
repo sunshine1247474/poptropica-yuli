@@ -1,0 +1,174 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>saltRocks</id>
+		<asset>saltRocks.zip</asset>
+		<x>2939</x>
+		<y>473</y>
+		<label>
+			<text>Examine</text>
+			<type>click</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00ff00" id="windowSill" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x003300" id="chimney" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x006699" id="woodCrate" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x99CC00" id="tileRoof" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="porcupineHit1">
+		<component type="hazard">
+			<visible>porc1</visible>
+			<knockBackVelocity>
+				<x>1500</x>
+				<y>600</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+	<hit id="porcupineHit2">
+		<component type="hazard">
+			<visible>porc2</visible>
+			<knockBackVelocity>
+				<x>1500</x>
+				<y>600</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="char1">
+		<statement>I'm Benjamin Franklin. I wonder what's taking Jefferson so long in there!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<animations loop="true">
+			<animation>game.data.animation.entity.character.Think</animation>
+		</animations>
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0xCCCCCC</hairColor>
+			<mouth>16</mouth>
+			<facial>franklin</facial>
+			<hair>franklin</hair>
+			<shirt>franklin</shirt>
+			<pants>franklin</pants>
+			<item>cane</item>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>2826</x>
+			<y>1546</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Declaration_of_Independence.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">nighttime_crickets.mp3</asset>
+	</sound>
+	<sound action="doorOpened" type="effects">
+		<asset>door_knob_turn_open_01.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="baseGround">ls_dirt_01.mp3, ls_dirt_02.mp3</asset>
+		<asset id="windowSill">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3 </asset>
+		<asset id="chimney">ls_brick_01.mp3, ls_brick_02.mp3</asset>
+		<asset id="woodCrate">ls_wood_plank_01.mp3</asset>
+		<asset id="tileRoof">ls_tile_01.mp3, ls_tile_02.mp3</asset>
+		
+<!-- <asset id="porcupineHit1">porcupine_hit_01.mp3</asset> -->
+<!-- <asset id="porcupineHit2">porcupine_hit_01.mp3</asset> -->
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="baseGround">fs_dirt_01.mp3, fs_dirt_02.mp3, fs_dirt_03.mp3, fs_dirt_04.mp3</asset>
+		<asset id="windowSill">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3</asset>
+		<asset id="chimney">fs_brick_01.mp3, fs_brick_02.mp3, fs_brick_03.mp3, fs_brick_04.mp3</asset>
+		<asset id="tileRoof">fs_tile_01.mp3,fs_tile_02.mp3,fs_tile_03.mp3,fs_tile_04.mp3</asset>
+		<asset id="woodCrate">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3</asset>
+	</sound>
+	<sound type="effects">			
+		<asset allowOverlap="false" triggeredByEvent="hitHazard">porcupine_hit_01.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>3758</right>
+		<bottom>1590</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>3758</right>
+		<bottom>1552</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,items.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1200</x>
+			<y>1560</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.time.graff2.Graff2</scene>
+		<x>127</x>
+		<y>918</y>
+		<label>
+			<text>ENTER</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

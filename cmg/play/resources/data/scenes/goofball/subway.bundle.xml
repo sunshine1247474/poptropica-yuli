@@ -1,0 +1,213 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+			<hit color="0xffff00" id="ceiling">
+				<component type="ceiling"/>
+			</hit>
+			<hit color="0x333333" id="floor" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x333333" id="wood" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="66FF00" id="can" platform="true">
+				<component type="platform"/>
+			</hit>
+			
+			<hit id="baseGround" platform="true">
+				<component type="platform"/>
+			</hit>
+		</hits>
+	</file>
+	<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement>Gotta go after Gram.</statement>
+				<statement triggeredByEvent="cant_use_leaf_blower">I don't think this is of any use here.</statement>
+			</character>
+			<character id="detective">
+				<statement link="no" linkEntityId="player">It... it's the Doctor, they made my arm... goofy! Did you see anyone on your way up?</statement>
+				<statement id="time" link="perps">There's still time! They couldn't have gotten in or out without a buzz.</statement>
+				<statement id="perps" triggerEvent="giveItem" triggerEventArgs="duster" link="hiding">Take this, dust it on the door knob there. It should only have my prints and our perp's!</statement>
+				<statement lockInput="true" id="hiding">The doctor is hiding behind whichever door matches those prints!</statement>
+				<statement event="gotItem_duster">Hurry, dust the knob for prints!</statement>
+			</character>
+			<character id="mayor_follower">
+				<statement id="thataway" triggerEvent="triggerEvent" triggerEventArgs="detective_ran,true">She went that-a-way.</statement>
+			</character>
+		</dialogs>
+	</file>
+	<file path="/npcs.xml">
+		<npcs>
+			<npc id="mayor_follower" event="detective_ran">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0x909090</skinColor>
+					<hairColor>0xfffbd7</hairColor>
+					<eyeState>squint</eyeState>
+					<mouth>sponsoredith</mouth>
+					<facial>goofball_mayor_bland</facial>
+					<hair>goofball_mayor_bland</hair>
+					<pants>goofball_mayor_bland</pants>
+					<shirt>goofball_mayor_bland</shirt>
+					<overshirt>goofball_roped_mayor</overshirt>
+				</skin>
+				<scale>.52</scale>
+				<position>
+					<x>1500</x>
+					<y>1000</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+		</npcs>
+	</file>
+	<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">Mysterious_Night_timey.mp3</asset>
+			</sound>
+
+			<sound type="ambient">
+				<asset loop="true">inside_train.mp3</asset>
+			</sound>
+			<sound action="doorOpened" type="effects">
+				<asset id="doorThrone">door_hatch_01.mp3</asset>
+			</sound>
+			
+			<sound action="climb" type="effects">
+				<asset allowOverlap="false" id="climb1">rope_strain_02.mp3</asset>
+				<asset allowOverlap="false" id="climb2">rope_strain_02.mp3</asset>
+			</sound>
+			<!-- trying to figure out a way to assign audio to a specific entity -->
+			<sound action="start" type="effects">
+				<asset id="drain" loop="true" modifiers="effects,position">water_flow_01_loop.mp3</asset>
+			</sound>
+
+			<sound action="start" type="ambient">
+				<asset id="river" loop="true" modifiers="ambient,position" baseVolume="3.0">lapping_water_loop.mp3</asset>
+				<asset id="pigAnim" loop="true" modifiers="ambient,position" baseVolume="2.0">AMB_ConstructionWork.mp3</asset>
+			</sound>
+			
+			<sound type="effects">
+				<asset triggeredByEvent="train_bg1" baseVolume=".5">train_passing_01.mp3</asset>
+				<asset triggeredByEvent="train_fg1" baseVolume="1">train_passing_02.mp3</asset>
+				<asset triggeredByEvent="train_bg2" baseVolume=".5">train_passing_goofy_01.mp3</asset>
+				<asset triggeredByEvent="train_fg2" baseVolume="1">train_passing_goofy_02.mp3</asset>
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="floor">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+				<asset id="baseGround">ls_gravel_01.mp3, ls_gravel_02.mp3</asset>
+				<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+				<asset id="stone">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+				<asset id="muck">ls_squishy_muck_01.mp3, ls_squishy_muck_02.mp3</asset>
+				<asset id="wood">ls_old_wood_plank_01.mp3, ls_old_wood_plank_01.mp3</asset>
+				<asset id="concrete">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+				<asset id="gravel">ls_gravel_01.mp3, ls_gravel_02.mp3</asset>
+				<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+				<asset id="can">ls_hollow_plastic_01.mp3, ls_hollow_plastic_02.mp3</asset>
+				<asset id="tower">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+				<asset id="basket">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+
+			</sound>
+			
+			<sound action="step" type="effects">
+				<asset id="floor">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+				<asset id="baseGround">fs_gravel_01.mp3, fs_gravel_02.mp3, fs_gravel_03.mp3, fs_gravel_04.mp3</asset>
+				<asset id="stone">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+				<asset id="muck">fs_squishy_muck_01.mp3, fs_squishy_muck_02.mp3, fs_squishy_muck_03.mp3, fs_squishy_muck_04.mp3</asset>
+				<asset id="wood">fs_old_wood_plank_01.mp3, fs_old_wood_plank_02.mp3, fs_old_wood_plank_03.mp3, fs_old_wood_plank_04.mp3</asset>
+				<asset id="concrete">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="gravel">fs_gravel_01.mp3, fs_gravel_02.mp3, fs_gravel_03.mp3, fs_gravel_04.mp3</asset>
+				<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+				<asset id="can">fs_hollow_plastic_01.mp3, fs_hollow_plastic_02.mp3, fs_hollow_plastic_03.mp3, fs_hollow_plastic_04.mp3</asset>
+				<asset id="tower">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+				<asset id="basket">fs_carpet_01.mp3, fs_carpet_02.mp3, fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>4803</right>
+				<bottom>720</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>30</left>
+				<top>30</top>
+				<right>4773</right>
+				<bottom>690</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,vendor_cart.xml</data>
+			<assets>bundle.zip</assets>
+			<layers>
+				<layer hit="true" extraAnimLayer="true">
+					<asset>interactive2.zip</asset>
+				</layer>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer hit="true" extraAnimLayer="true">
+					<asset>interactive3.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<scale>.52</scale>
+				<defaultPosition>
+					<x>730</x>
+					<y>540</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+	<file path="/doors.xml">
+		<doors>
+		<door id="door_dullsville">
+				<scene>game.scenes.goofball.dullsville.Dullsville</scene>
+				<x>1135</x>
+				<y>970</y>
+				<label>
+					<text>Enter</text>
+					<type>exitUp</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+			<!-- would like to associate art with this door so they both can appear at the same time-->
+			<door id="door_underground">
+				<scene>game.scenes.goofball.underground.Underground</scene>
+				<x>100</x>
+				<y>323</y>
+				<label>
+					<text>Enter</text>
+					<type>exitDown</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

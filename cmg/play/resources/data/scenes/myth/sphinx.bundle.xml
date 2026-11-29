@@ -1,0 +1,229 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit id="baseGround">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x993300" id="dirt" platform="true">
+				<component type="platform"/>
+			</hit>
+
+			<hit color="0x006600" id="grass" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x00ff00" id="brick" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x00ff99" id="hardGrass" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x666666" id="rocks" platform="true">
+				<component type="platform"/>
+			</hit>
+
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+			<hit id="climb">
+				<component type="climb"/>
+			</hit>
+			<hit color="0x990099" id="radial">
+				<component type="radial">
+					<rebound>0.1</rebound>
+				</component>
+			</hit>
+			<hit id="waterHit">
+				<component type="water">
+					<splashColor1>0x497276</splashColor1>
+					<splashColor2>0x66EFF7</splashColor2>
+				</component>
+			</hit>
+		</hits>
+	</file>
+
+<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement id="what">What do I have to do?</statement>
+				<statement id="door_locked">The door won't open.</statement>
+			</character>
+			<!-- SPHINX -->
+			<character id="sphinx">
+				<statement id="wake_sphinx">To gain one of my flowers, you must pass my test.</statement>
+				<statement id="once_wet">What once was wet is now dried up.</statement>
+				<statement id="flows">When once again the water flows</statement>
+				<statement id="rose">Then I will grant you one rose.</statement>
+				<statement id="praise" triggerEventArgs="finishConvo" triggerEvent="triggerEvent">Your fate awaits you.</statement>
+				<statement event="gotItem_medalMythology">What are you doing here, human?</statement>
+			</character>
+		</dialogs>
+	</file>
+
+<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">mythology_main_theme.mp3</asset>
+			</sound>
+
+			<sound type="ambient">
+				<asset fade="true" exclusiveType="true" loop="true">sunny_clear_day_2.mp3</asset>
+			</sound>
+
+			<sound action="trigger" type="effects">
+				<asset modifiers="position" exclusiveType="true" id="labyrinthGate">myth_min_door_open_01.mp3</asset>
+
+				<asset modifiers="position" exclusiveType="true" id="lever0">myth_pull_lever_01.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="lever1">myth_pull_lever_01.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="lever2">myth_pull_lever_01.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="lever3">myth_pull_lever_01.mp3</asset>
+
+				<asset modifiers="position" exclusiveType="true" id="bridgeTarget0">myth_push_bridge_01.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="bridgeTarget1">myth_push_bridge_01.mp3</asset>
+
+				<asset modifiers="position" exclusiveType="true" id="sphinx">myth_sphinx_wake_01.mp3</asset>
+
+				<asset modifiers="position" exclusiveType="true" id="wfx" loop="true">myth_water_fall_01_loop.mp3</asset>
+
+				<asset modifiers="position" exclusiveType="true" id="way0" loop="true">myth_water_gush_01_loop.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="way1" loop="true">myth_water_gush_01_loop.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="way2" loop="true">myth_water_gush_01_loop.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="way3" loop="true">myth_water_gush_01_loop.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="way4" loop="true">myth_water_gush_01_loop.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="way5" loop="true">myth_water_gush_01_loop.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="way6" loop="true">myth_water_gush_01_loop.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="way7" loop="true">myth_water_gush_01_loop.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="way8" loop="true">myth_water_gush_01_loop.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="way9" loop="true">myth_water_gush_01_loop.mp3</asset>
+
+				<asset modifiers="position" exclusiveType="true" id="fall0" loop="true">myth_water_flow_01_loop.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="fall1" loop="true">myth_water_flow_01_loop.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="fall2" loop="true">myth_water_flow_01_loop.mp3</asset>
+				<asset modifiers="position" exclusiveType="true" id="fall3" loop="true">myth_water_flow_01_loop.mp3</asset>
+			</sound>
+
+			<sound action="climb" type="effects">
+				<asset allowOverlap="false" id="climb">rope_strain_01.mp3</asset>
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="waterHit">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+				<asset id="dirt">ls_dirt_01.mp3, ls_dirt_02.mp3</asset>
+				<asset id="brick">ls_brick_01.mp3,ls_brick_02.mp3</asset>
+				<asset id="grass">ls_grass_01.mp3,ls_grass_02.mp3</asset>
+				<asset id="hardGrass">ls_hard_grass_01.mp3,ls_hard_grass_02.mp3</asset>
+				<asset id="rocks">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+				<asset id="climb">ls_rope_01.mp3,ls_rope_02.mp3</asset>
+				<asset id="bridgePath0">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+				<asset id="bridgePath1">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+			</sound>
+			<sound action="step" type="effects">
+				<asset id="waterHit">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3, fs_swim_water_01.mp3, fs_swim_water_02.mp3, fs_swim_water_03.mp3</asset>
+				<asset id="dirt">fs_dirt_01.mp3, fs_dirt_02.mp3, fs_dirt_03.mp3, fs_dirt_04.mp3</asset>
+				<asset id="brick">fs_brick_01.mp3,fs_brick_02.mp3,fs_brick_03.mp3,fs_brick_04.mp3</asset>
+				<asset id="grass">fs_grass_01.mp3,fs_grass_02.mp3,fs_grass_03.mp3,fs_grass_04.mp3</asset>
+				<asset id="hardGrass">fs_hard_grass_01.mp3,fs_hard_grass_02.mp3,fs_hard_grass_03.mp3,fs_hard_grass_04.mp3</asset>
+				<asset id="rocks">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="climb">slide_down_rope_01.mp3</asset>
+				<asset baseVolume="2" id="bridgePath0">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+				<asset baseVolume="2" id="bridgePath1">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+
+<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>2624</right>
+				<bottom>2600</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>0</left>
+				<top>0</top>
+				<right>2700</right>
+				<bottom>2600</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+			<assets>layers.zip,interactive.zip</assets>
+			<absoluteFilePaths prependTypePath="true">scenes/myth/shared/sounds.xml, scenes/myth/shared/dialog.xml, scenes/myth/shared/npcs.xml</absoluteFilePaths>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer>
+					<asset>floodedBackground.zip</asset>
+				</layer>
+				<layer>
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer>
+					<asset>foreground.zip</asset>
+				</layer>
+				<layer>
+					<asset>floodedForeground.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<defaultPosition>
+					<x>1277</x>
+					<y>1274</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+
+<file path="/doors.xml">
+		<doors>
+			<door id="doorTreeBottom">
+				<scene>game.scenes.myth.adStreet.AdStreet</scene>
+				<x>60</x>
+				<y>805</y>
+				<direction>left</direction>
+				<label>
+					<text>GO RIGHT</text>
+					<type>exitRight</type>
+					<offset>
+						<x>-150</x>
+						<y>0</y>
+					</offset>
+				</label>
+				<connectingSceneDoors>
+					<door id="doorLeft">
+						<scene>game.scenes.myth.sphinx.Sphinx</scene>
+						<x>2550</x>
+						<y>2249</y>
+						<direction>left</direction>
+					</door>
+					<door id="doorRight">
+						<scene>game.scenes.myth.mainStreet.MainStreet</scene>
+						<x>55</x>
+						<y>805</y>
+						<direction>right</direction>
+					</door>
+				</connectingSceneDoors>
+			</door>
+			<door id="labyrinthDoor">
+				<scene>game.scenes.myth.labyrinthRoom.LabyrinthRoom</scene>
+				<x>2197</x>
+				<y>359.6</y>
+				<direction>left</direction>
+				<label>
+					<text>ENTER</text>
+					<type>exit3D</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

@@ -1,0 +1,8 @@
+<dialogs>
+	<character id="player">
+		<statement triggeredByEvent="no_reason_to_use_item_default">There's no reason to use this here.</statement>
+		<statement triggeredByEvent="no_put_on">I don't have anything to put it on.</statement>
+		<statement id="getBoot">I need to find a way to get that boot!</statement>
+		<statement id="no_hook">I don't have anything to catch a fish with!</statement>
+	</character>
+</dialogs>

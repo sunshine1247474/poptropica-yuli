@@ -1,0 +1,274 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>notebook</id>
+		<asset>notebook.zip</asset>
+		<x>45</x>
+		<y>1365</y>
+		<label>
+			<text>Examine</text>
+			<type>click</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	
+	<hit color="0xCC0033" id="barrel" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFF0066" id="roof" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCCCC00" id="statue" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCC66CC" id="building" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCCFFCC" id="crate" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x999999" id="fence" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x993300" id="chimney" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x003366" id="planks" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00FF00" id="metal" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="char1">
+		<conversation>
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I'm Alexandre Gustave Eiffel, the engineer for this project.</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing?</question>
+				<answer>We're building a great statue to give to the Americans.</answer>
+			</exchange>
+			<exchange>
+				<question>How is the construction going?</question>
+				<answer>We've got a big problem. The study model has disappeared!</answer>
+			</exchange>
+		</conversation>
+		<statement event="hasItem_statuette">You have the model! Please bring it to Bartholdi.</statement>
+		<conversation event="returned_statuette">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I'm Alexandre Gustave Eiffel, the engineer for this project.</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing?</question>
+				<answer>We're building a great statue to give to the Americans.</answer>
+			</exchange>
+			<exchange>
+				<question>Is there anything else you need?</question>
+				<answer>Now that the study model is back we can continue construction!</answer>
+			</exchange>
+		</conversation>
+    </character>
+    <character id="char2">
+    	<statement>There's something up on the ledge of the building.</statement>
+    	<statement event="gotItem_notebook">I see you managed to reach that book on the ledge.</statement>
+    </character>
+    <character id="char3">
+    	<statement>We don't have much to do. Work on the statue has been halted.</statement>
+    	<statement event="returned_statuette">Well, I'd better get back to work.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE88A</skinColor>
+			<hairColor>0x55402D</hairColor>
+			<mouth>rat</mouth>
+			<marks>beardshort2</marks>
+			<hair>44</hair>
+			<shirt>eiffel</shirt>
+			<pants>eiffel</pants>
+			<item>scroll</item>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1425</x>
+			<y>673</y>
+		</position>
+		<direction>right</direction>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char2">
+		<animations>
+			<animation>game.data.animation.entity.character.Sit</animation>
+		</animations>
+		<faceSpeaker>false</faceSpeaker>
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE88A</skinColor>
+			<hairColor>0x6C4A24</hairColor>
+			<mouth>rat</mouth>
+			<marks>beardshort4</marks>
+			<facial>frenchman2</facial>
+			<hair>frenchman</hair>
+			<shirt>frenchman2</shirt>
+			<pants>frenchman</pants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>63</x>
+			<y>2240</y>
+		</position>
+		<direction>right</direction>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc event="returned_statuette" id="char2">
+		<animations>
+		</animations>
+	</npc>
+	<npc id="char3">
+		<animations>
+			<animation>game.data.animation.entity.character.Sit</animation>
+		</animations>
+		<faceSpeaker>false</faceSpeaker>
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE88A</skinColor>
+			<hairColor>0x999999</hairColor>
+			<mouth>fisherman</mouth>
+			<marks>beardhair</marks>
+			<facial>frenchman1</facial>
+			<hair>frenchman</hair>
+			<shirt>frenchman1</shirt>
+			<pants>frenchman</pants>
+			<item>mallet</item>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1972</x>
+			<y>2240</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc event="returned_statuette" id="char3">
+		<animations>
+		</animations>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Statue_of_Liberty.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset exclusiveType="true" loop="true" faded="true">sunny_clear_day.mp3</asset>
+	</sound>
+	
+	<sound action="doorOpened" type="effects">
+		<asset>door_light_open_creak_03.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="planks">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="fence">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+		<asset id="roof">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+		<asset id="building">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="statue">ls_heavy_metal_01.mp3, ls_heavy_metal_02.mp3</asset>
+		<asset id="barrel">ls_wood_crate_01.mp3</asset>
+		<asset id="crate">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="chimney">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="planks">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="fence">fs_general_metal_01.mp3, fs_general_metal_02.mp3, fs_general_metal_03.mp3, fs_general_metal_04.mp3</asset>
+		<asset id="roof">fs_general_metal_01.mp3, fs_general_metal_02.mp3, fs_general_metal_03.mp3, fs_general_metal_04.mp3</asset>
+		<asset id="building">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="statue">fs_heavy_metal_01.mp3, fs_heavy_metal_02.mp3, fs_heavy_metal_03.mp3, fs_heavy_metal_04.mp3</asset>
+		<asset id="barrel">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="crate">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset id="chimney">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2680</right>
+		<bottom>2288</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>2780</right>
+		<bottom>2240</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,items.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1495</x>
+			<y>2300</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.time.france2.France2</scene>
+		<x>1015</x>
+		<y>980</y>
+		<label>
+			<text>ENTER</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

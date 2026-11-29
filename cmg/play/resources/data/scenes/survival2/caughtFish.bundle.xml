@@ -1,0 +1,33 @@
+<merged>
+
+<file path="/scene.xml"><scene>
+	<sceneType>cutscene</sceneType>
+	<data>sounds.xml</data>
+	<assets>caughtFish.zip</assets>
+	<player>
+		<defaultPosition>
+			<x>0</x>
+			<y>40</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" loop="true">Survival_2_Ending_Cutscene.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset fade="true" loop="true">cold_winds.mp3</asset>
+		<asset loop="true" triggeredByEvent="cameraFocus">tech_lab.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset triggeredByEvent="cameraShow">movement_small_engine_01_L.mp3</asset>
+		<asset triggeredByEvent="cameraZoom">lens_device_03.mp3</asset>
+	</sound>
+</sounds></file>
+
+</merged>

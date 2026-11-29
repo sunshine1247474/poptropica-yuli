@@ -1,0 +1,268 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>hardHat</id>
+		<asset>hardHat.zip</asset>
+		<x>850</x>
+		<y>5535</y>
+		<label>
+			<text>Examine</text>
+			<type>click</type>
+		</label>
+	</item>
+	
+	<item>
+		<id>wire</id>
+		<asset>wire.zip</asset>
+		<x>2387</x>
+		<y>5765</y>
+		<label>
+			<text>Examine</text>
+			<type>exitDown</type>
+		</label>
+	</item>
+	
+	<item>
+		<id>batteryNote</id>
+		<asset>batteryNote.zip</asset>
+		<x>2050</x>
+		<y>5425</y>
+		<label>
+			<text>Examine</text>
+			<type>exitDown</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="grass" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xDCF7F5" id="snow" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xC1B7A2" id="tree" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xD29D9D" id="towerPlatforms" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xBFC1B7" id="concrete" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xBACBB7" id="machinery" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xD2CFBE" id="metal" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xC2BAB1" id="ladder" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x990000" id="breakLadder2" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCC0000" id="breakLadder1" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xE2DBC5" id="pipes" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xB8B3B1" id="dropLadder" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff0000" id="bounce0" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1100</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xff0033" id="bounce1" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1100</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xff0066" id="bounce2" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1100</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit id="climb1">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb2">
+		<component type="climb"/>
+	</hit>
+
+	<hit id="seesaw1">
+		<component type="movingPlatform">
+			<visible>tiltFloor1</visible>
+			<velocity>0</velocity>
+		</component>
+	</hit>
+	
+	<hit id="seesaw2">
+		<component type="movingPlatform">
+			<visible>tiltFloor2</visible>
+			<velocity>0</velocity>
+		</component>
+	</hit>
+	
+	<hit id="leftPlatform">
+		<component type="movingPlatform">
+			<visible>pulleyFloorLeft</visible>
+			<velocity>0</velocity>
+		</component>
+	</hit>
+	
+	<hit id="rightPlatform">
+		<component type="movingPlatform">
+			<visible>pulleyFloorRight</visible>
+			<velocity>0</velocity>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="radio">
+		<statement id="read">We read you. Stand by and we'll send a chopper.</statement>
+		<statement id="mvb">This is Myron Van Buren. Stay where you are.</statement>
+	</character>
+</dialogs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" loop="true">Survival_3_Main_Theme.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="grass">fs_grass_01.mp3,fs_grass_02.mp3,fs_grass_03.mp3,fs_grass_04.mp3</asset>
+		<asset id="snow">fs_snow_01.mp3,fs_snow_02.mp3,fs_snow_03.mp3,fs_snow_04.mp3</asset>
+		<asset id="concrete">fs_concrete_01.mp3,fs_concrete_02.mp3,fs_concrete_03.mp3,fs_concrete_04.mp3</asset>
+		<asset id="tree">fs_tree_01.mp3,fs_tree_02.mp3,fs_tree_03.mp3,fs_tree_04.mp3</asset>
+		<asset id="machinery">fs_machinery_01.mp3,fs_machinery_02.mp3,fs_machinery_03.mp3,fs_machinery_04.mp3</asset>
+		<asset id="pipes">fs_machinery_01.mp3,fs_machinery_02.mp3,fs_machinery_03.mp3,fs_machinery_04.mp3</asset>
+		<asset id="metal">fs_metal_01.mp3,fs_metal_02.mp3,fs_metal_03.mp3,fs_metal_04.mp3</asset>
+		<asset id="towerPlatforms">fs_metal_01.mp3,fs_metal_02.mp3,fs_metal_03.mp3,fs_metal_04.mp3</asset>
+		<asset id="seesaw1">fs_metal_01.mp3,fs_metal_02.mp3,fs_metal_03.mp3,fs_metal_04.mp3</asset>
+		<asset id="seesaw2">fs_metal_01.mp3,fs_metal_02.mp3,fs_metal_03.mp3,fs_metal_04.mp3</asset>
+		<asset id="leftPlatform">fs_metal_01.mp3,fs_metal_02.mp3,fs_metal_03.mp3,fs_metal_04.mp3</asset>
+		<asset id="rightPlatform">fs_metal_01.mp3,fs_metal_02.mp3,fs_metal_03.mp3,fs_metal_04.mp3</asset>
+		<asset id="ladder">fs_ladder_metal_01.mp3,fs_ladder_metal_02.mp3,fs_ladder_metal_03.mp3,fs_ladder_metal_04.mp3</asset>
+		<asset id="dropLadder">fs_ladder_metal_01.mp3,fs_ladder_metal_02.mp3,fs_ladder_metal_03.mp3,fs_ladder_metal_04.mp3</asset>
+		<asset id="breakLadder1">fs_ladder_metal_01.mp3,fs_ladder_metal_02.mp3,fs_ladder_metal_03.mp3,fs_ladder_metal_04.mp3</asset>
+		<asset id="breakLadder2">fs_ladder_metal_01.mp3,fs_ladder_metal_02.mp3,fs_ladder_metal_03.mp3,fs_ladder_metal_04.mp3</asset>
+		<asset id="climb1">fs_rope_01.mp3,fs_rope_02.mp3,fs_rope_03.mp3,fs_rope_04.mp3</asset>
+		<asset id="climb2">fs_rope_01.mp3,fs_rope_02.mp3,fs_rope_03.mp3,fs_rope_04.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="grass">ls_grass_01.mp3,ls_grass_02.mp3</asset>
+		<asset id="snow">ls_snow_01.mp3,ls_snow_02.mp3</asset>
+		<asset id="concrete">ls_concrete_01.mp3,ls_concrete_02.mp3</asset>
+		<asset id="tree">ls_tree_01.mp3,ls_tree_02.mp3</asset>
+		<asset id="machinery">ls_machinery_01.mp3,ls_machinery_02.mp3</asset>
+		<asset id="pipes">ls_machinery_01.mp3,ls_machinery_02.mp3</asset>
+		<asset id="metal">ls_metal_01.mp3,ls_metal_02.mp3</asset>
+		<asset id="towerPlatforms">ls_metal_01.mp3,ls_metal_02.mp3</asset>
+		<asset id="seesaw1">ls_metal_01.mp3,ls_metal_02.mp3</asset>
+		<asset id="seesaw2">ls_metal_01.mp3,ls_metal_02.mp3</asset>
+		<asset id="leftPlatform">ls_metal_01.mp3,ls_metal_02.mp3</asset>
+		<asset id="rightPlatform">ls_metal_01.mp3,ls_metal_02.mp3</asset>
+		<asset id="ladder">ls_ladder_metal_01.mp3,ls_ladder_metal_02.mp3</asset>
+		<asset id="dropLadder">ls_ladder_metal_01.mp3,ls_ladder_metal_02.mp3</asset>
+		<asset id="breakLadder1">ls_ladder_metal_01.mp3,ls_ladder_metal_02.mp3</asset>
+		<asset id="breakLadder2">ls_ladder_metal_01.mp3,ls_ladder_metal_02.mp3</asset>
+		<asset id="climb1">ls_rope_01.mp3,ls_rope_02.mp3</asset>
+		<asset id="climb2">ls_rope_01.mp3,ls_rope_02.mp3</asset>
+		<asset id="bounce0">ls_bounce_01.mp3,ls_bounce_02.mp3</asset>
+		<asset id="bounce1">ls_bounce_01.mp3,ls_bounce_02.mp3</asset>
+		<asset id="bounce2">ls_bounce_01.mp3,ls_bounce_02.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>shortmain</sceneType>
+	<cameraLimits>
+		<left>200</left>
+		<top>400</top>
+		<right>2950</right>
+		<bottom>6000</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>200</left>
+		<top>400</top>
+		<right>3025</right>
+		<bottom>6000</bottom>
+	</bounds>
+	<data>items.xml,doors.xml,sounds.xml,hits.xml,dialog.xml</data>
+	<assets>bundle.zip,backdrop.zip</assets>
+	<absoluteFilePaths>scenes/survival3/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>backdrop.zip</asset>
+		</layer>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>500</x>
+			<y>5739</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.survival3.adMixed1.AdMixed1</scene>
+		<x>50</x>
+		<y>915</y>
+		<direction>right</direction>
+		<label>
+			<text>GO RIGHT</text>
+			<type>exitRight</type>
+			<offset>
+				<x>-120</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.survival3.radioTower.RadioTower</scene>
+				<x>3441</x>
+				<y>5900</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.survival3.valleyLeft.ValleyLeft</scene>
+				<x>130</x>
+				<y>2100</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+</doors></file>
+
+</merged>

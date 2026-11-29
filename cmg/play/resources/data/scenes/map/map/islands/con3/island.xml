@@ -1,0 +1,17 @@
+<island>
+	<name>PoptropiCon 3</name>
+	<island>con3</island>
+	<gameVersion>AS3</gameVersion>
+	<islandFolder>scenes/map/map/islands/con3/</islandFolder>
+	<showProgress>true</showProgress>
+	<membersOnly>false</membersOnly>
+	<mobileVersion>3.1.47</mobileVersion>
+	<!--<notification>For members only!</notification>-->
+	<pages>
+		<page class="game.scenes.map.map.groups.IslandPage">
+			<properties>
+				<pageFolder>island/</pageFolder>
+			</properties>
+		</page>
+	</pages>
+</island>

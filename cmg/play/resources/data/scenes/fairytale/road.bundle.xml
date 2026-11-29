@@ -1,0 +1,223 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit color="0xff6602" id="wall">
+				<component type="wall"/>
+			</hit>
+			<hit color="0xffff00" id="ceiling">
+				<component type="ceiling"/>
+			</hit>
+			<hit color="0x00ff00" id="mud" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit id="baseGround" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x6633CC" id="stone" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x006699" id="muck" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xCC6600" id="wood" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x666666" id="concrete" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xFF66CC" id="gravel" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x006600" id="grass" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit id="bounce" color="0xff0000" platform="true">
+				<component type="bounce">
+					<velocity>
+						<x>0</x>
+						<y>-300</y>
+					</velocity>
+				</component>
+			</hit>
+		</hits>
+	</file>
+	<file path="/dialog.xml">
+		<dialogs>
+			<character id="taxi">
+				<statement triggerEvent="triggerEvent" triggerEventArgs="return">Hey, I'll give you a ride back.</statement>
+			</character>
+			<character id="player">
+				<statement triggeredByEvent="cinderella_mud_end">Guess she had it in her this whole time.</statement>
+			</character>
+		</dialogs>
+	</file>
+	<file path="/npcs.xml">
+		<npcs>
+			<npc id="taxi" variant="movieclip">
+				<movieClip>scenes/fairytale/road/taxi_npc.zip</movieClip>
+				<talkMouth>mouth</talkMouth>
+				<direction>left</direction>
+				<position>
+					<x>841</x>
+					<y>618</y>
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+		</npcs>
+	</file>
+	<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true" baseVolume=".2">twitch_game.mp3</asset>
+			</sound>
+			
+			<!--<sound type="music">
+				<asset triggeredByEvent="deathmetal">mfb_battle_intro_smaller.mp3</asset>
+			</sound>-->
+
+			<sound type="ambient">
+				<asset loop="true" baseVolume="2">rain_light_loop.mp3</asset>
+			</sound>
+
+			<sound action="doorOpened" type="effects">
+				<asset id="doorThrone">door_hatch_01.mp3</asset>
+			</sound>
+			
+			<sound action="start" type="music">
+				<asset id="party" loop="true" modifiers="effects,position" baseVolume="0.5">DaVinci_Theme.mp3</asset>
+			</sound>
+			
+			<sound action="start" type="effects">
+				<asset id="stream1" loop="true" modifiers="effects,position">water_fountain_large_01_loop.mp3</asset>
+				<asset id="stream2" loop="true" modifiers="effects,position">water_fountain_03_loop.mp3</asset>
+			</sound>
+
+			<sound type="effects">
+				<asset id="left_hit_1" modifiers="effects,position" triggeredByEvent="left_hit_on">whack_01.mp3</asset>
+				<asset id="right_hit_1" modifiers="effects,position" triggeredByEvent="right_hit_on">whack_02.mp3</asset>
+				<asset id="left_hit_2" modifiers="effects,position" triggeredByEvent="left_hit_on">whack_01.mp3</asset>
+				<asset id="right_hit_2" modifiers="effects,position" triggeredByEvent="right_hit_on">whack_02.mp3</asset>
+				<asset id="left_hit_3" modifiers="effects,position" triggeredByEvent="left_hit_on">whack_01.mp3</asset>
+				<asset id="right_hit_3" modifiers="effects,position" triggeredByEvent="right_hit_on">whack_02.mp3</asset>
+				<asset id="left_hit_4" modifiers="effects,position" triggeredByEvent="left_hit_on">whack_01.mp3</asset>
+				<asset id="right_hit_4" modifiers="effects,position" triggeredByEvent="right_hit_on">whack_02.mp3</asset>
+				<asset id="fire_hit" modifiers="effects,position" triggeredByEvent="fire_hit_on" baseVolume="2.0">lion_roar_02.mp3</asset>
+				<asset id="cat_hit" modifiers="effects,position" triggeredByEvent="cat_hit_on">cat_in_trash_nighttime.mp3</asset>
+				<asset id="animCats" modifiers="effects,position" triggeredByEvent="cat_out">catMeow.mp3</asset>
+				<asset triggeredByEvent="gets_out" baseVolume="2.0">cinderella_falls.mp3</asset>
+				<!--<asset triggeredByEvent="bush">bush_rustle_01.mp3</asset>-->
+				<asset triggeredByEvent="drop_cinderella">ls_mud_slide_01.mp3</asset>
+				<asset triggeredByEvent="emerges_mud">muck_02.mp3</asset>
+				<asset triggeredByEvent="cm1">muck_01.mp3</asset>
+				<asset triggeredByEvent="jumps_mud">muck_03.mp3</asset>
+				<asset triggeredByEvent="lands_mud">flesh_impact_04.mp3</asset>
+				<asset triggeredByEvent="kick1">whoosh_09.mp3</asset>
+				<asset triggeredByEvent="kick2">whoosh_08.mp3</asset>
+				<asset triggeredByEvent="shoe_hit">glass_break_02.mp3</asset>
+				<asset triggeredByEvent="grabs_mic" baseVolume="2.0">microphone_feedback_01.mp3</asset>
+				<asset triggeredByEvent="start_jam" baseVolume="2.0">ls_heavy_metal_verb_01.mp3</asset>
+				<asset triggeredByEvent="cj2"  baseVolume="2.0">cinderella_guitar.mp3</asset>
+				<asset triggeredByEvent="cj3">dissonant_guitar_02.mp3</asset>
+				<asset triggeredByEvent="eyes_open"  baseVolume="2.0">cinderella_metal.mp3</asset>
+				
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="mud">ls_mud_01.mp3, ls_mud_02.mp3</asset>
+				<asset id="baseGround">ls_mud_01.mp3, ls_mud_02.mp3</asset>
+				<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+				<asset id="stone">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+				<asset id="muck">ls_squishy_muck_01.mp3, ls_squishy_muck_02.mp3</asset>
+				<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+				<asset id="concrete">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+				<asset id="gravel">ls_gravel_01.mp3, ls_gravel_02.mp3</asset>
+				<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+			</sound>
+			
+			<sound action="step" type="effects">
+				<asset id="mud">fs_mud_01.mp3, fs_mud_02.mp3, fs_mud_03.mp3, fs_mud_04.mp3</asset>
+				<asset id="baseGround">fs_mud_01.mp3, fs_mud_02.mp3, fs_mud_03.mp3, fs_mud_04.mp3</asset>
+				<asset id="stone">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+				<asset id="muck">fs_squishy_muck_01.mp3, fs_squishy_muck_02.mp3, fs_squishy_muck_03.mp3, fs_squishy_muck_04.mp3</asset>
+				<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+				<asset id="concrete">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="gravel">fs_gravel_01.mp3, fs_gravel_02.mp3, fs_gravel_03.mp3, fs_gravel_04.mp3</asset>
+				<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>2715</right>
+				<bottom>4000</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>40</left>
+				<top>0</top>
+				<right>2675</right>
+				<bottom>4000</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+			<assets></assets>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive2.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<defaultPosition>
+					<x>300</x>
+					<y>3850</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+
+	<file path="/doors.xml">
+		<doors>
+			<door id="door1">
+				<scene>game.scenes.fairytale.mainStreet.MainStreet</scene>
+				<x>3298</x>
+				<y>900</y>
+				<label>
+					<text>Go Back</text>
+					<type>exitLeft</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+			<door id="door2">
+				<scene>game.scenes.fairytale.mainStreet.MainStreet</scene>
+				<x>3298</x>
+				<y>900</y>
+				<label>
+					<text>Go Back</text>
+					<type>exitLeft</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

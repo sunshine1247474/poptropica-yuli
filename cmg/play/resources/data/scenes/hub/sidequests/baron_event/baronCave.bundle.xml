@@ -1,0 +1,169 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit id="ceiling" color="0xFFCC01">
+		<component type="ceiling"/>
+	</hit>
+	<hit id="wall" color="0xFF6600">
+		<component type="wall"/>
+	</hit>
+	<hit id="platform" color="0x00FF00" platform="true">
+		<component type="platform"/>
+	</hit>
+		<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" baseVolume="0.4" loop="true">ancient_cavern.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<!--<asset fade="true" exclusiveType="true" baseVolume="1.2" loop="true">cold_winds.mp3</asset>-->
+		<asset fade="true" exclusiveType="true" baseVolume="1" loop="true">sewers_or_cave_01_loop.mp3</asset>
+		<asset id="entrance_audio" loop="true" modifiers="effects,position" baseVolume="1">medium_winds_01.mp3</asset>
+	</sound>
+	<sound action="start" type="effects">
+				<asset id="anim_torch1" loop="true" modifiers="effects,position" baseVolume="2">fire_01_L.mp3</asset>
+				<asset id="anim_torch3" loop="true" modifiers="effects,position" baseVolume="2">fire_01_L.mp3</asset>
+	</sound>
+	<sound type="effects" action="impact">
+		<asset id="platform">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+		<asset id="baseGround">ls_cave_pond_splash_01.mp3, ls_cave_pond_splash_02.mp3, ls_cave_pond_splash_03.mp3</asset>
+		<asset id="water">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+	</sound>
+	<sound type="effects" action="step">
+		<asset id="platform">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+		<asset id="baseGround">fs_cave_puddle_01.mp3, fs_cave_puddle_02.mp3, fs_cave_puddle_03.mp3, fs_cave_puddle_04.mp3</asset>
+		<asset id="water">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3, fs_swim_water_01.mp3, fs_swim_water_02.mp3, fs_swim_water_03.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<asset triggeredByEvent="pew" baseVolume=".15">air_shot_04.mp3</asset>
+		<asset triggeredByEvent="dartEnd"  baseVolume=".25">arrow_hit_target_board_01.mp3</asset>
+		<asset triggeredByEvent="lever">myth_pull_lever_01.mp3</asset>
+		<asset triggeredByEvent="ancientDoor" baseVolume="1.5">ancient_door_opens.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/dialog.xml">
+	<dialogs>
+		<character id="player">
+			<statement link="here" linkEntityId="baron" triggerEvent="triggerEvent" triggerEventArgs="setAnim-player-Greif">How are we going to solve a puzzle like this!</statement>
+			<statement id="confused"triggerEvent="triggerEvent" triggerEventArgs="setAnim-player-Genie|setAnim-baron-Sit" link="how" linkEntityId="baron">We're going to solve it with a wrench?</statement>
+			<statement id="what" link="duck" linkEntityId="baron" triggerEvent="triggerEvent" triggerEventArgs="start_bash, true">What if it shoots poison darts?</statement>
+		</character>
+		<character id="baron">
+			<statement id="callout1">Old Cap'n Crawfish stowed something away in here somewhere.</statement>
+			<statement id="callout2">We should watch out for pirate traps.</statement>
+			<statement id="callout3">This treasure is going to be big, I can feel it!</statement>
+			<statement id="callout4">I've been waiting a long time for this.</statement>
+			<statement id="callout5" link="b5">Ol' Crawfish was into some spooky stuff...</statement>
+			<statement id="b5">We should keep an eye out...</statement>
+			<statement id="here" link="confused" linkEntityId="player" triggerFirst="true" triggerEvent="triggerEvent" triggerEventArgs="setPart-item-wrench|setAnim-baron-Salute">Here Take this.</statement>
+			<statement id="how" link="guards">There's no we, you're on whacking duty.</statement>
+			<statement id="guards" link="holes">Ruins like this tend to have... guards, let's call them.</statement>
+			<statement id="holes" link="whack" triggerFirst="true" triggerEvent="triggerEvent" triggerEventArgs="setAnim-baron-PointPistol">Stand by these conspicuous holes here while I solve this.</statement>
+			<statement id="whack" link="what" linkEntityId="player" triggerFirst="true" triggerEvent="triggerEvent" triggerEventArgs="setAnim-baron-Attack| setAnim-player-Tremble">Whack anything you see coming out of them. Got it?</statement>
+			<statement id="duck" triggerEvent="triggerEvent" triggerEventArgs="setAnim-baron-Focus| game.scenes.hub.baronBash.BaronBash">...Duck?</statement>
+			<statement event="start_bash" link="continue">They sure are relentless, can you keep going?</statement>
+			<conversation id="continue">
+				<exchange>
+					<question>I won't let you down.</question>
+					<answer triggerEvent="triggerEvent" triggerEventArgs="setAnim-baron-Proud| game.scenes.hub.baronBash.BaronBash">That's the spirit!</answer>
+				</exchange>
+				<exchange>
+					<question>I need a break.</question>
+					<answer triggerEvent="triggerEvent" triggerEventArgs="setAnim-baron-BigStomp| game.scenes.hub.baronHouse.BaronHouse">Fine. Rest up and we can try again later.</answer>
+				</exchange>
+			</conversation>
+			<statement event="bash_complete" triggerEvent="triggerEvent" triggerEventArgs="setAnim-baron-Proud| setLabel-anim_puzzle-puzzle_open">Got it!</statement>
+			<statement id="more" link="trouble" triggerEvent="triggerEvent" triggerEventArgs="complete_barons_quest,true">Ha, we should do this more often.</statement>
+			<statement id="trouble" triggerEvent="triggerEvent" triggerEventArgs="setAnim-baron-Salute| game.scenes.hub.baronHouse.BaronHouse">Here, for your troubles.</statement>
+		</character>
+	</dialogs>
+</file>
+
+<file path="/npcs.xml">
+	<npcs>
+		<npc id="baron">
+			<skin>
+				<gender>female</gender>
+				<skinColor>0xFDDED6</skinColor>
+				<hairColor>0x000000</hairColor>
+				<eyeState>open</eyeState>
+				<facial>baron</facial>
+				<mouth>sponsormargo</mouth>
+				<pants>ftue_baron</pants>
+				<pack>stor_horseman</pack>
+				<item>baron_torch</item>
+				<shirt>baron</shirt>
+				<overpants>baron</overpants>
+			</skin>
+			<position>
+				<x>250</x>
+				<y>340</y>
+			</position>
+			<range>
+				<x>0</x>
+				<y>0</y>
+			</range>
+			<direction>right</direction>
+		</npc>
+	</npcs>
+</file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>15</left>
+		<top>0</top>
+		<right>3475</right>
+		<bottom>1600</bottom>
+	</cameraLimits>
+	<bounds>
+		<left>20</left>
+		<top>0</top>
+		<right>3475</right>
+		<bottom>1550</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<assets>layers.zip, interactive.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>150</x>
+			<y>340</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door_exit">
+		<scene>game.scenes.hub.baronCaveEntrance.BaronCaveEntrance</scene>
+		<x>4800</x>
+		<y>600</y>
+		<label>
+			<text>Exit</text>
+			<type>exitUp</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

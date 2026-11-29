@@ -1,0 +1,261 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCC3366" id="windowPlat" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit color="0xCC9900" id="triggerPlat" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="different">This doesn't look like I expected. It's different, but how?</statement>
+		<statement id="plaster">There! It's been filled in with plaster! Trusty chisel to the rescue again!</statement>
+		
+		<statement linkEntityId="bandit" id="you" link="excuse_me">You! Because of you, I had to break out of prison to find this safe!</statement>
+		
+		<statement linkEntityId="tex" id="last_time" link="prove_it">For the last time, I'm not the Booted Bandit!</statement>
+		<statement linkEntityId="bandit" id="contents" link="nice_try">Maybe the contents of the safe will prove my innocence.</statement>
+		<statement id="maybe" triggerEventArgs="open_safe" triggerEvent="triggerEvent">Maybe I do...</statement>
+		
+		<statement id="files">Maybe there's something in the prisoner files that can help getting this open...</statement>
+		
+		<statement id="so_sure" triggerEventArgs="bandit_captured" triggerEvent="triggerEvent">Don't be so sure, marshal!</statement>
+		
+		<statement linkEntityId="tex" id="friends" link="done">I've got some friends with parole hearings coming up. You could put in a good word.</statement>
+		<statement id="no_spoon">No use for spoon right now.</statement>
+    </character>
+	
+	<character id="tex">
+		<statement linkEntityId="player" id="got_you" link="last_time">I've got you now! Wait – two Booted Bandits?</statement>
+		<statement linkEntityId="player" id="prove_it" link="contents">Prove it!</statement>
+		
+		<statement id="confession" link="take_away">That sounds like a confession to me!</statement>
+		
+		<statement linkEntityId="player" id="long_time" link="so_sure">The Booted Bandit won't be seeing the outside of a prison cell for a long, long time.</statement>
+		
+		<statement linkEntityId="player" id="sorry" link="friends">Sorry about the mix-up. Anything I can do to make it up to you?</statement>
+		
+		<statement id="done" triggerEventArgs="release_prisoners" triggerEvent="triggerEvent">Consider it done!</statement>
+    </character>
+	
+	<character id="bandit">
+		<statement linkEntityId="player" id="grunt_work" link="you">Thanks for doing the grunt work. I'll take it from here...</statement>
+		<statement id="excuse_me" triggerEventArgs="tex_enter" triggerEvent="triggerEvent">That's how the cookie crumbles. Now if you'll excuse me, that treasure is mine.</statement>
+		
+		<statement linkEntityId="player" id="nice_try" link="maybe">Nice try, but nobody knows the combination except Flashy Fosbury!</statement>
+		
+		<statement id="at_last" triggerEventArgs="at_last" triggerEvent="triggerEvent">At last, Florian's priceless treasure!</statement>
+		<statement id="what" triggerEventArgs="what" triggerEvent="triggerEvent">What, these are just pictures of Florian, the priceless treasure are just head shots!</statement>
+		<statement id="years" triggerEventArgs="years" triggerEvent="triggerEvent">Years of search and for this! Arrrgghhh!!!!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/male/dialog.xml"><dialogs>
+	<character id="tex">
+		<statement id="take_away" triggerEventArgs="take_away" triggerEvent="triggerEvent">Take him away, guys.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/male/scene.xml"><scene>
+	<sceneType>default</sceneType>&gt;
+	<data>dialog.xml</data>
+</scene></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="tex">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0x754a2f</skinColor>
+			<hairColor>0x0</hairColor>
+			<mouth>pPirateGuy1</mouth>
+			<marks>3</marks>
+			<facial>pr_tex</facial>
+			<hair>1</hair>
+			<shirt>pr_tex</shirt>
+			<pants>adams</pants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>650</x>
+			<y>733</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	<npc id="bandit">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfee0d8</skinColor>
+			<hairColor>0x999999</hairColor>
+			<mouth>teethGrin2</mouth>
+			<facial></facial>
+			<hair>1</hair>
+			<shirt>pr_bandit</shirt>
+			<pants>2</pants>
+			<item></item>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>550</x>
+			<y>733</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	<npc id="police2">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfee0d8</skinColor>
+			<hairColor>0x513b2b</hairColor>
+			<mouth>greekWarrior</mouth>
+			<marks>mk_disgruntled_programmer</marks>
+			<facial>pr_police</facial>
+			<hair>1</hair>
+			<shirt>pr_police</shirt>
+			<pants>pdarkknight_boy</pants>
+			<overpants>poptropicon_consec</overpants>
+			<eyeState>casual</eyeState>
+		</skin>
+		<position>
+			<x>500</x>
+			<y>733</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	<npc id="police1">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0x917151</skinColor>
+			<hairColor>0x0</hairColor>
+			<mouth>thinking</mouth>
+			<marks>bangs3</marks>
+			<facial>pr_policef</facial>
+			<hair>1</hair>
+			<shirt>pr_police</shirt>
+			<pants>pdarkknight_boy</pants>
+			<overpants>poptropicon_consec</overpants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>426</x>
+			<y>733</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset baseVolume="0.5" loop="true">free_poptropican.mp3</asset>
+		<asset event="player_escaped" baseVolume="0.5" loop="true">sneaky_shop_theme.mp3</asset>
+		<asset event="gotItem_medal_prison" baseVolume="0.5" loop="true">free_poptropican.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset fade="true" loop="true">sunny_clear_day_02_loop.mp3</asset>
+	</sound>
+	<sound action="doorOpened" type="effects">
+		<asset>openDoor_pushBar.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="floor">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="windowPlat">ls_machinery_01.mp3, ls_machinery_02.mp3</asset>
+		<asset id="triggerPlat">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="floor">fs_concrete_01.mp3, fs_concrete_02.mp3,fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="windowPlat">fs_machinery_01.mp3, fs_machinery_02.mp3,fs_machinery_03.mp3, fs_machinery_04.mp3</asset>
+		<asset id="triggerPlat">fs_concrete_01.mp3, fs_concrete_02.mp3,fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/female/dialog.xml"><dialogs>
+	<character id="tex">
+		<statement id="take_away" triggerEventArgs="take_away" triggerEvent="triggerEvent">Take her away, guys.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/female/scene.xml"><scene>
+	<sceneType>default</sceneType>&gt;
+	<data>dialog.xml</data>
+</scene></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1632</right>
+		<bottom>2722</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>1632</right>
+		<bottom>2850</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>630</x>
+			<y>2693</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorHill">
+		<scene>game.scenes.prison.hill.Hill</scene>
+		<x>1674</x>
+		<y>4</y>
+		<direction>left</direction>
+		<label>
+			<text>GO DOWN</text>
+			<type>exitDown</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

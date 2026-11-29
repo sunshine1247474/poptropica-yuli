@@ -1,0 +1,38 @@
+<dialogs>
+	<character id="scroll">
+		<statement id="preface">Find these five sacred items and return them here to me. When you have found them all, the gift of immortality will be yours.</statement>
+		<statement id="item1">A flower from the Garden of the Sphinx.</statement>
+		<statement id="item2">The golden ring of the Minotaur.</statement>
+		<statement id="item3">A scale from the Hydra.</statement>
+		<statement id="item4">A giant pearl from the kingdom of Poseidon.</statement>
+		<statement id="item5">A whisker from Cerberus, the guardian of the Underworld.</statement>
+	</character>
+	
+	<character id="mirror">
+		<statement id="description">This mirror can take you to certain places in the realms of the gods, but only if you've already been there once.</statement>
+	</character>
+	
+	<character id="athena">
+		<statement id="mainstreet">LOOK TO THE OLIVE TREES IF YOU NEED MY HELP.</statement>
+		<statement id="sphinx">ENTER HERE TO OBTAIN THE GOLDEN RING.</statement>
+		<statement id="grove">MUSIC SOOTHES THE SAVAGE BEAST.</statement>
+		<statement id="labyrinth">THE LABYRINTH IS A PUZZLING MAZE. YOU MAY HAVE TO RETRACE YOUR STEPS.</statement>
+		<statement id="mountolympus">HEED THIS LESSON THAT MY UNCLES NEVER LEARNED: TWO POWERS COMBINED WILL DEFEAT THE POWER OF ONE.</statement>
+	</character>
+	
+	<character id="player">
+		<statement triggeredByEvent="one_drachma">There's nothing to buy for one drachma here.</statement>
+		<statement triggeredByEvent="out_of_wind">The bag is out of wind.</statement>
+		<statement triggeredByEvent="cannot_use_hades">Hades said I'd know what to do when the time came.</statement>
+		<statement triggeredByEvent="cannot_use_poseidon">Poseidon said I'd know what to do when the time came.</statement>
+		<statement triggeredByEvent="no_reason_to_use_item_default">There's no reason to use this here.</statement>
+		<statement id="no_effect">Doesn't seem to have any effect here.</statement>
+	</character>
+	
+	<character id="herc">
+		<statement id="not_aphrodite_text">I really don't want to visit Aphrodite.</statement>
+		<statement id="not_poseidon_text">Hey, I already helped you there.</statement>
+		<statement id="not_hades_text">I already moved the boulder.</statement>
+		<statement id="not_zeus_text">I don't think you're ready to face Zeus yet, kid.</statement>
+	</character>
+</dialogs>

@@ -1,0 +1,392 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+			<hit color="0xffff00" id="ceiling">
+				<component type="ceiling"/>
+			</hit>
+			<hit color="0x00ff00" id="mud" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit id="baseGround" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x6633CC" id="stone" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x006699" id="muck" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xCC6600" id="wood" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x666666" id="concrete" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x0000FF" id="gravel" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x006600" id="grass" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x006600" id="root" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xFFCCFF" id="basket" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x000033" id="tower" platform="true">
+				<component type="platform"/>
+			</hit>
+		</hits>
+	</file>
+	<file path="/custom.xml"><ad>
+		<offset>
+			<x>2954</x>
+			<y>900</y>
+		</offset>
+	</ad></file>
+	<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement id="look" link="genius" linkEntityId="pig">Look! A talking pig!</statement>
+				<statement id="trenchcoat" link="help_snow" linkEntityId="dwarfs">You look like a bunch of dwarves in a trenchcoat.</statement>
+				<statement id="tie" link="please" linkEntityId="npcRumpleQuest">...What's with all the stuff?</statement>
+			</character>
+			<character id="pig">
+				<statement link="look" linkEntityId="player">It's my lunch break, pal.</statement>
+				<statement id="genius" triggerEventArgs="talked_to_pig,true" triggerEvent="triggerEvent" link="weird">Look, it's a kid genius.</statement>
+				<statement id="weird" link="lost">I'm supposed to tell all you adventurer types something weird is going on.</statement>
+				<statement id="lost" link="help">The people of fairy tale island have lost their happy endings.</statement>
+				<statement id="help">They need your help. Now get outta here, this is me time.</statement>
+				<statement event="talked_to_pig">Beat it!</statement>
+				<statement event="complete_rumpelstiltskin">Look, it's a kid hero.</statement>
+			</character>
+			<character id="red">
+				<conversation>
+					<exchange>
+						<question>I heard you lost your happy ending?</question>
+						<answer link="help_red">I don't know about that, but I've been all over the forest trying to deliver this pizza for days.</answer>
+					</exchange>
+				</conversation>
+				<statement id="help_red" triggerEventArgs="start_redridinghood,true" triggerEvent="triggerEvent">This wolf has chased me out each time, think you can help?</statement>
+				<statement event="start_redridinghood" triggerEventArgs="start_redridinghood" triggerEvent="triggerEvent">Time is money, let's get going!</statement>
+			</character>
+			<character id="dwarfs">
+				<conversation>
+					<exchange>
+						<question>Uh who are you supposed to be?</question>
+						<answer link="normal">Why we... I mean I!</answer>
+					</exchange>
+				</conversation>
+				<statement id="normal" link="trenchcoat" linkEntityId="player">I am a normal Poptropican in need of some assistance!</statement>
+				<statement id="help_snow" triggerEventArgs="start_snowwhite,true" triggerEvent="triggerEvent">Adventurers walk right past us, so we dressed up! Will you help us wake up Snow White?</statement>
+				<statement event="start_snowwhite" triggerEventArgs="start_snowwhite" triggerEvent="triggerEvent">We still need to wake up Snow White!</statement>
+			</character>
+			<character id="godmother">
+				<conversation>
+					<exchange>
+						<question>What happy ending are you missing?</question>
+						<answer link="help_cinderella">It's Cinderella, she'll never make it to the ball!</answer>
+					</exchange>
+				</conversation>
+				<statement id="help_cinderella" triggerEventArgs="start_cinderella,true" triggerEvent="triggerEvent">Will you help get her there?</statement>
+				<statement event="start_cinderella" triggerEventArgs="start_cinderella" triggerEvent="triggerEvent">She'll never make it! Please help!</statement>
+			</character>
+			<character id="npcRumpleQuest">
+				<conversation>
+					<exchange>
+						<question link="tie" linkEntityId="player" triggerEvent="triggerEvent" triggerEventArgs="setAnim-player-Grief">You!</question>
+					</exchange>
+				</conversation>
+				<statement id="please" link="quest">I can travel anywhere on Poptropica now! No prison can contain me!</statement>
+				<statement id="quest" link="why">Before I leave again, I have a quest for you!</statement>
+				<conversation id="why">
+					<exchange>
+						<question>Why would I help you?!</question>
+						<answer link="king">You mean why help me again? Ha! You won't be helping me, simply amusing me.</answer>
+					</exchange>
+				</conversation>
+				<statement id="king" triggerEvent="triggerEvent" triggerEventArgs="rumple_quest_declined,true" link="response">You see, I know where the Fairy Tale King is, and I want you to find him.</statement>
+				<conversation id="response">
+					<exchange>
+						<question>Fine, I'll bite. Where is he?</question>
+						<answer triggerEvent="triggerEvent" triggerEventArgs="rumples_quest_member_check">Hear my riddle well!</answer>
+					</exchange>
+					<exchange>
+						<question>No way I'm amusing you.</question>
+						<answer triggerEvent="triggerEvent" triggerEventArgs="setLabel-npcRumpleQuest-smoke">Ha! Suit yourself!</answer>
+					</exchange>
+				</conversation>
+				<statement lockInput="true" triggeredByEvent="is_member" link="gl" triggerEventArgs="rumpleRiddle" triggerEvent="giveQuestItem">...Well, nevermind, let me write it down for your puny brain.</statement>
+				<statement triggeredByEvent="non_member" triggerEvent="triggerEvent" triggerEventArgs="rumple_quest_declined">...Well, nevermind, come back when you are a member.</statement>
+				<statement lockInput="true" id="gl" triggerEvent="triggerEvent" triggerEventArgs="start_rumples_quest,true,hub" link="hehe">Good luck, little adventurer.</statement>
+				<statement id="hehe" triggerEvent="triggerEvent" triggerEventArgs="setLabel-npcRumpleQuest-smoke">Ha ha ha.</statement>
+				<statement event="rumple_quest_declined" link="response2">Ready to find the little King of Fairy Tale?</statement>
+				<conversation id="response2">
+					<exchange>
+						<question>Fine. Where is he?</question>
+						<answer  triggerEvent="triggerEvent" triggerEventArgs="rumples_quest_member_check">Hear my riddle well!</answer>
+					</exchange>
+					<exchange>
+						<question>Buzz off.</question>
+						<answer triggerEvent="triggerEvent" triggerEventArgs="setLabel-npcRumpleQuest-smoke">Ha! Suit yourself!</answer>
+					</exchange>
+				</conversation>
+				<statement event="rumples_quest_step1_started">You can't figure it out? You're truly a fool of "mythological" proportions...</statement>
+				<statement event="rumples_quest_step2_started">You need help deciphering the riddle? I simply don't have "time" for this...</statement>
+				<statement event="rumples_quest_step3_started">Ha ha ha! You can't make heads or "tales" of the final riddle can you?</statement>
+
+			</character>
+		</dialogs>
+	</file>
+	<file path="/npcs.xml">
+		<npcs>
+			<npc id="red" variant="movieclip">
+				<movieClip>scenes/fairytale/mainStreet/red_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>415</x> <!-- from left edge of ad unit -->
+					<y>880</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="pig" variant="movieclip">
+				<movieClip>scenes/fairytale/mainStreet/pig_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>left</direction>
+				<position>
+					<x>1115</x> <!-- from left edge of ad unit -->
+					<y>870</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="dwarfs" variant="movieclip">
+				<movieClip>scenes/fairytale/mainStreet/dwarfs_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>left</direction>
+				<position>
+					<x>1972</x> <!-- from left edge of ad unit -->
+					<y>900</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="godmother" variant="movieclip">
+				<movieClip>scenes/fairytale/mainStreet/godmother_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>left</direction>
+				<position>
+					<x>3600</x> <!-- from left edge of ad unit -->
+					<y>900</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="npcRumpleQuest" variant="movieclip" event="rumples_quest_init">
+				<movieClip>scenes/hub/sidequests/rumples_challenge/rumple_npc.zip</movieClip>
+				<talkMouth>mouth</talkMouth>
+				<direction>left</direction>
+				<position>
+					<x>1640</x>
+					<y>930</y>
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="npcRumpleQuest" variant="movieclip" event="rumples_quest_started">
+				<movieClip>scenes/hub/sidequests/rumples_challenge/rumple_npc.zip</movieClip>
+				<talkMouth>mouth</talkMouth>
+				<direction>left</direction>
+				<position>
+					<x>1640</x>
+					<y>930</y>
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+		</npcs>
+	</file>
+	<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">realms_grass.mp3</asset>
+			</sound>
+
+			<sound type="ambient">
+				<asset loop="true">rain_light_loop.mp3</asset>
+			</sound>
+			<sound action="doorOpened" type="effects">
+				<asset id="doorThrone">door_hatch_01.mp3</asset>
+			</sound>
+			
+			<sound action="climb" type="effects">
+				<asset allowOverlap="false" id="climb1">rope_strain_02.mp3</asset>
+				<asset allowOverlap="false" id="climb2">rope_strain_02.mp3</asset>
+			</sound>
+			<!-- trying to figure out a way to assign audio to a specific entity -->
+			<sound action="start" type="effects">
+				<asset id="drain" loop="true" modifiers="effects,position">water_flow_01_loop.mp3</asset>
+			</sound>
+
+			<sound action="start" type="ambient">
+				<asset id="river" loop="true" modifiers="ambient,position" baseVolume="3.0">lapping_water_loop.mp3</asset>
+				<asset id="pigAnim" loop="true" modifiers="ambient,position" baseVolume="2.0">AMB_ConstructionWork.mp3</asset>
+			</sound>
+			
+			<sound type="effects">
+				<asset triggeredByEvent="brickHit">ls_brick_01.mp3</asset>
+				<asset triggeredByEvent="pigClick">pig_squeal_01.mp3</asset>
+				<asset triggeredByEvent="pew">whack_02.mp3</asset>
+				<asset triggeredByEvent="pull">gears_12.mp3</asset>
+				<asset triggeredByEvent="pull2">gears_12.mp3</asset>
+				<asset triggeredByEvent="chains" baseVolume="0.5">down_chains_01.mp3</asset>
+				<asset triggeredByEvent="chains2" baseVolume="0.5">down_chains_01.mp3</asset>
+				<asset triggeredByEvent="lock">wood_impact_logs_01.mp3</asset>
+				<asset triggeredByEvent="lock2">big_pow_05.mp3</asset>
+				<asset triggeredByEvent="ropePull">rope_strain_01.mp3</asset>
+				<asset triggeredByEvent="ding">churchBell.mp3</asset>
+				<asset triggeredByEvent="ding2" baseVolume="0.5">churchBell.mp3</asset>
+				<asset triggeredByEvent="ding3" baseVolume="0.2">churchBell.mp3</asset>
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="mud">ls_mud_01.mp3, ls_mud_02.mp3</asset>
+				<asset id="baseGround">ls_mud_01.mp3, ls_mud_02.mp3</asset>
+				<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+				<asset id="stone">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+				<asset id="muck">ls_squishy_muck_01.mp3, ls_squishy_muck_02.mp3</asset>
+				<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+				<asset id="concrete">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+				<asset id="gravel">ls_gravel_01.mp3, ls_gravel_02.mp3</asset>
+				<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+				<asset id="root">ls_hard_plastic_01.mp3, ls_hard_plastic_02.mp3</asset>
+				<asset id="tower">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+				<asset id="basket">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+
+			</sound>
+			
+			<sound action="step" type="effects">
+				<asset id="mud">fs_mud_01.mp3, fs_mud_02.mp3, fs_mud_03.mp3, fs_mud_04.mp3</asset>
+				<asset id="baseGround">fs_mud_01.mp3, fs_mud_02.mp3, fs_mud_03.mp3, fs_mud_04.mp3</asset>
+				<asset id="stone">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+				<asset id="muck">fs_squishy_muck_01.mp3, fs_squishy_muck_02.mp3, fs_squishy_muck_03.mp3, fs_squishy_muck_04.mp3</asset>
+				<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+				<asset id="concrete">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="gravel">fs_gravel_01.mp3, fs_gravel_02.mp3, fs_gravel_03.mp3, fs_gravel_04.mp3</asset>
+				<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+				<asset id="root">fs_hard_plastic_01.mp3, fs_hard_plastic_02.mp3, fs_hard_plastic_03.mp3, fs_hard_plastic_04.mp3</asset>
+				<asset id="tower">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+				<asset id="basket">fs_carpet_01.mp3, fs_carpet_02.mp3, fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+<file path="/vendor_cart/scene.xml"><scene>
+		<sceneType>default</sceneType>
+		<layers>
+			<layer hit="true">
+				<asset>vendorCart.zip</asset>
+				<offsetX>1773</offsetX>
+				<offsetY>240</offsetY>
+			</layer>
+		</layers>
+	</scene></file>
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>mainstreet</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>3803</right>
+				<bottom>960</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>0</left>
+				<top>0</top>
+				<right>3803</right>
+				<bottom>960</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,vendor_cart.xml</data>
+			<assets>bundle.zip</assets>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer>
+					<asset>foreground.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<defaultPosition>
+					<x>1250</x>
+					<y>910</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+	<file path="/doors.xml">
+		<doors>
+			<door id="door_forest">
+				
+				<scene>game.scenes.fairytale.forest.Forest</scene>
+				<x>3700</x>
+				<y>415</y>
+				<label>
+					<text>Go Left</text>
+					<type>exitLeft</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+			<door id="door_castle">
+				<scene>game.scenes.fairytale.castle.Castle</scene>
+				<x>1487</x>
+				<y>2184</y>
+				<label>
+					<text>Enter</text>
+					<type>exit3D</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+			<door id="door_road">
+				<scene>game.scenes.fairytale.road.Road</scene>
+				<x>300</x>
+				<y>3850</y>
+				<label>
+					<text>Go Right</text>
+					<type>exitRight</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+			<door id="door_map">
+				<scene>game.scenes.map.map.Map</scene>
+				<x>200</x>
+				<y>614</y>
+				<label>
+					<text>MAP</text>
+					<type>exitUp</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

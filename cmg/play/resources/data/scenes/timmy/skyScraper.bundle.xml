@@ -1,0 +1,154 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>rope</id>
+		<asset>rope.zip</asset>
+		<x>411</x>
+		<y>1923</y>
+		<label>
+			<type>click</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit id="climb1">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb2">
+		<component type="climb"/>
+	</hit>
+	
+	<hit color="0x99FF99" id="concreteBag" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xcccc99" id="ladder" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xccff66" id="pie" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xcc9999" id="roof" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xcc6633" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xcc6699" id="billboard" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="timmy">
+		<statement id="see_it" link="solution">I can see it from here, but we'll need some way to get after it!</statement>
+		<statement id="solution" triggerEventArgs="talked_with_timmy" triggerEvent="triggerEvent">There's one solution: Crispin Flavius's car! I assume he's trying trying to top his lousy Bowling record...</statement>
+		<statement>There's one solution: Crispin Flavius's car! I assume he's trying to top his lousy Bowling record...</statement>
+		
+		<statement id="steal_the_car" link="find_it">Well done! Now we just need to find Crispin's car and this case is as good as solved!</statement>
+		<statement id="find_it">He usually parks close to the alley; go see if you can find it and then catch-up to the garbage truck.</statement>
+    </character>
+    
+    <character id="player">
+    	<statement linkEntityId="timmy" id="pants" link="see_it">The pants could be in the trash truck.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc event="returned_cat" id="timmy" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/timmy.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>457</x>
+			<y>747</y>
+		</position>
+		<direction>left</direction>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">timmy_failure_main_theme.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset loop="true">winter_wind_01_loop.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="roof">ls_metal_01.mp3, ls_metal_02.mp3</asset>
+		<asset id="pie">ls_squishy_muck_01.mp3, ls_squishy_muck_02.mp3</asset>
+		<asset id="wood">ls_old_wood_plank_01.mp3, ls_old_wood_plank_02.mp3</asset>
+		<asset id="billboard">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="concreteBag">ls_dirt_01.mp3, ls_dirt_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="roof">fs_metal_01.mp3, fs_metal_02.mp3, fs_metal_03.mp3, fs_metal_04.mp3</asset>
+		<asset id="pie">fs_squishy_muck_01.mp3, fs_squishy_muck_02.mp3, fs_squishy_muck_03.mp3, fs_squishy_muck_04.mp3</asset>
+		<asset id="wood">fs_old_wood_plank_01.mp3, fs_old_wood_plank_02.mp3, fs_old_wood_plank_03.mp3, fs_old_wood_plank_04.mp3</asset>
+		<asset id="billboard">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="concreteBag">fs_dirt_01.mp3, fs_dirt_02.mp3, fs_dirt_03.mp3, fs_dirt_04.mp3</asset>
+	</sound>
+	<sound action="climb" type="effects">
+		<asset allowOverlap="false" id="climb1">ls_rope_01.mp3, ls_rope_02.mp3</asset>
+		<asset allowOverlap="false" id="climb2">ls_rope_01.mp3, ls_rope_02.mp3</asset>
+	</sound>
+	<sound action="climbDown" type="effects">
+		<asset allowOverlap="false" id="climb1">slide_down_rope_01.mp3</asset>
+		<asset allowOverlap="false" id="climb2">slide_down_rope_01.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1530</right>
+		<bottom>2310</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>1530</right>
+		<bottom>2500</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,hits.xml,items.xml,npcs.xml,sounds.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/timmy/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1130</x>
+			<y>2240</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorMain">
+		<scene>game.scenes.timmy.mainStreet.MainStreet</scene>
+		<x>2160</x>
+		<y>110</y>
+		<label>
+			<text>Go Down</text>
+			<type>exitDown</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

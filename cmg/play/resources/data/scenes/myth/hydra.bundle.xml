@@ -1,0 +1,194 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xB6C1B6" id="stone" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0x0000ff" id="water">
+		<component type="water">
+			<splashColor1>0x41B6E1</splashColor1>
+			<splashColor2>0x4DCBDE</splashColor2>
+		</component>
+	</hit>	
+	
+	
+	<hit id="hit0">
+		<component type="hazard">
+			<visible>h0</visible>
+			<knockBackVelocity>
+				<x>2000</x>
+				<y>500</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+	<hit id="hit1">
+		<component type="hazard">
+			<visible>h1</visible>
+			<knockBackVelocity>
+				<x>2000</x>
+				<y>500</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+	<hit id="hit2">
+		<component type="hazard">
+			<visible>h2</visible>
+			<knockBackVelocity>
+				<x>2000</x>
+				<y>500</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+	<hit id="hit3">
+		<component type="hazard">
+			<visible>h3</visible>
+			<knockBackVelocity>
+				<x>2000</x>
+				<y>500</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+	<hit id="hit4">
+		<component type="hazard">
+			<visible>h4</visible>
+			<knockBackVelocity>
+				<x>2000</x>
+				<y>500</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+ 	<character id="player">
+		<statement triggeredByEvent="soothing_melody">The music has no effect on the Hydra!</statement>
+ 	</character>
+</dialogs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">for_glory.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset loop="true">sewers_or_cave_01.mp3</asset>
+	</sound>
+	
+	<sound action="idle" type="effects">
+		<asset modifiers="proximity" baseVolume="3" id="hit0">myth_hydra_idle_loop_01.mp3</asset>
+	</sound>
+	
+	<sound action="notice" type="effects">
+		<asset modifiers="proximity" id="hit0">myth_hydra_idle_about_to_attack_01.mp3</asset>
+		<asset modifiers="proximity" id="hit1">myth_hydra_idle_about_to_attack_01.mp3</asset>
+		<asset modifiers="proximity" id="hit2">myth_hydra_idle_about_to_attack_01.mp3</asset>
+		<asset modifiers="proximity" id="hit3">myth_hydra_idle_about_to_attack_01.mp3</asset>
+		<asset modifiers="proximity" id="hit4">myth_hydra_idle_about_to_attack_01.mp3</asset>
+	</sound>
+	
+	<sound action="attack" type="effects">
+		<asset modifiers="proximity" id="hit0">myth_hydra_idle_attack_01.mp3</asset>
+		<asset modifiers="proximity" id="hit1">myth_hydra_idle_attack_01.mp3</asset>
+		<asset modifiers="proximity" id="hit2">myth_hydra_idle_attack_01.mp3</asset>
+		<asset modifiers="proximity" id="hit3">myth_hydra_idle_attack_01.mp3</asset>
+		<asset modifiers="proximity" id="hit4">myth_hydra_idle_attack_01.mp3</asset>
+	</sound>
+	
+	<sound action="hit" type="effects">
+		<asset modifiers="proximity" baseVolume="2" id="hit0">myth_hydra_idle_player_hits_h_01.mp3</asset>
+		<asset modifiers="proximity" baseVolume="2" id="hit1">myth_hydra_idle_player_hits_h_01.mp3</asset>
+		<asset modifiers="proximity" baseVolume="2" id="hit2">myth_hydra_idle_player_hits_h_01.mp3</asset>
+		<asset modifiers="proximity" baseVolume="2" id="hit3">myth_hydra_idle_player_hits_h_01.mp3</asset>
+		<asset modifiers="proximity" baseVolume="2" id="hit4">myth_hydra_idle_player_hits_h_01.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="water">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+		<asset id="stone">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+		<asset modifiers="proximity" baseVolume="2" id="hit0">whack_01.mp3</asset>
+		<asset modifiers="proximity" baseVolume="2" id="hit1">whack_01.mp3</asset>
+		<asset modifiers="proximity" baseVolume="2" id="hit2">whack_01.mp3</asset>
+		<asset modifiers="proximity" baseVolume="2" id="hit3">whack_01.mp3</asset>
+		<asset modifiers="proximity" baseVolume="2" id="hit4">whack_01.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="water">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3, fs_swim_water_01.mp3, fs_swim_water_02.mp3, fs_swim_water_03.mp3</asset>
+		<asset id="stone">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>20</left>
+		<top>0</top>
+		<right>1890</right>
+		<bottom>830</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>1910</right>
+		<bottom>850</bottom>
+	</bounds>
+	<data>dialog.xml, doors.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/myth/shared/sounds.xml, scenes/myth/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1750</x>
+			<y>750</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorOcean">
+		<scene>game.scenes.myth.poseidonWater.PoseidonWater</scene>
+		<x>170</x>
+		<y>2752</y>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="doorSurface">
+		<scene>game.scenes.myth.grove.Grove</scene>
+		<x>3883</x>
+		<y>723</y>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

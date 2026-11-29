@@ -1,0 +1,242 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xA8CFFF" id="ice" platform="true">
+		<component type="platform">
+			<friction>
+				<x>400</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+	<hit color="0xff0000" id="bounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1200</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xffff00" id="climb">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb1">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb2">
+		<component type="climb"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="char1">
+		<conversation>
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am Edmund Hillary.</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing up here?</question>
+				<answer>Tenzing and I are climbing to summit of Mount Everest.</answer>
+			</exchange>
+			<exchange>
+				<question>Why are you stopped here?</question>
+				<answer>I've lost my climbing goggles! Let me know if you see them.</answer>
+			</exchange>
+		</conversation>
+		<conversation event="hasItem_goggles">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am Edmund Hillary.</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing up here?</question>
+				<answer>Tenzing and I are climbing to summit of Mount Everest.</answer>
+			</exchange>
+			<exchange>
+				<question style="haveitem">I found your goggles!</question>
+				<answer triggerEventArgs="goggles, char1" triggerEvent="takeItem">Thank you! Now we can continue climbing.</answer>
+			</exchange>
+		</conversation>
+    </character>
+    <character id="char2">
+    	<statement>Edmund has lost his climbing goggles.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0xAAAAAA</hairColor>
+			<mouth>14</mouth>
+			<facial>empty</facial>
+			<marks>hillary</marks>
+			<shirt>hillary</shirt>
+			<pants>hillary</pants>
+			<pack>hillary</pack>
+			<item>icepick</item>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1600</x>
+			<y>1032</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc event="returned_goggles" id="char1">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0xAAAAAA</hairColor>
+			<mouth>14</mouth>
+			<facial>hillary</facial>
+			<marks>hillary</marks>
+			<shirt>hillary</shirt>
+			<pants>hillary</pants>
+			<pack>hillary</pack>
+			<item>icepick</item>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1600</x>
+			<y>1032</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char2">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xC28354</skinColor>
+			<hairColor>0xAAAAAA</hairColor>
+			<mouth>14</mouth>
+			<marks>sherpa</marks>
+			<facial>sherpa</facial>
+			<shirt>sherpa</shirt>
+			<pants>sherpa</pants>
+			<pack>sherpa</pack>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1009</x>
+			<y>1094</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Mt_Everest.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset exclusiveType="true" loop="true" faded="true">cold_winds.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset triggeredByEvent="sliding">ls_snow_slide_01.mp3, ls_snow_slide_02.mp3</asset>
+	</sound>
+	
+	<sound action="climb" type="effects">
+		<asset allowOverlap="false" id="climb1">rope_strain_02.mp3</asset>
+		<asset allowOverlap="false" id="climb2">rope_strain_02.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="ice">ls_snow_01.mp3, ls_snow_02.mp3</asset>
+		<asset id="bounce">ls_tent_bounce_01.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="ice">fs_snow_01.mp3, fs_snow_02.mp3, fs_snow_03.mp3, fs_snow_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2544</right>
+		<bottom>1235</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>-200</top>
+		<right>2544</right>
+		<bottom>1700</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>294</x>
+			<y>1156</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.time.everest.Everest</scene>
+		<x>2667</x>
+		<y>130</y>
+		<label>
+			<text>GO DOWN</text>
+			<type>exitDown</type>
+			<offset>
+				<x>0</x>
+				<y>-100</y>
+			</offset>
+		</label>
+	</door>
+	<door id="door2">
+		<scene>game.scenes.time.everest3.Everest3</scene>
+		<x>1366</x>
+		<y>2294</y>
+		<direction>left</direction>
+		<label>
+			<text>GO UP</text>
+			<type>exitUp</type>
+			<offset>
+				<x>0</x>
+				<y>100</y>
+			</offset>
+		</label>
+	</door>
+	<door id="door3">
+		<scene>game.scenes.time.everest.Everest</scene>
+		<openOnHit>true</openOnHit>
+		<x>2667</x>
+		<y>130</y>
+	</door>
+</doors></file>
+
+</merged>

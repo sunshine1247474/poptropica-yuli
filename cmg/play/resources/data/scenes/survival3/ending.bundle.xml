@@ -1,0 +1,28 @@
+<merged>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" loop="true">Survival_3_Ending_Cutscene.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset baseVolume=".25" loop="true">radio_static_01_loop.mp3</asset>
+		<asset loop="true" triggeredByEvent="stand">creaky_metal_12_loop.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>cutscene</sceneType>
+	<data>sounds.xml</data>
+	<assets>ending.zip</assets>
+	<player>
+		<defaultPosition>
+			<x>12.5</x>
+			<y>50</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+</merged>

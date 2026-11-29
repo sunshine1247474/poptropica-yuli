@@ -1,0 +1,346 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+			<hit color="0xffff00" id="ceiling">
+				<component type="ceiling"/>
+			</hit>
+			<hit color="0x333333" id="plastic" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x660000" id="wood" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x666666" id="attic" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x999999" id="hole" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit id="baseGround" platform="true">
+				<component type="platform"/>
+			</hit>
+		</hits>
+	</file>
+	<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement>Oh man, the Doctor could be anywhere or anyone in here.</statement>
+				<statement id="getBlandston">I can't leave now, I need to stop Dr. Blandston!</statement>
+				<statement id="stop" triggerEvent="triggerEvent" triggerEventArgs="setAnim-player-Tremble">Dr. Blandston, hand over your weapon. I've got you cornered. Come on now. Easy does it.</statement>
+				<statement lockInput="true" id="weird" link="gram">Well I wasn't expecting that. Then again, this place is super weird.</statement>
+				<statement lockInput="true" id="gram" triggerEvent="triggerEvent" triggerEventArgs="caught_mayor,true">Alright let's get you to Detective Gram.</statement>
+				<statement triggeredByEvent="cant_use_leaf_blower">I don't think this is of any use here.</statement>
+				<statement id="thumbs"  link="dance" linkEntityId="bobby">...you do have thumbs right?</statement>
+				<statement id="comment1">nice moves!</statement>
+				<statement id="comment2">they look busy.</statement>
+				<statement id="comment3">I don't think they notice me!</statement>
+			</character>
+			<character id="bouncer">
+				<statement>Keep it crazy, or I will toss you out.</statement>
+				<statement id="not_crazy">You gotta be crazy enough to stay inside. Come back when you look the part.</statement>
+			</character>
+			<character id="animal">
+				<conversation>
+					<exchange>
+						<question>Seen any sign of Dr. Blandston?</question>
+						<answer>Nope, all's very not-quiet, as it should be.</answer>
+					</exchange>
+					<exchange>
+						<question>Nothing out of the ordinary?</question>
+						<answer>Out of the ordinary is ordinary here.</answer>
+					</exchange>
+				</conversation>
+			</character>
+			<character id="crazy">
+				<conversation>
+					<exchange>
+						<question>That's quite a smile.</question>
+						<answer>Yeah, I smile so much that my face gets numb.</answer>
+					</exchange>
+					<exchange>
+						<question>You don't want to be, uh, goofy?</question>
+						<answer link="normal">Sometimes I wish the Doc would get me.</answer>
+					</exchange>
+					<exchange>
+						<question>Any sign of the Doc?</question>
+						<answer>Nope. Regular Dan's here. He's pretty much the only regular around.</answer>
+					</exchange>
+				</conversation>
+				<statement id="normal">Kinda just want a normal life. But hey, I'm still smiling.</statement>
+			</character>
+			<character id="dan">
+				<conversation>
+					<exchange>
+						<question>What brings you here, Regular Dan?</question>
+						<answer>Been coming here for a long time, ever since I was Irregular Dan.</answer>
+					</exchange>
+					<exchange>
+						<question>When did Dr. Blandston get you?</question>
+						<answer>Right outside Dusty Crust Bakery, best gray bread in all of Poptropica.</answer>
+					</exchange>
+					<exchange>
+						<question>Know anything about the Doctor?</question>
+						<answer link="talk">Nope, but Bobby Bill over there on the dance floor escaped the Doctor once.</answer>
+					</exchange>
+				</conversation>
+				<statement id="talk">You should talk to him. He's...a lot.</statement>
+				<!-- should go get mayor in rafters -->
+				<statement event="won_danceoff">It's Dr. Blandston, somebody catch them!</statement>
+			</character>
+			<character id="dino">
+				<conversation>
+					<exchange>
+						<question>You seem like you're here often, I'm looking for Dr. Blandston.</question>
+						<answer>Rar?</answer>
+					</exchange>
+					<exchange>
+						<question>I have evidence that the Doctor has been here, maybe often, ever seen them?</question>
+						<answer>Rar...Rar?</answer>
+					</exchange>
+					<exchange>
+						<question triggerEvent="triggerEvent" triggerEventArgs="rar">Ok then.</question>
+					</exchange>
+				</conversation>
+				<statement event="rar">Rar?</statement>
+			</character>
+			<character id="bobby">
+				<conversation>
+					<exchange>
+						<question lockInput="true">You uhh, wow...</question>
+						<answer lockInput="true" link="looking">Yeah my dance moves leave most people speechless. What do you need?</answer>
+					</exchange>
+				</conversation>
+				<conversation id="looking">
+					<exchange>
+						<question lockInput="true" link="thumbs">I'm investigating the Blandston case. I need info and your thumb print.</question>
+					</exchange>
+				</conversation>
+				<statement lockInput="true" id="dance" triggerEventArgs="start_dance,true" triggerEvent="triggerEvent" link="start_dance">Tell ya what. If you can match my freaky dance moves, I'll give you that print.</statement>
+				<conversation event="start_dance">
+					<exchange>
+						<question triggerEvent="triggerEvent" triggerEventArgs="confirm_dance">It's on, Bobby Bill!</question>
+					</exchange>
+					<exchange>
+						<question>Think I'll ask around a bit more.</question>
+					</exchange>
+				</conversation>
+				<statement event="won_danceoff" triggerEventArgs="print_bobby,true" triggerEvent="triggerEvent" link="print_bobby">Not sure how useful this is anymore, but who knows.</statement>
+				<statement lockInput="true" event="print_bobby">Now go get 'em.</statement>
+			</character>
+		</dialogs>
+	</file>
+	<file path="/npcs.xml">
+		<npcs>
+			<npc id="bouncer" variant="movieclip">
+				<movieClip>scenes/goofball/crazyClub/bouncer_npc_large.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>200</x> <!-- from left edge of ad unit -->
+					<y>1350</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="animal" variant="movieclip">
+				<movieClip>scenes/goofball/crazyClub/animalGuy_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>850</x> <!-- from left edge of ad unit -->
+					<y>1350</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="crazy" variant="movieclip">
+				<movieClip>scenes/goofball/crazyClub/crazyFace_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>1135</x> <!-- from left edge of ad unit -->
+					<y>1350</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="dan" variant="movieclip">
+				<movieClip>scenes/goofball/crazyClub/regularDan_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>1700</x> <!-- from left edge of ad unit -->
+					<y>1350</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="dino" variant="movieclip">
+				<movieClip>scenes/goofball/crazyClub/dinosaurGuy_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>550</x> <!-- from left edge of ad unit -->
+					<y>1350</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="bobby" variant="movieclip">
+				<movieClip>scenes/goofball/crazyClub/bobby_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>1760</x> <!-- from left edge of ad unit -->
+					<y>970</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="bobby" variant="movieclip" event="won_danceoff">
+				<movieClip>scenes/goofball/crazyClub/bobbyBland_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>1760</x> <!-- from left edge of ad unit -->
+					<y>970</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+		</npcs>
+	</file>
+	<file path="/costumeCheck.xml">
+		<look>
+			<facial>goofball_pinata</facial>
+			<overshirt>goofball_pinata</overshirt>
+		</look>
+	</file>
+	<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">ClubNouveauRiche.mp3</asset>
+			</sound>
+
+			
+			<sound action="doorOpened" type="effects">
+				<asset id="doorThrone">door_hatch_01.mp3</asset>
+			</sound>
+			
+			<sound action="climb" type="effects">
+				<asset allowOverlap="false" id="climb1">rope_strain_02.mp3</asset>
+				<asset allowOverlap="false" id="climb2">rope_strain_02.mp3</asset>
+			</sound>
+			<!-- trying to figure out a way to assign audio to a specific entity -->
+			<sound action="start" type="effects">
+				<asset id="drain" loop="true" modifiers="effects,position">water_flow_01_loop.mp3</asset>
+			</sound>
+
+			<sound action="start" type="ambient">
+				<asset id="river" loop="true" modifiers="ambient,position" baseVolume="3.0">lapping_water_loop.mp3</asset>
+				<asset id="pigAnim" loop="true" modifiers="ambient,position" baseVolume="2.0">AMB_ConstructionWork.mp3</asset>
+			</sound>
+			
+			<sound type="effects">
+				<asset triggeredByEvent="crack">wood_break_02.mp3</asset>
+				<asset triggeredByEvent="crack2">wood_break_01.mp3</asset>
+				<asset triggeredByEvent="flesh">fall_on_ground_01.mp3</asset>
+				<asset triggeredByEvent="hand_woosh">whoosh_09.mp3</asset>
+				<asset triggeredByEvent="fabric">cloth_slide_01.mp3</asset>
+				<asset triggeredByEvent="hat">pop_03.mp3</asset>
+				
+				<asset triggeredByEvent="ding2" baseVolume="0.5">churchBell.mp3</asset>
+				<asset triggeredByEvent="ding3" baseVolume="0.2">churchBell.mp3</asset>
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="mud">ls_mud_01.mp3, ls_mud_02.mp3</asset>
+				<asset id="baseGround">ls_concrete_2_01.mp3, ls_concrete_2_02.mp3</asset>
+				<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+				<asset id="stone">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+				<asset id="muck">ls_squishy_muck_01.mp3, ls_squishy_muck_02.mp3</asset>
+				<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+				<asset id="concrete">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+				<asset id="gravel">ls_gravel_01.mp3, ls_gravel_02.mp3</asset>
+				<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+				<asset id="root">ls_hard_plastic_01.mp3, ls_hard_plastic_02.mp3</asset>
+				<asset id="tower">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+				<asset id="basket">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+				<asset id="plastic">ls_hard_plastic_01.mp3, ls_hard_plastic_02.mp3</asset>
+				<asset id="glass">ls_glass_01.mp3.mp3, ls_glass_02.mp3.mp3</asset>
+				<asset id="attic">ls_old_wood_plank_01.mp3, ls_old_wood_plank_02.mp3</asset>
+
+			</sound>
+			
+			<sound action="step" type="effects">
+				<asset id="mud">fs_mud_01.mp3, fs_mud_02.mp3, fs_mud_03.mp3, fs_mud_04.mp3</asset>
+				<asset id="baseGround">fs_concrete_2_01.mp3, fs_concrete_2_02.mp3, fs_concrete_2_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="stone">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+				<asset id="muck">fs_squishy_muck_01.mp3, fs_squishy_muck_02.mp3, fs_squishy_muck_03.mp3, fs_squishy_muck_04.mp3</asset>
+				<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+				<asset id="concrete">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="gravel">fs_gravel_01.mp3, fs_gravel_02.mp3, fs_gravel_03.mp3, fs_gravel_04.mp3</asset>
+				<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+				<asset id="root">fs_hard_plastic_01.mp3, fs_hard_plastic_02.mp3, fs_hard_plastic_03.mp3, fs_hard_plastic_04.mp3</asset>
+				<asset id="tower">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+				<asset id="basket">fs_carpet_01.mp3, fs_carpet_02.mp3, fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+				<asset id="attic">fs_old_wood_plank_01.mp3, fs_old_wood_plank_02.mp3, fs_old_wood_plank_03.mp3, fs_old_wood_plank_04.mp3</asset>
+				<asset id="plastic">fs_hard_plastic_01.mp3, fs_hard_plastic_02.mp3, fs_hard_plastic_03.mp3, fs_hard_plastic_04.mp3</asset>
+
+			</sound>
+		</sounds>
+	</file>
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>2750</right>
+				<bottom>1420</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>0</left>
+				<top>0</top>
+				<right>2700</right>
+				<bottom>1358</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,vendor_cart.xml</data>
+			<assets>bundle.zip</assets>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<defaultPosition>
+					<x>100</x>
+					<y>1350</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+				<scale>.52</scale>
+			</player>
+		</scene>
+	</file>
+	<file path="/doors.xml">
+		<doors>
+			<door id="door_goofside">
+				<scene>game.scenes.goofball.goofside.Goofside</scene>
+				<x>1560</x>
+				<y>1030</y>
+				<label>
+					<text>Go Left</text>
+					<type>exitLeft</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

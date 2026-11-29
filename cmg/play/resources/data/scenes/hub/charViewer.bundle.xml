@@ -1,0 +1,31 @@
+<merged>
+
+<file path="/scene.xml"><scene>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>960</right>
+		<bottom>540</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>960</right>
+		<bottom>500</bottom>	
+	</bounds>
+  <saveLocation>false</saveLocation>
+	<player>
+		<defaultPosition>
+			<x>500</x>
+			<y>500</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+	<layers>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+</scene></file>
+
+</merged>

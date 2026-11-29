@@ -1,0 +1,259 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCC6600" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x66FFFF" id="hollow" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="baron_store">
+		<statement link="second" triggerEvent="triggerEvent" triggerEventArgs="second,true">Happy...well...Grapple-Pap.</statement>
+		<statement id="monkey">Or Grapple-Pap will get you for one whole year. I'm getting worried.</statement>
+		<statement id="bones">They slam the door in my face each time. It's kind of this fun tradition we have.</statement>
+		<statement id="astro">Rumpel has the Baron somewhere. Or maybe even Grapple-Pap got them. Maybe both of them.</statement>
+		<conversation event="second">
+				<exchange>
+				<question>What are you doing here?</question>
+				<answer link="bones">Every year, for the Grapple-Pap holiday, a whip up some Grapple-Pops for the Baron.</answer>
+			</exchange>
+			<exchange>
+				<question>The Baron is still gone?</question>
+				<answer link="astro">Seems like it. The ship just drifted in here on its own, I guess.</answer>
+			</exchange>
+			<exchange>
+				<question>Grapple-Pap?</question>
+				<answer link="monkey">Yeah it's the holiday where we all spread cheer.</answer>
+			</exchange>
+		</conversation>
+	<!--	<statement event="barons_quest_init">Use that hatch to Head down below, I'll meet you there.</statement>-->
+	</character>
+	<!--<character id="amelia_tied">
+	<statement>Don't bother. He keeps letting me go and gets me each time I try anything.</statement>
+	</character>-->
+		
+
+		<!--<character id="baron_store">
+		<statement link="second" triggerEvent="triggerEvent" triggerEventArgs="second,true">Ahoy! Enjoy these... things!</statement>
+		<statement id="monkey">All of us little adventurers could learn a thing or two from him.</statement>
+		<conversation event="second">
+				<exchange>
+				<question>This stuff is kinda... weird.</question>
+				<answer>Oh? Doesn't seem strange to me.</answer>
+			</exchange>
+			<exchange>
+				<question>Are you alright?</question>
+				<answer>Never better, why?</answer>
+			</exchange>
+			<exchange>
+				<question>Never thought you'd be such a fan of rumpelstiltskin</question>
+				<answer link="monkey">Well of course! Isn't everyone? Aren't you?</answer>
+			</exchange>
+		</conversation>
+		<statement event="barons_quest_init">Use that hatch to Head down below, I'll meet you there.</statement>
+	</character>-->
+	<!--baron regular dialog-->
+<!--	<character id="baron_store">
+		<statement link="second" triggerEvent="triggerEvent" triggerEventArgs="second,true">Please, enjoy my new collection of trophies.</statement>
+		<statement id="monkey">Oh you mean First Mate Ack! He's my loyal subordinate. Don't you have one?</statement>
+		<conversation event="second">
+				<exchange>
+				<question>What can I find here?</question>
+				<answer>Each month I return with a new batch of discoveries.</answer>
+			</exchange>
+			<exchange>
+				<question>Where do you find your items?</question>
+				<answer>All across Poptropica. My airship takes me to every island, even those lost in time.</answer>
+			</exchange>
+			<exchange>
+				<question>What's with the monkey?</question>
+				<answer link="monkey">Haha! We shouldn't speak of Amelia that way, her outfitter shop is very... quaint.</answer>
+			</exchange>
+		</conversation>
+		<statement event="barons_quest_init">Use that hatch to Head down below, I'll meet you there.</statement>
+	</character>-->
+	<!--baron holiday dialog-->
+	<!--<character id="baron_store">
+		<statement link="second" triggerEvent="triggerEvent" triggerEventArgs="second,true">Please, enjoy my Grapple-Gifts. From me to all!</statement>
+		<statement id="outfitter">Not a free speck of dust at adventure outfitters. Grapple-Pap will get her this year for sure.</statement>
+		<statement id="kraghorn">You won't find it on your map. Only people from there can guide you to it.</statement>
+		<conversation event="second">
+				<exchange>
+				<question>What kind of gifts?</question>
+				<answer>This month I've returned with holiday treasures lost and, now, found!</answer>
+			</exchange>
+			<exchange>
+				<question>Where are they from?</question>
+				<answer link="kraghorn">The finest hand-made Grapple-Wares from the one-and-only Kraghorn Island.</answer>
+			</exchange>
+			<exchange>
+				<question>Grapple-What nows?</question>
+				<answer link="outfitter">Gifts for the Grapple-Pap holiday! I'm more than happy to spread cheer all year!</answer>
+			</exchange>
+		</conversation>
+		<statement event="barons_quest_init">Use that hatch to Head down below, I'll meet you there.</statement>
+	</character>-->
+</dialogs>
+	</file>
+	<file path="/npcs.xml"><npcs>
+	<npc id="baron_store" variant="movieclip">
+		<movieClip>scenes/hub/sidequests/baron_event/baronStore/baron_store_npc.zip</movieClip> 
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>1595</x> 
+			<y>528</y> 
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+		</npc>
+	<!--<file path="/npcs.xml"><npcs>
+	<npc id="baron_store" variant="movieclip">
+		<movieClip>scenes/hub/sidequests/baron_event/baronStore/baron_store_npc.zip</movieClip> 
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>1604</x> 
+			<y>603</y> 
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+		</npc>-->
+	<!--<npc id="baron_store" variant="movieclip">
+		<movieClip>scenes/hub/sidequests/baron_event/baronStore/baron_store_npc.zip</movieClip> 
+		<talkMouth>mouth</talkMouth>
+		<direction>right</direction>
+		<position>
+			<x>1582</x> 
+			<y>490</y> 
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+		</npc>-->
+		<!--<npc id="amelia_tied" variant="movieclip">
+		<movieClip>scenes/hub/sidequests/baron_event/baronStore/amelia_tied_npc.zip</movieClip> 
+		<talkMouth>mouth</talkMouth>
+		<direction>right</direction>
+		<position>
+			<x>1192.2</x> 
+			<y>402</y> 
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+		</npc>-->
+		</npcs></file>
+	<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<!--<asset fade="true" exclusiveType="true" baseVolume="0.7" loop="true">grand_adventure.mp3</asset>-->
+				<!--<asset fade="true" exclusiveType="true" baseVolume="0.7" loop="true">carnival_night.mp3</asset>-->
+		<asset fade="true" exclusiveType="true" baseVolume="0.7" loop="true">night_theme.mp3</asset>
+		
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="floor">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="wood">ls_carpet_wood_01.mp3, ls_carpet_wood_02.mp3</asset>
+		<asset id="hollow">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="floor">fs_carpet_wood_01.mp3, fs_carpet_wood_02.mp3, fs_carpet_wood_03.mp3, fs_carpet_wood_04.mp3</asset>
+		<asset id="wood">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="hollow">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+
+	</sound>
+		<sound type="effects">
+		<asset triggeredByEvent="over">ui_roll_over.mp3</asset>
+		<asset triggeredByEvent="down">ui_button_click.mp3</asset>
+		<asset triggeredByEvent="page_turn" baseVolume="0.2">door_pressure_short_01.mp3, door_pressure_short_02.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2254</right>
+		<bottom>661</bottom>
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>2254</right>
+		<bottom>661</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+<!--HolidaySnow interactive2-->
+		<layer hit="true" extraAnimLayer="true">
+					<asset>interactive2.zip</asset>
+				</layer>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+
+	</layers>
+	<player>
+		<scale>.52</scale>
+		<defaultPosition>
+			<x>1600</x>
+			<y>575</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+<!--		This needs to return user to the island they were on when they entered the store (they can enter via door on home island or from their menu)
+-->		<scene>game.scenes.hub.baronDeck.BaronDeck</scene>
+		<x>291</x>
+		<y>604</y>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+		<door id="door2">
+			<!--		This needs to return user to the island they were on when they entered the store (they can enter via door on home island or from their menu)
+			-->		<scene>game.scenes.hub.baronHouse.BaronHouse</scene>
+			<x>1200</x>
+			<y>450</y>
+			<label>
+				<text>ENTER</text>
+				<type>exitDown</type>
+				<offset>
+					<x>0</x>
+					<y>0</y>
+				</offset>
+			</label>
+		</door>
+</doors></file>
+
+</merged>

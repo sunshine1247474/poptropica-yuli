@@ -1,0 +1,53 @@
+<animations>
+<!-- type: bottom, left, right, top (side the animation comes from) -->
+<!-- prefix: url prefix for finding the asset -->
+<!-- time: time it takes animation to cross the screen -->
+<!-- ease: in, out, inout, none -->
+	<group type="bottom" prefix="scenes/start/updateAvatar/animations/bottom/">
+		<animation time="10" ease="in">balloon_boy.zip</animation>
+		<animation time="10" ease="in">girl_with_balloons.zip</animation>
+		<animation time="10" ease="in">super_hero.zip</animation>
+		<animation time="10" ease="none">biarnary_bard_hovercraft.zip</animation>
+		<animation time="10" ease="in">flying_saucer1.zip</animation>
+		<animation time="10" ease="in">flying_saucer2.zip</animation>
+		<animation time="10" ease="in">hot_air_balloon.zip</animation>
+		<animation time="10" ease="in">spaceshuttle1.zip</animation>
+		<animation time="10" ease="in">spaceshuttle2.zip</animation>
+	</group>
+	<group type="left" prefix="scenes/start/updateAvatar/animations/left/">
+		<animation time="10" ease="none">blue_plane.zip</animation>
+		<animation time="10" ease="in">GHD_spaceship.zip</animation>
+		<animation time="10" ease="none">jet.zip</animation>
+		<animation time="10" ease="none">pirate_blimp.zip</animation>
+		<animation time="10" ease="none">poptropica_blimp.zip</animation>
+		<animation time="10" ease="none">red_baron_plane.zip</animation>
+		<animation time="10" ease="in">rocket.zip</animation>
+		<animation time="10" ease="none">tan_plane.zip</animation>
+	</group>
+	<group type="right" prefix="scenes/start/updateAvatar/animations/right/">
+		<animation time="10" ease="inout">alien_drone.zip</animation>
+		<animation time="10" ease="none">baby_green_dragon.zip</animation>
+		<animation time="10" ease="none">balloon_animal.zip</animation>
+		<animation time="10" ease="inout">bee.zip</animation>
+		<animation time="10" ease="none">blue_bat.zip</animation>
+		<animation time="10" ease="none">blue_dragon.zip</animation>
+		<animation time="10" ease="none">canary.zip</animation>
+		<animation time="10" ease="in">dark_knight_jet.zip</animation>
+		<animation time="10" ease="none">dryad.zip</animation>
+		<animation time="10" ease="inout">flying_carpet.zip</animation>
+		<animation time="10" ease="none">gameshow_robot.zip</animation>
+		<animation time="10" ease="none">green_parrot.zip</animation>
+		<animation time="10" ease="none">red_dragon.zip</animation>
+		<animation time="10" ease="none">seagull.zip</animation>
+		<animation time="10" ease="none">sprocket.zip</animation>
+		<animation time="10" ease="none">underworld_brown_bat.zip</animation>
+		<animation time="10" ease="none">vampire_bat.zip</animation>
+		<animation time="10" ease="in">witch_on_broom.zip</animation>
+		<animation time="10" ease="none">yellow_dragon.zip</animation>
+	</group>
+	<group type="top" prefix="scenes/start/updateAvatar/animations/top/">
+		<animation time="3" ease="in">anvil.zip</animation>
+		<animation time="3" ease="in">safe.zip</animation>
+		<animation time="10" ease="in">giant_bird_feather.zip</animation>
+	</group>
+</animations>

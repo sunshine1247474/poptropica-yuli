@@ -1,0 +1,332 @@
+<merged>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="noticeHook">I'll never get that hook with the water level so high.</statement>
+		<statement id="waterLeaking" forceOnScreen="true">It looks like the water is draining!</statement>
+		<statement id="stopThem" forceOnScreen="true">But, I need to find a way to stop them from fixing those holes!</statement>
+		<statement id="nothingStoppingMe">Now that the beavers are gone, I bet I can get that hook!</statement>
+		<statement id="wonPuzzle">Now I bet I can reach that hook!</statement>
+	</character>
+</dialogs></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorFishing">
+		<scene>game.scenes.survival2.adMixed2.AdMixed2</scene>
+		<x>1860</x>
+		<y>1050</y>
+		<direction>left</direction>
+		<label>
+			<text>Go Left</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.survival2.fishingHole.FishingHole</scene>
+				<x>3550</x>
+				<y>750</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.survival2.beaverDen.BeaverDen</scene>
+				<x>25</x>
+				<y>1000</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	<door id="doorTrees">
+		<scene>game.scenes.survival2.adMixed1.AdMixed1</scene>
+		<x>50</x>
+		<y>1050</y>
+		<direction>right</direction>
+		<label>
+			<text>Go Right</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.survival2.beaverDen.BeaverDen</scene>
+				<x>5300</x>
+				<y>800</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.survival2.trees.Trees</scene>
+				<x>145</x>
+				<y>1460</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+</doors></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xD3D2BD" id="rocks" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x993300" id="logs" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x993399" id="damFloor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x4F80FF" id="snow" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00FF00" id="grass" platform="true">
+		<component type="platform"/>
+	</hit>
+
+	<hit color="0xff0000" id="bounce1" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1000</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xDD0000" id="bounce2" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1000</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xCC0000" id="bounce3" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1300</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xBB0000" id="bounce4" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1100</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xAA0000" id="bounce5" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1200</y>
+			</velocity>
+		</component>
+	</hit>
+	
+	<hit color="0xcc6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	
+	<hit color="0x0000ff" id="water">
+		<component type="water">
+			<splashColor1>0x6BC3D9</splashColor1>
+			<splashColor2>0xE1E8FF</splashColor2>
+		</component>
+	</hit>
+	
+	<hit id="waterHit">
+		<!-- This causes a splash on the surface in a defined color range. -->
+		<component type="water">
+			<splashColor1>0x6BC3D9</splashColor1>
+			<splashColor2>0xE1E8FF</splashColor2>
+		</component>
+	</hit>
+	<!--
+	<hit id="floatingLogHit1">
+		<component type="platformTop">
+			<stickToPlatforms>true</stickToPlatforms>
+		</component>
+		
+		<component type="scene">
+			<visible>floatingLog1</visible>
+		</component>
+	</hit>
+	<hit id="floatingLogHit2">
+		<component type="platformTop">
+			<stickToPlatforms>true</stickToPlatforms>
+		</component>
+		<component type="scene">
+			<visible>floatingLog2</visible>
+		</component>
+	</hit>
+	<hit id="floatingLogHit3">
+		<component type="platformTop">
+			<stickToPlatforms>true</stickToPlatforms>
+		</component>
+		<component type="scene">
+			<visible>floatingLog3</visible>
+		</component>
+	</hit>
+-->
+	<hit color="0x006600" id="leakTrigger" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xcc9900" id="beaverWalls">
+		<component type="wall"/>
+	</hit>
+</hits></file>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>hook</id>
+		<asset>hook.zip</asset>
+		<x>3450</x>
+		<y>855</y>
+		<label>
+			<text>Examine</text>
+			<type>exitDown</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>5450</right>
+		<bottom>1600</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>-200</top>
+		<right>5450</right>
+		<bottom>1500</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,hits.xml,items.xml,sounds.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths>scenes/survival2/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>backdrop.zip</asset>
+			<condition type="merge">background</condition>
+		</layer>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<!-- <x>1590</x><y>875</y> -->
+			<x>5300</x>
+			<y>800</y> 
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">Survival_2_Main_Theme.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset fade="true" loop="true">cold_winds.mp3</asset>
+	</sound>
+	
+	<sound action="hit" type="effects">
+		<asset baseVolume="2" id="leakTrigger">wood_break_01.mp3</asset>
+		<asset baseVolume="5" id="beaver1">whack_03.mp3</asset>
+		<asset baseVolume="5" id="beaver2">whack_03.mp3</asset>
+		<asset id="fox">dog_bark_01.mp3</asset>
+		<asset id="chipmunk">small_creature_squeak_01.mp3</asset>
+		<asset id="flipstone">lift_heavy_object_from_dirt_01.mp3</asset>
+	</sound>
+
+	<sound action="land" type="effects">
+		<asset id="flipstone">snow_large_impact_01.mp3</asset>
+		
+	</sound>
+	
+	<sound action="loop" type="effects">
+		<asset modifiers="position" fade="true" id="riverfall" loop="true">waterfall.mp3</asset>
+	</sound>
+	
+	<sound action="repair" type="effects">
+		<asset modifiers="position" baseVolume="3" id="beaver1">water_splash_06.mp3</asset>
+		<asset modifiers="position" baseVolume="3" id="beaver2">water_splash_06.mp3</asset>
+	</sound>
+	
+	<sound action="alert" type="effects">
+		<asset modifiers="position" baseVolume="3" id="beaver1">rodent_small_01.mp3</asset>
+		<asset modifiers="position" baseVolume="3" id="beaver2">rodent_small_01.mp3</asset>
+	</sound>
+	
+	<sound action="bubbles" type="effects">
+		<asset modifiers="position" id="hole1" loop="true">bubbles_03_loop.mp3</asset>
+		<asset modifiers="position" id="hole2" loop="true">bubbles_03_loop.mp3</asset>
+		<asset modifiers="position" id="hole3" loop="true">bubbles_03_loop.mp3</asset>
+	</sound>
+	
+	<sound action="draining" type="effects">
+		<asset modifiers="position" id="hole1" loop="true">water_flow_02_loop.mp3</asset>
+		<asset modifiers="position" id="hole2" loop="true">water_flow_02_loop.mp3</asset>
+		<asset modifiers="position" id="hole3" loop="true">water_flow_02_loop.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="waterHit">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+		<asset id="water">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+		
+		<asset exclusiveType="true" id="floatingLogHit1">wood_heavy_impact_01.mp3</asset>
+		<asset exclusiveType="true" id="floatingLogHit2">wood_heavy_impact_01.mp3</asset>
+		<asset exclusiveType="true" id="floatingLogHit3">wood_heavy_impact_01.mp3</asset>
+		<asset id="rocks">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		
+		<asset id="bounce1">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+		<asset id="bounce2">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+		<asset id="bounce3">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+		<asset id="bounce4">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+		<asset id="bounce5">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+		
+		<asset exclusiveType="true" id="logs">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="leakTrigger">ls_wood_plank_decay_01.mp3, ls_wood_plank_decay_02.mp3</asset>
+		<asset id="damFloor">ls_wood_plank_decay_01.mp3, ls_wood_plank_decay_02.mp3</asset>
+		<asset id="snow">ls_crisp_snow_01.mp3, ls_crisp_snow_02.mp3</asset>
+		<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="water">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3, fs_swim_water_01.mp3, fs_swim_water_02.mp3, fs_swim_water_03.mp3</asset>
+		<asset id="waterHit">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3, fs_swim_water_01.mp3, fs_swim_water_02.mp3, fs_swim_water_03.mp3</asset>
+		<asset exclusiveType="true" id="floatingLogHit1">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset exclusiveType="true" id="floatingLogHit2">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset exclusiveType="true" id="floatingLogHit3">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		
+		<asset id="rocks">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="logs">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset id="leakTrigger">fs_wood_plank_decay_01.mp3, fs_wood_plank_decay_02.mp3, fs_wood_plank_decay_03.mp3, fs_wood_plank_decay_04.mp3</asset>
+		<asset id="damFloor">fs_wood_plank_decay_01.mp3, fs_wood_plank_decay_02.mp3, fs_wood_plank_decay_03.mp3, fs_wood_plank_decay_04.mp3</asset>
+		<asset id="snow">fs_crisp_snow_01.mp3, fs_crisp_snow_02.mp3, fs_crisp_snow_03.mp3, fs_crisp_snow_04.mp3</asset>
+		<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+</merged>

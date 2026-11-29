@@ -1,0 +1,178 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	
+	<hit color="0x00ff00" id="marble" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x003300" id="pottery" platform="true">
+		<component type="platform"/>
+	</hit>
+
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+    <character id="player">
+    	<statement id="fireHot">Ouch! That's hot!</statement>
+    </character>
+	<character id="char1">
+		<conversation>
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am the oracle of Delphi.</answer>
+			</exchange>
+			<exchange>
+				<question>What do you do?</question>
+				<answer>If you wish to hear a prophecy, you must make a donation at the treasury.</answer>
+			</exchange>
+			<exchange>
+				<question>What should I donate?</question>
+				<!-- goldenVase by default-->
+				<answer>I see our golden vase inside a sealed cave that must be blown open. I see a barrel of explosive powder near a great stone wall.</answer>
+			</exchange>
+		</conversation>
+		<conversation event="returned_goldenVase">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am the oracle of Delphi.</answer>
+			</exchange>
+			<exchange>
+				<question>What do you do?</question>
+				<answer>I prophesy. I can help you know what to do.</answer>
+			</exchange>
+			<exchange>
+				<question>Please help me!</question>
+				<!-- goldenVase by default-->
+				<answer>I see our golden vase inside a sealed cave that must be blown open. I see a barrel of explosive powder near a great stone wall.</answer>
+			</exchange>
+		</conversation>
+		<statement id="hasItem_amuletR">I see a group of sea voyagers who have lost an amulet.</statement>
+		<statement id="hasItem_saltRocksR">I see a man on a mud building who has lost a bag of salt rocks.</statement>
+		<statement id="hasItem_notebookR">I see an inventive artist who mourns the loss of his notebook.</statement>
+		<statement id="hasItem_sunstoneR">I see the king of a great empire standing near a broken sun stone.</statement>
+		<statement id="hasItem_stoneBowlR">I see a guard on a great wall who needs a smoke signal bowl.</statement>
+		<statement id="hasItem_declarationR">I see a patriot who has lost an important document.</statement>
+		<statement id="hasItem_silverMedalR">I see a company of explorers who seek a silver medal.</statement>
+		<statement id="hasItem_phonographR">I see an inventor in a white building who has lost a prized invention.</statement>
+		<statement id="hasItem_statuetteR">I see a sculptor who has lost his statue.</statement>
+		<statement id="hasItem_gogglesR">I see a mountain climber who needs his climbing goggles.</statement>
+		<statement id="hasItem_medalTimeR">The future is sound, There is nothing more to be found.</statement>
+		<statement id="returned_amuletR">I see a great stone wall. I see a man wearing an amulet that does not belong to him.</statement>
+		<statement id="returned_saltRocksR">I see a red building near a field of cows. I see a bag of white rocks on top of this building.</statement>
+		<statement id="returned_notebookR">I see the construction of a great statue. I see a leather book on the ledge of a nearby building.</statement>
+		<statement id="returned_sunstoneR">I see a magical chariot with three wheels. I see a colorful piece of stone atop a white building.</statement>
+		<statement id="returned_stoneBowlR">I see a company of explorers. I see a stone bowl at the top of a dead tree.</statement>
+		<statement id="returned_declarationR">I see a city made of mud. I see a man trading an important document.</statement>
+		<statement id="returned_silverMedalR">I see an artist's workshop. I see a silver medal hanging from a wooden platform.</statement>
+		<statement id="returned_phonographR">I see a strange device on top of our treasury.</statement>
+		<statement id="returned_statuetteR">I see the peak of the tallest mountain. I see a small statue extending its arm.</statement>
+		<statement id="returned_gogglesR">I see enormous temples. I see you wearing a feathered mask. I see a man wearing glass circles over his eyes.</statement>
+		<statement id="time_repairedR">I see a beautiful future. I see you going to the top of the highest building.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xF1BE5F</skinColor>
+			<hairColor>0x000000</hairColor>
+			<mouth>10</mouth>
+			<hair>oracle</hair>
+			<shirt>oracle</shirt>
+			<pants>1</pants>
+			<item>oracle</item>
+			<eyeState>closed</eyeState>
+		</skin>
+		<position>
+			<x>544</x>
+			<y>782</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">temple.mp3</asset>
+	</sound>
+	<sound action="doorOpened" type="effects">
+		<asset>enter_temple_01.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="marble">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="marble">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+		<asset id="pottery">ls_claypot_01.mp3, ls_claypot_02.mp3</asset>
+	</sound>
+		<sound type="effects">
+		<asset id="fire">fire_01_L.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2320</right>
+		<bottom>830</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>50</left>
+		<top>0</top>
+		<right>2280</right>
+		<bottom>782</bottom>
+	</bounds>
+	<data>dialog.xml,npcs.xml,sounds.xml,hits.xml,doors.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>2233</x>
+			<y>550</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.time.greece.Greece</scene>
+		<x>3108</x>
+		<y>1070</y>
+		<label>
+			<text>EXIT</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

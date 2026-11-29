@@ -1,0 +1,18 @@
+<progress>
+	<island>jadeScarab</island>
+	<events>
+		<event>intro_seen</event>
+		<event>meet_bes</event>
+		<event>bes_gives_tips</event>
+		<event>met_diggory</event>
+		<event>camels_thirsty</event>
+		<event>fan_invests_in_camels</event>
+		<event>tomb_opened</event>
+		<event>returned_falcon</event>
+		<event>returned_digger</event>
+		<event>translated_story</event>
+		<event>opened_story_door</event>
+		<event>reveal_secret_door</event>
+		<event>finale_complete</event>
+	</events>
+</progress>

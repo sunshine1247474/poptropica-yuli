@@ -1,0 +1,62 @@
+<merged>
+
+<file path="/sounds.xml"><sounds>
+		<sound type="music">
+			<asset fade="true" exclusiveType="true" baseVolume="0.7" loop="true">Boss_Battle_Theme.mp3</asset>
+		</sound>
+		<sound type="effects">
+			<asset triggeredByEvent="swing">whoosh_05.mp3,whoosh_06.mp3,whoosh_08.mp3,whoosh_09.mp3</asset>
+			<asset triggeredByEvent="slap1">flesh_impact_01.mp3</asset>
+			<asset triggeredByEvent="slap2">flesh_impact_04.mp3</asset>
+			<asset triggeredByEvent="jiggle">skeleton_drop.mp3</asset>
+			<asset triggeredByEvent="up">ls_crunchy_verb_01.mp3,ls_crunchy_verb_02.mp3</asset>
+			<asset triggeredByEvent="step1">fs_crunchy_verb_01.mp3,fs_crunchy_verb_02.mp3,fs_crunchy_verb_03.mp3,fs_crunchy_verb_04.mp3</asset>
+			<asset triggeredByEvent="step2">fs_crunchy_verb_01.mp3,fs_crunchy_verb_02.mp3,fs_crunchy_verb_03.mp3,fs_crunchy_verb_04.mp3</asset>
+			<asset triggeredByEvent="step3">fs_crunchy_verb_01.mp3,fs_crunchy_verb_02.mp3, fs_crunchy_verb_03.mp3,fs_crunchy_verb_04.mp3</asset>
+			<asset triggeredByEvent="pow" baseVolume="1.5">whack_skeleton_01.mp3, whack_skeleton_02.mp3, whack_skeleton_03.mp3</asset>
+			<asset triggeredByEvent="eek">jump_scare_01.mp3</asset>
+		</sound>
+</sounds></file>
+
+<file path="/dialog.xml">
+	<dialogs>
+		<character id="baron">
+			<statement forceOnScreen="true" id="start">Whack 'em, mate!</statement>
+			<statement forceOnScreen="true" id="a1">That's a bitey one!</statement>
+			<statement forceOnScreen="true" id="a2">This could take a while, keep at it!</statement>
+			<statement forceOnScreen="true" id="a3">Yeah! Get 'em!</statement>
+			<statement forceOnScreen="true" id="b1">About halfway there, keep it up!</statement>
+			<statement forceOnScreen="true" id="b2">Halfway home!</statement>
+			<statement forceOnScreen="true" id="b3">Midway through!</statement>
+			<statement forceOnScreen="true" id="c1">Almost got it!</statement>
+			<statement forceOnScreen="true" id="c2">Just a bit...further!</statement>
+			<statement forceOnScreen="true" id="c3">Keep 'em off me just a bit more!</statement>
+			<statement forceOnScreen="true" id="complete">That's it! It's open!</statement>
+		</character>
+	</dialogs>
+</file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1920</right>
+		<bottom>540</bottom>
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>1920</right>
+		<bottom>540</bottom>
+	</bounds>
+	<data>sounds.xml</data>
+	<layers>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+</merged>

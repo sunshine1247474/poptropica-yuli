@@ -1,0 +1,131 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xFF66CC" id="tower" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0x00FF00" id="waterRoof" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0x33CCCC" id="pipe" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">Pelican_Rock.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset fade="true" loop="true">nightime_crickets_01_loop.mp3</asset>
+	</sound>
+	
+	<sound action="push" type="effects">
+		<asset allowOverlap="false" baseVolume="1.5" fade="true" id="box">heavy_gritty_drag_01_L.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="box">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="pipe">ls_ladder_metal_01.mp3, ls_ladder_metal_01.mp3</asset>
+		<asset id="tower">ls_metal_01.mp3, ls_metal_02.mp3</asset>
+		<asset id="waterRoof">ls_metal_shelf_verb_01.mp3, ls_metal_shelf_verb_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="box">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="pipe">fs_ladder_metal_01.mp3, fs_ladder_metal_02.mp3, fs_ladder_metal_03.mp3, fs_ladder_metal_04.mp3</asset>
+		<asset id="tower">fs_metal_01.mp3, fs_metal_02.mp3, fs_metal_03.mp3, fs_metal_04.mp3</asset>
+		<asset id="waterRoof">fs_metal_shelf_verb_01.mp3, fs_metal_shelf_verb_02.mp3, fs_metal_shelf_verb_03.mp3, fs_metal_shelf_verb_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>95</top>
+		<right>3561</right>
+		<bottom>865</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>95</top>
+		<right>3661</right>
+		<bottom>715</bottom>
+	</bounds>
+	<data>doors.xml,sounds.xml,hits.xml</data>
+	<absoluteFilePaths>scenes/prison/shared/dialog.xml</absoluteFilePaths>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>100</x>
+			<y>715</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.prison.roof1.Roof1</scene>
+		<x>4377</x>
+		<y>715</y>
+		<direction>left</direction>
+		<label>
+			<text>GO LEFT</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="door2">
+		<scene>game.scenes.prison.roof3.Roof3</scene>
+		<x>40</x>
+		<y>700</y>
+		<direction>right</direction>
+		<label>
+			<text>GO RIGHT</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

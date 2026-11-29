@@ -1,0 +1,750 @@
+<merged>
+
+<file path="/custom1.xml"><ad>
+	<offset>
+		<x>3782</x>
+		<y>860</y>
+	</offset>
+</ad></file>
+
+<file path="/custom2.xml"><ad>
+    <offset>
+        <x>965</x>
+        <y>860</y>
+    </offset>
+</ad></file>
+
+<file path="/hits.xml"><hits>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="platform" color="0x333333" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="wall" color="0xff6600">
+		<component type="wall"/>
+	</hit>
+	<hit id="ceiling" color="0xffcc00">
+		<component type="ceiling"/>
+	</hit>
+	<hit id="climb" color="0xffff00">
+		<component type="climb"/>
+	</hit>
+	<hit id="trees" color="0x00FF66" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="grass" color="0x006633" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="dirt" color="0x993300" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="stone" color="0xC2D6D6" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="metal" color="0xF4DFA3" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="clay" color="0xFF3366" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="ceramics" color="0x99CCCC" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="sand" color="0xFFA84A" platform="true">
+		<component type="platform"/>
+	</hit>
+		<hit color="0x660000" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFF66FF" id="rope" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+	
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="locked">It's locked!</statement>
+		<statement id="adventure">They're on their way to adventure!</statement>
+		<statement id="tie" link="please" linkEntityId="npcRumpleQuest">...What's with all the stuff?</statement>
+	</character>
+
+	<character id="amelia">
+		<statement triggeredByEvent="talk_amelia" link="lets">Welcome to Poptropica!</statement>
+		<statement id="lets" link="outfitted">Let's get you...</statement>
+		<statement id="outfitted" link="everyone">An Outfit!</statement>
+		<statement id="everyone" link="greatest">Everyone is headed out on their own adventures!</statement>
+		<statement id="greatest">Just like the greatest adventurers of our time!</statement>
+		<statement triggeredByEvent="took_off" link="chase">They took off with Xavier's statue!</statement>
+		<statement id="chase">Go after them!</statement>
+	</character>
+	
+	<character id="amelia2">
+		<statement >Go find that robot!</statement>
+		<!--
+		<statement event="talked_to_amelia_store">Go out on your own adventure! Help the people of Poptropica!</statement>
+		<statement event="has_home" link="store">I've made some exciting renovations to my store, want to check it out?</statement>
+		<conversation id="store">
+			<exchange>
+				<question triggerEventArgs="talked_to_amelia_store,true" triggerEvent="triggerEvent">Sure</question>
+				<answer triggerEventArgs="runToStore" triggerEvent="triggerEvent">Let's go!</answer>
+			</exchange>
+			<exchange>
+				<question>Another time</question>
+				<answer triggerEventArgs="talked_to_amelia_store,true" triggerEvent="triggerEvent">Okay. Check it out soon!</answer>
+			</exchange>
+		</conversation>
+		-->
+		<statement event="has_home" link="tea">You know, I don't think I've introduced myself properly.</statement>
+		<statement id="tea" link="quest">My name's Amelia. Wanna come over for some tea?</statement>
+		<conversation id="quest">
+			<exchange>
+				<question>Sure, I'd love to.</question>
+				<answer triggerEventArgs="runToStore,true" triggerEvent="triggerEvent">Great! I just live on the second floor of my store. Come on over.</answer>
+			</exchange>
+			<exchange>
+				<question>Nice to meet you, but I'm busy right now.</question>
+				<answer>I understand, but let me know if you ever have time!</answer>
+			</exchange>
+		</conversation>
+		<statement event="runToStore">Meet me inside on the second floor of my store, I have a job for you.</statement>
+	</character>
+	
+	<character id="npcDriver">
+		<!-- event="islandName" -->
+		<statement event="jadeScarab" link="jadeScarab_continue">We're going to be first to see the Jade Scarab! The exhibit opens soon.</statement>
+		<statement  id="jadeScarab_continue" link="response_jadeScarab">Wanna come along?</statement>
+		<conversation id="response_jadeScarab">
+			<exchange>
+				<question triggerEventArgs="load_island_jadeScarab_mainStreet" triggerEvent="triggerEvent">I wanna see this Scarab!</question>
+			</exchange>
+			<exchange>
+				<question>I'll go see it later.</question>
+			</exchange>
+		</conversation>
+		
+		<statement event="fairytale" link="fairytale_continue">I can't seem to ever find where to deliver these pizzas!</statement>
+		<statement  id="fairytale_continue" link="response_fairytale">Things are getting real weird on fairy tale island.</statement>
+		<conversation id="response_fairytale">
+			<exchange>
+				<question triggerEventArgs="load_island_fairytale_mainStreet" triggerEvent="triggerEvent">I'll get to the bottom of it right now!</question>
+			</exchange>
+			<exchange>
+				<question>I'll look into it later.</question>
+			</exchange>
+		</conversation>
+		
+			<statement event="goofball" link="goofball_continue">I unicycled through sea and sky to get here!</statement>
+		<statement  id="goofball_continue" link="response_goofball">Goofball island needs your help!</statement>
+		<conversation id="response_goofball">
+			<exchange>
+				<question triggerEventArgs="load_island_goofball_mainStreet" triggerEvent="triggerEvent">Helping is what I do, let's go!</question>
+			</exchange>
+			<exchange>
+				<question>Unicycle a bit more, I'll help you later.</question>
+			</exchange>
+		</conversation>
+		
+		<statement event="carrot" link="help_carrot">Someone's stolen all our carrots! Oh, and some kids too.</statement>
+		<statement id="help_carrot" link="response_carrot">Will you help us?</statement>
+		<conversation id="response_carrot">
+			<exchange>
+				<question triggerEventArgs="load_island_carrot_mainStreet" triggerEvent="triggerEvent">Sure.</question>
+			</exchange>
+			<exchange>
+				<question>Maybe later.</question>
+			</exchange>
+		</conversation>
+
+		<statement event="myth" link="help_myth">I'm sorry, my fans and I are very busy.</statement>
+		<statement id="help_myth" link="response_myth">If you want to get pumped like me, head to Mythology Island.</statement>
+		<conversation id="response_myth">
+			<exchange>
+				<question triggerEventArgs="load_island_myth_mainStreet" triggerEvent="triggerEvent">I will!</question>
+			</exchange>
+			<exchange>
+				<question>Some other time.</question>
+			</exchange>
+		</conversation>
+		
+		<statement event="arab1" link="help_arab1">They stole everything! Everything but the camel!</statement>
+		<statement id="help_arab1" link="response_arab1">The 40 thieves! Will you track them down?</statement>
+		<conversation id="response_arab1">
+			<exchange>
+				<question triggerEventArgs="load_island_arab1_bazaar" triggerEvent="triggerEvent">Of course!</question>
+			</exchange>
+			<exchange>
+				<question>Maybe later.</question>
+			</exchange>
+		</conversation>
+
+		<statement event="con1" link="help_con1">We're headed to the greatest con of cons!</statement>
+		<statement id="help_con1" link="response_con1">Poptropicon! Wanna come?</statement>
+		<conversation id="response_con1">
+			<exchange>
+				<question triggerEventArgs="load_island_con1_center" triggerEvent="triggerEvent">Let's go!</question>
+			</exchange>
+			<exchange>
+				<question>Later.</question>
+			</exchange>
+		</conversation>
+		
+		<statement event="survival1" link="help_survival1">There's an island where only the strongest can survive the wilds.</statement>
+		<statement id="help_survival1" link="response_survival1">I couldn't handle it, can you?</statement>
+		<conversation id="response_survival1">
+			<exchange>
+				<question triggerEventArgs="load_island_survival1_crashLanding" triggerEvent="triggerEvent">Of course!</question>
+			</exchange>
+			<exchange>
+				<question>Not now.</question>
+			</exchange>
+		</conversation>
+		
+		<statement event="prison" link="help_prison">Hey Adventurer! I'm looking for somebody your height.</statement>
+		<statement id="help_prison" link="response_prison">Wears boots. Seen them?</statement>
+		<conversation id="response_prison">
+			<exchange>
+				<question triggerEventArgs="load_island_prison_mainStreet" triggerEvent="triggerEvent">I could look!</question>
+			</exchange>
+			<exchange>
+				<question>Nope, I'll let ya know.</question>
+			</exchange>
+		</conversation>
+		
+		<statement event="timmy" link="help_timmy">Hey, I'm Timmy and this is Total.</statement>
+		<statement id="help_timmy" link="response_timmy">We've got a caper, you in?</statement>
+		<conversation id="response_timmy">
+			<exchange>
+				<question triggerEventArgs="load_island_timmy_mainStreet" triggerEvent="triggerEvent">I'm in!</question>
+			</exchange>
+			<exchange>
+				<question>Nope, I don't trust bears.</question>
+			</exchange>
+		</conversation>
+		
+		<statement event="time" link="help_time">Help! There's something...</statement>
+		<statement id="help_time" link="response_time">Wrong...with...time</statement>
+		<conversation id="response_time">
+			<exchange>
+				<question triggerEventArgs="load_island_time_mainStreet" triggerEvent="triggerEvent">I'll help!</question>
+			</exchange>
+			<exchange>
+				<question>Some other...time.</question>
+			</exchange>
+		</conversation>
+		
+		<statement event="replay" link="help_replay">Did you know you can replay islands for credits!</statement>
+		<statement id="help_replay" link="response_replay">Do you want to replay one right now?</statement>
+		<conversation id="response_replay">
+			<exchange>
+				<question triggerEventArgs="load_island_map_map" triggerEvent="triggerEvent">Sure!</question>
+			</exchange>
+			<exchange>
+				<question>I've got enough credits, kid.</question>
+			</exchange>
+		</conversation>
+	</character>
+
+	<character id="winterDriver">
+		<statement triggerEvent="triggerEvent" triggerEventArgs="help" link="help">Happy Grapple-Pap to you! Could you deliver this gift to my dear sister?</statement>
+		<conversation id="help">
+			<exchange>
+				<question triggerEvent="showItem" triggerEventArgs="claretasToy,hub">Certainly!</question>
+				<answer triggerEventArgs="game.scenes.hub.winterEventTown.WinterEventTown" triggerEvent="loadScene">Hooray! She lives on an island far from here...</answer>
+			</exchange>
+			<exchange>
+				<question>What is Grapple-Pap?</question>
+				<answer>It's the time of year when all Poptropicans spread cheer!</answer>
+			</exchange>
+			<exchange>
+				<question>Why can't you deliver it yourself?</question>
+				<answer>These old legs just can't make such a journey and I have so many gifts to deliver!</answer>
+			</exchange>
+		</conversation>
+		<statement event="hasItem_claretasToy" link="help2">You have not delivered the toy yet, do you need directions to bring it to her?</statement>
+		<conversation id="help2">
+			<exchange>
+				<question>Yes please!</question>
+				<answer triggerEventArgs="game.scenes.hub.winterEventTown.WinterEventTown" triggerEvent="loadScene">No problem! She lives on an island far from here...</answer>
+			</exchange>
+			<exchange>
+				<question>No I'm just busy at the moment.</question>
+				<answer>I see, well I hope you can bring it to her soon.</answer>
+			</exchange>
+		</conversation>
+	</character>
+	
+	<character id="baronNPC">
+		<statement link="aboard">Her Royal Highness requests you board the ship.</statement>
+		<statement id="aboard">She's come to hunt the green menace.</statement>
+		<!--<statement event="barons_quest_init">Her Royal Highness requests you board the ship.</statement>-->
+	</character>
+	
+	<character id="npcRumpleQuest">
+		<conversation>
+			<exchange>
+				<question link="tie" linkEntityId="player" triggerEvent="triggerEvent" triggerEventArgs="setAnim-player-Grief">You!</question>
+			</exchange>
+		</conversation>
+		<statement id="please" link="quest">I can travel anywhere on Poptropica now! No prison can contain me!</statement>
+		<statement id="quest" link="why">Before I leave again, I have a quest for you!</statement>
+		<conversation id="why">
+			<exchange>
+				<question>Why would I help you?!</question>
+				<answer link="king">You mean why help me again? Ha! You won't be helping me, simply amusing me.</answer>
+			</exchange>
+		</conversation>
+		<statement id="king" triggerEvent="triggerEvent" triggerEventArgs="rumple_quest_declined,true" link="response">You see, I know where the Fairy Tale King is, and I want you to find him.</statement>
+		<conversation id="response">
+			<exchange>
+				<question>Fine, I'll bite. Where is he?</question>
+				<answer triggerEvent="triggerEvent" triggerEventArgs="rumples_quest_member_check">Hear my riddle well!</answer>
+			</exchange>
+			<exchange>
+				<question>No way I'm amusing you.</question>
+				<answer triggerEvent="triggerEvent" triggerEventArgs="setLabel-npcRumpleQuest-smoke">Ha! Suit yourself!</answer>
+			</exchange>
+		</conversation>
+		<statement lockInput="true" triggeredByEvent="is_member" link="gl" triggerEventArgs="rumpleRiddle" triggerEvent="giveQuestItem">...Well, nevermind, let me write it down for your puny brain.</statement>
+		<statement triggeredByEvent="non_member" triggerEvent="triggerEvent" triggerEventArgs="rumple_quest_declined">...Well, nevermind, come back when you are a member.</statement>
+		<statement lockInput="true" id="gl" triggerEvent="triggerEvent" triggerEventArgs="start_rumples_quest,true,hub" link="hehe">Good luck, little adventurer.</statement>
+		<statement id="hehe" triggerEvent="triggerEvent" triggerEventArgs="setLabel-npcRumpleQuest-smoke">Ha ha ha.</statement>
+		<statement event="rumple_quest_declined" link="response2">Ready to find the little King of Fairy Tale?</statement>
+		<conversation id="response2">
+			<exchange>
+				<question>Fine. Where is he?</question>
+				<answer  triggerEvent="triggerEvent" triggerEventArgs="rumples_quest_member_check">Hear my riddle well!</answer>
+			</exchange>
+			<exchange>
+				<question>Buzz off.</question>
+				<answer triggerEvent="triggerEvent" triggerEventArgs="setLabel-npcRumpleQuest-smoke">Ha! Suit yourself!</answer>
+			</exchange>
+		</conversation>
+		<statement event="rumples_quest_step1_started">You can't figure it out? You're truly a fool of "mythological" proportions...</statement>
+		<statement event="rumples_quest_step2_started">You need help deciphering the riddle? I simply don't have "time" for this...</statement>
+		<statement event="rumples_quest_step3_started">Ha ha ha! You can't make heads or "tales" of the final riddle can you?</statement>
+
+	</character>
+	
+	<character id="candyDriver">
+		<statement link="help">Your assistance is needed. There is trouble at the Candy Palace!</statement>
+		<statement id="help" link="play">I've already lost a limb. Make haste!</statement>
+		<conversation id="play">
+			<exchange>
+				<question triggerEventArgs="load_url_pop://gameplay/arcade/CandyEvent/yes" triggerEvent="triggerEvent">Candy Palace? I'm there!</question>
+			</exchange>
+			<exchange>
+				<question>I don't feel like helping a gummy bear</question>
+			</exchange>
+		</conversation>
+	</character>
+
+	
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<!--<npc id="baronNPC" variant="movieclip" questMarker="started,start_barons_quest,side_quest_baron_marker.zip">-->
+		<!--<npc id="baronNPC" variant="movieclip">
+		<movieClip>scenes/hub/homeHub/baron_npc.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<direction>right</direction>
+		<position>
+				<x>2355</x> 
+			<y>831</y>
+		<!--	<x>2432</x> 
+			<y>835</y>-->
+		<!--</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>-->
+
+	<npc id="amelia2" variant="movieclip">
+		<movieClip>scenes/hub/homeHub/amelia2.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>right</direction>
+		<position>
+			<x>2208</x> <!-- from left edge of ad unit -->
+			<y>832</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+
+	<npc event="has_home" id="amelia2" variant="movieclip" questMarker="has_home,start_amelias_quest,side_quest_marker.zip">
+		<movieClip>scenes/hub/homeHub/amelia3.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>right</direction>
+		<position>
+			<x>2208</x> <!-- from left edge of ad unit -->
+			<y>832</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+<!-- shows up after has_home, but will be determined based on island completions and a priority determined via code -->
+	<npc event="jadeScarab" id="npcDriver" variant="movieclip">
+		<movieClip>scenes/hub/homeHub/jade_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>3160</x> <!-- from left edge of ad unit -->
+			<y>840</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+	<npc event="fairytale" id="npcDriver" variant="movieclip">
+		<movieClip>scenes/hub/homeHub/fairytaleNPC.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>3160</x> <!-- from left edge of ad unit -->
+			<y>832</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+	<npc event="goofball" id="npcDriver" variant="movieclip">
+		<movieClip>scenes/hub/homeHub/goofball_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>3160</x> <!-- from left edge of ad unit -->
+			<y>840</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+	<npc event="carrot" id="npcDriver" variant="movieclip">
+		<movieClip>scenes/hub/homeHub/mayor.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>3160</x> <!-- from left edge of ad unit -->
+			<y>832</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+	<npc event="myth" id="npcDriver" variant="movieclip">
+		<movieClip>scenes/hub/homeHub/mythNPC.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>3160</x> <!-- from left edge of ad unit -->
+			<y>832</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+	<npc event="arab1" id="npcDriver" variant="movieclip">
+		<movieClip>scenes/hub/homeHub/arabianNPC.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>3160</x> <!-- from left edge of ad unit -->
+			<y>832</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+	<npc event="con1" id="npcDriver" variant="movieclip">
+		<movieClip>scenes/hub/homeHub/con1NPC.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>3160</x> <!-- from left edge of ad unit -->
+			<y>832</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+	<npc event="survival1" id="npcDriver" variant="movieclip">
+		<movieClip>scenes/hub/homeHub/survivalNPC.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>3160</x> <!-- from left edge of ad unit -->
+			<y>832</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+	<npc event="timmy" id="npcDriver" variant="movieclip">
+		<movieClip>scenes/hub/homeHub/timmyNPC.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>3160</x> <!-- from left edge of ad unit -->
+			<y>832</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+	<npc event="time" id="npcDriver" variant="movieclip">
+		<movieClip>scenes/hub/homeHub/timeNPC.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>3160</x> <!-- from left edge of ad unit -->
+			<y>832</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+	<npc event="prison" id="npcDriver" variant="movieclip">
+		<movieClip>scenes/hub/homeHub/prisonNPC.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>3160</x> <!-- from left edge of ad unit -->
+			<y>832</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+	<npc event="replay" id="npcDriver" variant="movieclip">
+		<movieClip>scenes/hub/homeHub/replayNPC.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>3160</x> <!-- from left edge of ad unit -->
+			<y>832</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+
+	<npc id="npcRumpleQuest" variant="movieclip" event="rumples_quest_init">
+		<movieClip>scenes/hub/sidequests/rumples_challenge/rumple_npc.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>1600</x>
+			<y>840</y>
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+	<npc id="npcRumpleQuest" variant="movieclip" event="rumples_quest_started">
+		<movieClip>scenes/hub/sidequests/rumples_challenge/rumple_npc.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>1600</x>
+			<y>840</y>
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>
+	
+	<!--<npc id="candyDriver">
+		<mobileVersion>3.1.69</mobileVersion>
+		<bitmap>limited/ArcadeCandyEventQuest/huggins_npc.zip</bitmap>
+		<direction>right</direction>
+		<position>
+			<x>1580</x>
+			<y>835</y>
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>-->
+
+	<!--<npc id="winterDriver" variant="movieclip" questMarker="start,none,side_quest_marker.zip">
+		<movieClip>scenes/hub/sidequests/winter_event/traveler_npc.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<direction>right</direction>
+		<position>
+			<x>1580</x>
+			<y>835</y>
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+	</npc>-->
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+<asset fade="true" exclusiveType="true" baseVolume=".7" loop="true">Drive.mp3</asset>		
+<!--		<asset fade="true" exclusiveType="true" baseVolume=".7" loop="true">carnival_dusk.mp3</asset>
+-->	
+				<!--<asset fade="true" exclusiveType="true" baseVolume="0.7" loop="true">Wimpy_Wonderland_Main_Theme.mp3</asset>-->
+	</sound>
+	
+	<sound type="effects" action="impact">
+		<asset id="platform">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="mp1">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+		<asset id="mp2">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+		<asset id="water">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+		<asset id="trees">ls_leaves_01.mp3, ls_leaves_02.mp3</asset>
+		<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+		<asset id="dirt">ls_dirt_01.mp3, ls_dirt_02.mp3</asset>
+		<asset id="stone">ls_concrete_2_01.mp3, ls_concrete_2_02.mp3</asset>
+		<asset id="metal">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+		<asset id="clay">ls_clay_tile_01.mp3, ls_clay_tile_02.mp3</asset>
+		<asset id="ceramics">ls_linoleum_01.mp3, ls_linoleum_02.mp3</asset>
+		<asset id="sand">ls_sand_01.mp3, ls_sand_02.mp3</asset>
+		<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+		<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+
+	</sound>
+	<sound type="effects" action="step">
+		<asset id="platform">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="mp1">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+		<asset id="mp2">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+		<asset id="water">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3, fs_swim_water_01.mp3, fs_swim_water_02.mp3, fs_swim_water_03.mp3</asset>
+		<asset id="trees">fs_leaves_01.mp3, fs_leaves_02.mp3, fs_leaves_03.mp3, fs_leaves_04.mp3</asset>
+		<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+		<asset id="dirt">fs_dirt_01.mp3, fs_dirt_02.mp3, fs_dirt_03.mp3, fs_dirt_04.mp3</asset>
+		<asset id="stone">fs_concrete_2_01.mp3, fs_concrete_2_02.mp3, fs_concrete_2_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="metal">fs_general_metal_01.mp3, fs_general_metal_02.mp3, fs_general_metal_03.mp3, fs_general_metal_04.mp3</asset>
+		<asset id="clay">fs_clay_tile_01.mp3, fs_clay_tile_02.mp3, fs_clay_tile_03.mp3, fs_clay_tile_04.mp3</asset>
+		<asset id="ceramics">fs_linoleum_01.mp3, fs_linoleum_02.mp3, fs_linoleum_03.mp3, fs_linoleum_04.mp3</asset>
+		<asset id="sand">fs_sand_01.mp3, fs_sand_02.mp3, fs_sand_03.mp3, fs_sand_04.mp3</asset>
+		<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset triggeredByEvent="grab_box">fs_cardboard_01.mp3</asset>
+		<asset triggeredByEvent="whip">whoosh_05.mp3</asset>
+		<asset triggeredByEvent="slam" baseVolume="1.5">wood_heavy_impact_01.mp3</asset>
+		<asset triggeredByEvent="land">ls_concrete_01.mp3</asset>
+		<asset triggeredByEvent="opens" baseVolume="1.5">fridge_door_close_01.mp3</asset>
+		<asset triggeredByEvent="twinkle" baseVolume="1.5">get_gem_13.mp3</asset>
+		<asset triggeredByEvent="jump">whoosh_08.mp3</asset>
+		<asset triggeredByEvent="land_chest">getHit.mp3</asset>
+		<asset triggeredByEvent="crash0" baseVolume=".1">robot_step01.mp3</asset>
+		<asset triggeredByEvent="crash0" baseVolume=".3">robot_step01.mp3</asset>
+		<asset triggeredByEvent="robot_end">robot_steps.mp3</asset>
+		<asset triggeredByEvent="hits">door_hatch_verb_01.mp3</asset>	
+		<asset triggeredByEvent="catches" baseVolume="2">rubber_stretch_01.mp3</asset>
+	</sound>
+	
+	<sound action="climb" type="effects">
+		<asset allowOverlap="false" id="climb">ls_rope_01.mp3, ls_rope_02.mp3</asset>
+	</sound>
+	<sound action="climbDown" type="effects">
+		<asset allowOverlap="false" id="climb">slide_down_rope_01.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>mainstreet</sceneType>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>4753</right>
+		<bottom>966</bottom>
+	</bounds>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>4753</right>
+		<bottom>966</bottom>
+	</cameraLimits>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,<!--blimp.xml,-->custom1.xml,custom2.xml</data>
+	<assets>bundle.zip,backdrop.zip</assets>
+	<layers>
+		<layer>
+			<condition type="blockMerge">true</condition>
+			<asset>backdrop.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive2.zip</asset>
+		</layer>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive3.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>2350</x>
+			<y>832</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+	<suppressAdPopup>true</suppressAdPopup>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorBaron">
+		<scene>game.scenes.hub.baronDeck.BaronDeck</scene>
+		<x>800</x>
+		<y>700</y>
+		<label>
+			<text>Enter</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="doorShop">
+		<scene>game.scenes.hub.store.Store</scene>
+		<x>800</x>
+		<y>550</y>
+		<label>
+			<text>Shop</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+
+	<door id="doorClubhouse">
+		<scene>clubhouse.clubhouse</scene>
+		<x>683</x>
+		<y>1003</y>
+		<label>
+			<text>Club House</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	
+	<door id="doorYard">
+		<scene>game.scenes.hub.homeHubQuest.HomeHubQuest</scene>
+		<x>162</x>
+		<y>935</y>
+		<direction>right</direction>
+		<label>
+			<text>Back Yard</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	
+	<door id="exitToMapLeft">
+		<scene>game.scenes.map.map.Map</scene>
+		<x>0</x>
+		<y>0</y>
+		<label>
+			<text>TRAVEL</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+
+	<door id="exitToMapRight">
+		<scene>game.scenes.map.map.Map</scene>
+		<x>0</x>
+		<y>0</y>
+		<label>
+			<text>TRAVEL</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

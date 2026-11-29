@@ -1,0 +1,214 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>permanent_marker</id>
+		<asset>permanent_marker.zip</asset>
+		<x>232</x>
+		<y>486</y>
+		<label>
+			<type>click</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="carpet" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x66FFFF" id="floor_carpet" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x009900" id="counter" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x0099cc" id="fridge" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00cc33" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit id="roombaPlat" platform="true">
+		<component type="movingPlatform">
+<!-- <visible>roomba</visible> -->
+			<velocity>210</velocity>
+			<points>
+				<point>
+					<x>1808</x>
+					<y>773</y>
+				</point>
+				<point>
+					<x>145</x>
+					<y>773</y>
+				</point>
+				<point>
+					<x>1808</x>
+					<y>773</y>
+				</point>
+			</points>
+		</component>
+	</hit>
+	
+	<hit color="0xff0000" id="bounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-800</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+    <character id="player">
+		<statement id="total">No idea what a polar bear is doing this far from the north pole, but he sure seems to be hungry.</statement>
+		<statement id="total2">Total sure spends a lot of time in the kitchen, hoping for treats I'd bet.</statement>
+		<statement id="amazing">This thing is amazing! It automatically sucks up anything that's left on the floor.</statement>
+		<statement id="key_inside">I need to find a tool to open this to get the key.</statement>
+		<statement id="roomba_broken" link="bear">Hey, the robo-vac broke! i wonder what happened.</statement>
+		<statement id="bear">I should check to see if the LazyBear2000 recorded anything.</statement>
+		<statement id="screwdriver2">I should check the recording before i go taking this apart.</statement>
+		<statement id="screwdriver">No reason to get into the Robo-Vac.</statement>
+		<statement id="whoops">Whoops! I hope that wasn't important...</statement>
+		<statement id="locked">Child-proof lock, also keeps out polar bears it seems...</statement>
+		<statement id="shears">Nothing left to cut up here.</statement>
+		<statement id="locked2">Locked, there's probably a key around here somewhere.</statement>
+		<statement id="key">Hey, the Robo-Vac ate some kind of key!</statement>
+		<statement id="record">The lazybear 2000 hasn't recorded anything yet, I should come back later.</statement>
+		<statement id="phone">I'd better not. Don't want to get in trouble.</statement>
+		
+		<statement id="missing_pieces">I don't have all of the parts for the lazy bear yet.</statement>
+			
+		<statement id="treats_found">Ah... so that's what he was after.</statement>
+		<statement id="shoes_found">Um.... that's Timmy's office?  Looks like a closet to me, but these are nice shoes, maybe I could use them.</statement>
+		
+		<statement id="treats">Wow. He'll follow me anywhere to get these treats.</statement>
+		<statement id="sitting">He was just standing here. He wasn't doing anything.</statement>
+		<statement id="how">How are we supposed to do that?</statement>
+		<statement id="where">Now where am I going to find all that stuff...</statement>
+		
+		<statement id="what">Timmy shouldn't leave this thing out in public. It might scare someone!</statement>
+    </character>
+    <character id="timmy">
+		<statement id="fast">Not so fast! I won't let you abscond with my partner that easily.</statement>
+		<statement id="slack">That's exactly the problem. He needs to be watched around the clock so he doesn't slack off in the kitchen all day.</statement>
+		<statement id="lazy">Easy: with the Lazy Bear 2000. I'm far too busy to make it myself, so I'm delegating the responsibility to you. Here are the instructions.</statement>
+   		<statement id="nice">Nice work. Now we'll be able to catch my slumbering partner in the act.</statement>
+   		<statement id="lead">I've got another lead for you. A classmate of mine has been acting friendly -- a little too friendly. I'd like you to check him out.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="total" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/total.zip</movieClip>
+		<position>
+			<x>490</x>
+			<y>800</y>
+		</position>
+		<direction>right</direction>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+	<npc id="timmy" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/timmy.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>950</x>
+			<y>800</y>
+		</position>
+		<direction>left</direction>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">sneaky_shop_theme.mp3</asset>
+	</sound>
+	<sound action="doorOpened" type="effects">
+		<asset>door_knob_turn_open_01.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="floor">ls_linoleum_01.mp3, ls_linoleum_02.mp3</asset>
+		<asset id="fridge">ls_hollow_plastic_01.mp3, ls_hollow_plastic_02.mp3</asset>
+		<asset id="carpet">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+		<asset id="floor_carpet">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+		<asset id="counter">ls_hard_plastic_01.mp3, ls_hard_plastic_02.mp3</asset>
+		<asset id="bounce">ls_spring_01.mp3, ls_spring_misc_furniture_01.mp3</asset>
+		
+		<asset id="roombaPlat">ls_toilet_plastic_01.mp3, ls_toilet_plastic_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="floor">fs_linoleum_01.mp3, fs_linoleum_02.mp3, fs_linoleum_03.mp3, fs_linoleum_04.mp3</asset>
+		<asset id="fridge">fs_hollow_plastic_01.mp3, fs_hollow_plastic_02.mp3, fs_hollow_plastic_03.mp3, fs_hollow_plastic_04.mp3</asset>
+		<asset id="carpet">fs_carpet_01.mp3, fs_carpet_02.mp3, fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+		<asset id="floor_carpet">fs_carpet_01.mp3, fs_carpet_02.mp3, fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+		<asset id="counter">fs_hard_plastic_01.mp3, fs_hard_plastic_02.mp3, fs_hard_plastic_03.mp3, fs_hard_plastic_04.mp3</asset>
+		
+		<asset id="roombaPlat">fs_plastic_01.mp3, fs_plastic_02.mp3,fs_plastic_03.mp3, fs_plastic_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>1</left>
+		<top>0</top>
+		<right>1905</right>
+		<bottom>860</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>53</left>
+		<top>0</top>
+		<right>1830</right>
+		<bottom>850</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,items.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/timmy/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>950</x>
+			<y>800</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorTimmysStreet">
+		<scene>game.scenes.timmy.timmysStreet.TimmysStreet</scene>
+		<x>700</x>
+		<y>973.15</y>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

@@ -1,0 +1,102 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement triggeredByEvent="bookDown">Hmm they both lived here at least when they were young...</statement>
+		<statement triggeredByEvent="yelledAt">I have a Grapple-Pap gift from your...</statement>
+	</character>
+</dialogs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" baseVolume="0.2" loop="true">atlantis_3_main_theme.mp3</asset>
+	</sound>
+<sound type="ambient">
+		<asset fade="true" exclusiveType="true" baseVolume="1.2" loop="true">eerie_wind.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" baseVolume="2.2"  loop="true">fire_01_L.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="baseGround">ls_old_wood_plank_01.mp3, ls_old_wood_plank_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="baseGround">fs_old_wood_plank_01.mp3, fs_old_wood_plank_02.mp3, fs_old_wood_plank_03.mp3, fs_old_wood_plank_04.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<!--croneAnimation animation triggers after closing popup-->
+		<asset triggeredByEvent="changeScene">open_chest_01.mp3</asset>
+		<asset triggeredByEvent="bookDown">witch_intro.mp3</asset>
+<!--		<asset triggeredByEvent="jummp">witch_scream.mp3</asset>
+-->		<asset triggeredByEvent="yell">witch_scream.mp3</asset>
+<!--		<asset triggeredByEvent="yelledAt">ls_old_wood_plank_01.mp3</asset>
+-->		<asset triggeredByEvent="getOut">witch_jeer.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1757</right>
+		<bottom>431</bottom>
+	</cameraLimits>
+	<bounds>
+		<left>30</left>
+		<top>38</top>
+		<right>1727</right>
+		<bottom>375</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>136</x>
+			<y>362</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorPass">
+		<scene>game.scenes.hub.winterEventPass.WinterEventPass</scene>
+		<x>1792</x>
+		<y>1750</y>
+		<label>
+			<text>Exit</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

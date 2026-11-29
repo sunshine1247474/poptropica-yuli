@@ -1,0 +1,137 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>goldenVase</id>
+		<asset>goldenVase.zip</asset>
+		<x>367</x>
+		<y>2053</y>
+		<label>
+			<text>Examine</text>
+			<type>click</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit color="0x00ffff" id="waterSteps">
+		<component type="water">
+			<splashColor1>0x6BC3D9</splashColor1>
+			<splashColor2>0x55BDD8</splashColor2>
+		</component>	
+		<component type="mover">
+			<acceleration>
+				<x>0</x>
+				<y>0</y>
+			</acceleration>
+			<friction>
+				<x>0</x>
+				<y>0</y>
+			</friction>
+			<stickToPlatforms>true</stickToPlatforms>
+		</component>
+	</hit>
+	<hit color="0x0000ff" id="water">
+		<component type="water">
+			<splashColor1>0x6BC3D9</splashColor1>
+			<splashColor2>0xE1E8FF</splashColor2>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="wetTorch" triggerEventArgs="killedTorch" triggerEvent="triggerEvent">Torches don't work in water. I'll need to be more careful!</statement>
+		<statement id="burnout" triggerEventArgs="killedTorch" triggerEvent="triggerEvent">The torch burned out. I'll have to move faster!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="ambient">
+		<asset exclusiveType="true" loop="true" faded="true">sewers_or_cave_01.mp3</asset>
+		<asset exclusiveType="true" loop="true" faded="true">rain_light_and_muffled.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset exclusiveType="true" loop="true" faded="true">torch_fire_01_L.mp3</asset>
+		<asset exclusiveType="true" triggeredByEvent="torch_burnout">torchFire_extinguish_01.mp3</asset>
+		<asset exclusiveType="true" triggeredByEvent="torch_wet">torchFire_extinguish_02.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="water">ls_cave_pond_splash_01.mp3, ls_cave_pond_splash_02.mp3, ls_cave_pond_splash_03.mp3</asset>
+		<asset id="floor">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="water">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3</asset>
+		<asset id="floor">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2800</right>
+		<bottom>2200</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-10</left>
+		<top>0</top>
+		<right>2750</right>
+		<bottom>2180</bottom>
+	</bounds>
+	<data>doors.xml,sounds.xml,hits.xml,items.xml,dialog.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>273</x>
+			<y>457</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.time.viking.Viking</scene>
+		<x>2431</x>
+		<y>725</y>
+		<label>
+			<text>EXIT</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

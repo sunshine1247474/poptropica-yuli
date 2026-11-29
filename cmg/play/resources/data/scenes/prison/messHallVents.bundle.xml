@@ -1,0 +1,416 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x33CCFF" id="table" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0x00ff00" id="concrete" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0x9966FF" id="pipe" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xFF0099" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0x996666" id="kitchenBlocker">
+		<component type="wall"/>
+	</hit>
+	
+	<hit color="0xcc6600" id="foodfightwall">
+		<component type="wall"/>
+	</hit>
+	
+	<hit color="0x003300" id="escapeWall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0x006666" id="escapeFloor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00eeff" id="escapeAir">
+		<component type="mover">
+			<acceleration>
+				<x>0</x>
+				<y>-3000</y>
+			</acceleration>
+			<friction>
+				<x>6</x>
+				<y>0</y>
+			</friction>
+			<stickToPlatforms>false</stickToPlatforms>
+		</component>
+	</hit>
+	
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+</hits></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Pelican_Rock.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">sewers_or_cave_01_loop.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="concrete">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="pipe">ls_general_metal_verb_01.mp3, ls_general_metal_verb_02.mp3</asset>
+		<asset id="table">ls_thin_metal_01.mp3, ls_thin_metal_02.mp3</asset>
+		<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="concrete">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="pipe">fs_general_metal_verb_01.mp3, fs_general_metal_verb_02.mp3, fs_general_metal_verb_03.mp3, fs_general_metal_verb_04.mp3</asset>
+		<asset id="table">fs_thin_metal_01.mp3, fs_thin_metal_02.mp3, fs_thin_metal_03.mp3, fs_thin_metal_04.mp3</asset>
+		<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="plate">This looks like it leads to the roof! I wonder if I can drill out these rusty screws.</statement>
+		<statement id="what" forceOnScreen="true">What are you doing here?</statement>
+		<statement id="mean" forceOnScreen="true">What do you mean?</statement>
+		<statement id="escape" forceOnScreen="true">Then we escape tomorrow night!</statement>
+
+		<statement id="okay" forceOnScreen="true">Okay!</statement>
+		<statement id="stuck"forceOnScreen="true">The pipe exploded, I can't go that way!</statement>
+
+		<statement id="vents1">The vents are open above table One.</statement>
+		<statement id="vents2">The vents are open above table Two.</statement>
+		<statement id="vents3">The vents are open above table Three, Florian's favorite spot.</statement>
+	</character>
+	<character id="les">
+		<statement id="walls">These walls are crumbling, you know.</statement>
+		<statement>The cook says that the air vent in the kitchen really sucks.</statement>
+		<statement id="seconds">look, table service!</statement>
+
+		<statement id="foodfight">FOOD FIGHT!!!</statement>
+
+		<statement id="swing">You're not the only one who can swing a spoon.</statement>
+		<statement id="raft">We've been making a raft and lifejackets.</statement>
+
+		<statement id="bust">It's time to bust out of this joint!</statement>
+	</character>
+
+	<character id="sal">
+		<statement id="crumbling">Crumbling down! Someone could chisel their way out if they weren't careful.</statement>
+		<statement>What am I even eating today?</statement>
+		<statement id="seconds">Is this a one star restuarant now?</statement>
+
+		<statement id="foodfight">FOOD FIGHT!!!</statement>
+
+		<statement id="outside">But you'll need more than that on the outside. And we can help.</statement>
+		<statement id="night">But we need one more night to finish them.</statement>
+
+		<statement id="first">We'll go first and set up the rafts.</statement>
+
+		<statement id="toobad">You'll have to find another way, we'll meet you at the water.</statement>
+	</character>
+</dialogs></file>
+
+<file path="/female/npcs.xml"><npcs>
+	<npc id="les">
+		<animations loop="true">
+			<animation>game.data.animation.entity.character.Eat</animation>
+		</animations>
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xfbdfcb</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>15</mouth>
+			<facial>pr_les_salf</facial>
+			<hair>1</hair>
+			<shirt>pr_les</shirt>
+			<pants>pr_prisoner</pants>
+			<eyeState>open</eyeState>
+			<item>pr_spoon</item>
+		</skin>
+		<position>
+			<x>1445</x>
+			<y>1024</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+
+	<npc id="sal">
+		<animations loop="true">
+			<animation>game.data.animation.entity.character.Eat</animation>
+		</animations>
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xfbdfcb</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>sponsorlm_stella</mouth>
+			<facial>pr_les_salf</facial>
+			<hair>1</hair>
+			<shirt>pr_sal</shirt>
+			<pants>pr_prisoner</pants>
+			<eyeState>open</eyeState>
+			<item>pr_spoon</item>
+		</skin>
+		<position>
+			<x>1230</x>
+			<y>1024</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+
+	<npc event="escaped_big_tuna" id="les">
+		<animations loop="false">
+			<animation>game.data.animation.entity.character.Stand</animation>
+		</animations>
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xfbdfcb</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>15</mouth>
+			<facial>pr_les_salf</facial>
+			<hair>1</hair>
+			<shirt>pr_les</shirt>
+			<pants>pr_prisoner</pants>
+			<eyeState>open</eyeState>
+			<item>pr_spoon</item>
+		</skin>
+		<position>
+			<x>1445</x>
+			<y>1024</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+
+	<npc event="escaped_big_tuna" id="sal">
+		<animations loop="false">
+			<animation>game.data.animation.entity.character.Stand</animation>
+		</animations>
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xfbdfcb</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>sponsorlm_stella</mouth>
+			<facial>pr_les_salf</facial>
+			<hair>1</hair>
+			<shirt>pr_sal</shirt>
+			<pants>pr_prisoner</pants>
+			<eyeState>open</eyeState>
+			<item>pr_spoon</item>
+		</skin>
+		<position>
+			<x>1230</x>
+			<y>1024</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+</npcs></file>
+
+<file path="/female/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<data>npcs.xml</data>
+</scene></file>
+
+<file path="/male/npcs.xml"><npcs>
+	<npc id="les">
+		<animations loop="true">
+			<animation>game.data.animation.entity.character.Eat</animation>
+		</animations>
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfbdfcb</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>15</mouth>
+			<facial>pr_les_sal</facial>
+			<hair>1</hair>
+			<shirt>pr_les</shirt>
+			<pants>pr_prisoner</pants>
+			<eyeState>open</eyeState>
+			<item>pr_spoon</item>
+		</skin>
+		<position>
+			<x>1445</x>
+			<y>1024</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+
+	<npc id="sal">
+		<animations loop="true">
+			<animation>game.data.animation.entity.character.Eat</animation>
+		</animations>
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfbdfcb</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>16</mouth>
+			<facial>pr_les_sal</facial>
+			<hair>1</hair>
+			<shirt>pr_sal</shirt>
+			<pants>pr_prisoner</pants>
+			<eyeState>open</eyeState>
+			<item>pr_spoon</item>
+		</skin>
+		<position>
+			<x>1230</x>
+			<y>1024</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+
+	<npc event="escaped_big_tuna" id="les">
+		<animations loop="false">
+			<animation>game.data.animation.entity.character.Stand</animation>
+		</animations>
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfbdfcb</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>15</mouth>
+			<facial>pr_les_sal</facial>
+			<hair>1</hair>
+			<shirt>pr_les</shirt>
+			<pants>pr_prisoner</pants>
+			<eyeState>open</eyeState>
+			<item>pr_spoon</item>
+		</skin>
+		<position>
+			<x>1445</x>
+			<y>1024</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+
+	<npc event="escaped_big_tuna" id="sal">
+		<animations loop="false">
+			<animation>game.data.animation.entity.character.Stand</animation>
+		</animations>
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfbdfcb</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>16</mouth>
+			<facial>pr_les_sal</facial>
+			<hair>1</hair>
+			<shirt>pr_sal</shirt>
+			<pants>pr_prisoner</pants>
+			<eyeState>open</eyeState>
+			<item>pr_spoon</item>
+		</skin>
+		<position>
+			<x>1230</x>
+			<y>1024</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+</npcs></file>
+
+<file path="/male/scene.xml"><scene>
+	<sceneType>default</sceneType>&gt;
+	<data>npcs.xml</data>
+</scene></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2820</right>
+		<bottom>700</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>20</left>
+		<top>-200</top>
+		<right>3200</right>
+		<bottom>700</bottom>
+	</bounds>
+	<data>dialog.xml,npcs.xml,doors.xml,sounds.xml,hits.xml</data>
+	<absoluteFilePaths>scenes/prison/shared/dialog.xml</absoluteFilePaths>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>100</x>
+			<y>430</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+	<suppressAbility>true</suppressAbility>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.prison.cellBlock.CellBlock</scene>
+		<x>1265</x>
+		<y>310.8</y>
+		<direction>left</direction>
+		<label>
+			<text>GO LEFT</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>50</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

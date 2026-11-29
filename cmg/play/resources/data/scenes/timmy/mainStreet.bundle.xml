@@ -1,0 +1,429 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>screwdriver</id>
+		<asset>screwdriver.zip</asset>
+		<x>2227.25</x>
+		<y>786.75</y>
+		<label>
+			<type>click</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/vendor_cart/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<layers>
+		<layer hit="true">
+			<asset>vendorCart.zip</asset>
+			<offsetX>2690</offsetX>
+			<offsetY>1036</offsetY>
+		</layer>
+	</layers>
+</scene></file>
+
+<file path="/custom.xml"><ad>
+	<offset>
+		<x>4070</x>
+		<y>1540</y>
+	</offset>
+</ad></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x0033ff" id="concrete" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x990033" id="scutaroPath" platform="true">
+		<component type="wall"/>
+	</hit>
+	<hit color="0x99FF99" id="concreteBag" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xcccc99" id="ladder" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xcc9999" id="roof" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff6666" id="shingles" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x0099ff" id="stones" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xcc6633" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xffcc00" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffff99" id="bankWall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0x99ff00" id="bankFloor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x33CCCC" id="bankCeiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit id="trashBounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1200</y>
+			</velocity>
+		</component>
+	</hit>
+	
+	<hit color="0x00ff00" id="basket" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="climb">
+		<component type="climb"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>	
+</hits></file>
+
+<file path="/vendor_cart.xml"><vendor_cart>
+</vendor_cart></file>
+
+<file path="/blimp.xml"><scene>
+	<layers>
+		<layer id="blimp">
+			<offsetX>4571.3</offsetX>
+			<offsetY>1144.2</offsetY> <!-- 10 pixels lower than in-scene blimp -->
+		</layer>
+	</layers>
+</scene></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="timmy">
+		<statement linkEntityId="player" id="evil_doings" link="such_as">You there! Newcomer! Step lightly. There are evil doings afoot.</statement>
+		<statement linkEntityId="player" id="missing_pants" link="be_careful">Someone stole my pants!</statement>
+		<statement linkEntityId="player" id="catch_the_criminal" link="idle">You'll need to be more than that.  Since you're new around here, you're the only person I can trust. Will you help me collar the criminal?</statement>
+		<statement id="split_up" link="business_partner">Great. We'll have to split up, but I'll leave pages from my detective log around town to help you out.</statement>
+		<statement id="business_partner" triggerEventArgs="get_detective_log" triggerEvent="triggerEvent">To start with, you may want to investigate my former business partner. His loyalty is in question.</statement>
+		<statement id="lounging">You can usually find him lounging at my house, waiting for someone to leave food unguarded.</statement>
+		<statement id="dont_remind">Oh, come on. Don't draw attention to it.</statement>
+    </character>
+    
+    <character id="player">
+    	<statement linkEntityId="timmy" id="such_as" link="missing_pants">Such as?</statement>
+    	<statement linkEntityId="timmy" id="be_careful" link="catch_the_criminal">I'll... be careful, I guess.</statement>
+    	<statement linkEntityId="timmy" id="idle" link="split_up">Far be it from me to stand idly by while a pants thief terrorizes this fair city.</statement>
+    	<statement id="no_pants">Oh! I didn't realize you meant the pants you were wearing!</statement>
+    	
+    	<statement id="locked">The door is locked.</statement>
+    	<statement linkEntityId="scutaro" id="boo" link="yikes">Boo!</statement>
+    	<statement linkEntityId="scutaro" id="ooga" link="monster">Ooga Booga!</statement>
+    	<statement forceOnScreen="true" id="here_we_go">After those pants!</statement>
+    	<statement id="no_keys">What kind of turkey parks in the middle of the street like this?</statement>
+    </character>
+    
+    <character id="scutaro">
+    	<statement>I can only deliver this to Corrina Corrina.</statement>
+    	<statement id="knock">Anyone there? I've got that surveillance equipment you ordered, Corrina Corrina.</statement>
+    	<statement id="yikes" link="beat_it">Yipes! Hey, that wasn't nice. You could have really startled me if you weren't so goofy looking.</statement>
+    	<statement id="beat_it" triggerEventArgs="beat_it" triggerEvent="triggerEvent">Anyway, beat it. I can only deliver this to Corrina Corrina.</statement>
+    	<statement id="monster">Yeeaaarrgh! A monster!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc event="before_timmy_left_main" id="timmy" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/timmy.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>2918</x>
+			<y>1520</y>
+		</position>
+		<direction>left</direction>
+	</npc>
+	
+	<npc event="before_scutaro_gone" id="scutaro" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/scutaro.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<!-- <x>-100</x><y>1555</y> -->
+			<x>545</x>
+			<y>1460</y>
+		</position>
+		<direction>right</direction>
+	</npc>
+	
+	<npc id="total" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/total.zip</movieClip>
+		<position>
+			<x>-100</x>
+			<y>1555</y>
+		</position>
+		<direction>right</direction>
+	</npc>
+	<npc id="npc_friend">
+		<skin>
+		  <gender>male</gender>
+		  <skinColor>0x000000</skinColor>
+		  <hairColor>0x000000</hairColor>
+		</skin>
+		<position>
+		  <x>4730</x>
+		  <y>1555</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="npc_friend_bitmap">
+		<bitmap>Blank.zip</bitmap>
+		<position>
+		  <x>4730</x>
+		  <y>1555</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">timmy_failure_main_theme.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset loop="true">sunny_clear_day_02_loop.mp3</asset>
+	</sound>
+	<sound action="doorOpened" type="effects">
+		<asset id="doorCommon">openDoor_pushBar.mp3</asset>
+		<asset id="doorAlley">openDoor_pushBar.mp3</asset>
+		<asset id="doorStore">openDoor_pushBar.mp3</asset>
+	</sound>
+	
+	<sound action="trigger" type="effects">
+		<asset id="car">turn_engine_on_01.mp3</asset>
+		<asset modifiers="position" id="trashInteraction" loop="true">insect_flies_01_loop.mp3</asset>
+		<asset modifiers="position" id="bush">leaves_rustle_01.mp3, leaves_rustle_02.mp3</asset>
+		<asset id="bankEnt">door_squeaky_metal_swing_01.mp3</asset>
+	</sound>
+	
+	<sound action="trigger_out" type="effects">
+		<asset id="bankEnt">door_close_01.mp3</asset>
+	</sound>
+	
+	<sound action="drive" type="effects">
+		<asset id="car">car_drive_away_01.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="trashBounce">rubber_stretch_01.mp3</asset>
+		<asset id="basket">ls_wicker_01.mp3, ls_wicker_02.mp3</asset>
+		<asset id="bankFloor">ls_linoleum_01.mp3, ls_linoleum_02.mp3</asset>
+		<asset id="concrete">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="scutaroPath">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="shingles">ls_gravel_01.mp3, ls_gravel_02.mp3</asset>
+		<asset id="concreteBag">ls_fine_sand_01.mp3, ls_fine_sand_02.mp3</asset>
+		<asset id="ladder">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="roof">ls_thin_metal_01.mp3, ls_thin_metal_02.mp3</asset>
+		<asset id="stones">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+		<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="basket">fs_wicker_01.mp3, fs_wicker_02.mp3, fs_wicker_03.mp3, fs_wicker_04.mp3</asset>
+		<asset id="bankFloor">fs_linoleum_01.mp3, fs_linoleum_02.mp3, fs_linoleum_03.mp3, fs_linoleum_04.mp3</asset>
+		<asset id="concrete">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="scutaroPath">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="shingles">fs_gravel_01.mp3, fs_gravel_02.mp3, fs_gravel_03.mp3, fs_gravel_04.mp3</asset>
+		<asset id="concreteBag">fs_fine_sand_01.mp3, fs_fine_sand_02.mp3, fs_fine_sand_03.mp3, fs_fine_sand_04.mp3</asset>
+		<asset id="ladder">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="roof">fs_thin_metal_01.mp3, fs_thin_metal_02.mp3, fs_thin_metal_03.mp3, fs_thin_metal_04.mp3</asset>
+		<asset id="stones">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+		<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+	</sound>
+	<sound action="climb" type="effects">
+		<asset allowOverlap="false" id="climb">ls_rope_01.mp3, ls_rope_02.mp3</asset>
+	</sound>
+	<sound action="climbDown" type="effects">
+		<asset allowOverlap="false" id="climb">slide_down_rope_01.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>mainstreet</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>5500</right>
+		<bottom>1600</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>-100</top>
+		<right>5600</right>
+		<bottom>1560</bottom>
+	</bounds>
+	<data>custom.xml,dialog.xml,doors.xml,hits.xml,items.xml,npcs.xml,sounds.xml,blimp.xml,vendor_cart.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/timmy/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>4550</x>
+			<y>1575</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorSchool">
+		<scene>game.scenes.timmy.adMixed2.AdMixed2</scene>
+		<x>1274</x>
+		<y>1040</y>
+		<label>
+			<text>Go Left</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>-20</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<direction>left</direction>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.timmy.school.School</scene>
+				<x>2200</x>
+				<y>690</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.timmy.mainStreet.MainStreet</scene>
+				<x>40</x>
+				<y>1560</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	
+	<door id="doorAlley">
+		<scene>game.scenes.timmy.alley.Alley</scene>
+		<x>200</x>
+		<y>680</y>
+		<label>
+			<text>Enter</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<direction>right</direction>
+	</door>
+	
+	
+	<door id="doorCommon">
+		<scene>game.scenes.timmy.commonRoom.CommonRoom</scene>
+		<x>570</x>
+		<y>680</y>
+		<label>
+			<text>Common Room</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	
+	<door id="doorStore">
+		<scene>game.scenes.timmy.store.Store</scene>
+		<x>775</x>
+		<y>641.9</y>
+		<label>
+			<text>Enter</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="doorZoo">
+		<scene>game.scenes.timmy.adMixed1.AdMixed1</scene>
+		<x>70</x>
+		<y>1040</y>
+		<label>
+			<text>Go Right</text>
+			<type>exitRight</type>
+			<offset>
+				<x>-50</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<direction>right</direction>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.timmy.mainStreet.MainStreet</scene>
+				<x>5425</x>
+				<y>1558</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.timmy.zoo.Zoo</scene>
+				<x>70</x>
+				<y>820</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	
+	<door id="doorSkyScraper">
+		<scene>game.scenes.timmy.skyScraper.SkyScraper</scene>
+		<x>1130</x>
+		<y>2240</y>
+		<label>
+			<text>Go Up</text>
+			<type>exitUp</type>
+			<offset>
+				<x>0</x>
+				<y>50</y>
+			</offset>
+		</label>
+		<direction>left</direction>
+	</door>
+	
+	<door id="exitToMap">
+		<scene>game.scenes.map.map.Map</scene>
+	    <x>0</x>
+	    <y>0</y>
+	    <label>
+	      <text>TRAVEL</text>
+	      <asset>exitUp</asset>
+	      <offset>
+	        <x>0</x>
+	        <y>0</y>
+	      </offset>
+	    </label>
+	</door>
+</doors></file>
+
+</merged>

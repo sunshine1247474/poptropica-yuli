@@ -1,0 +1,112 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="metal" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xA8CFFF" id="ice" platform="true">
+		<component type="platform">
+			<friction>
+				<x>400</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xFFFF00" id="climb">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb1">
+		<component type="climb"/>
+	</hit>
+</hits></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Mt_Everest.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset exclusiveType="true" loop="true" faded="true">cold_winds.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset triggeredByEvent="snow_crumble">knock_snow_01.mp3</asset>
+		<asset triggeredByEvent="sliding">ls_snow_slide_01.mp3, ls_snow_slide_02.mp3</asset>
+	</sound>
+	
+	<sound action="climb" type="effects">
+		<asset allowOverlap="false" id="climb1">rope_strain_02.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="ice">ls_snow_01.mp3, ls_snow_02.mp3</asset>
+		<asset id="metal">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="ice">fs_snow_01.mp3, fs_snow_02.mp3, fs_snow_03.mp3, fs_snow_04.mp3</asset>
+		<asset id="metal">fs_general_metal_01.mp3, fs_general_metal_02.mp3, fs_general_metal_03.mp3, fs_general_metal_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2800</right>
+		<bottom>3370</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>-50</top>
+		<right>2800</right>
+		<bottom>3345</bottom>
+	</bounds>
+	<data>doors.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>294</x>
+			<y>2685</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.time.everest2.Everest2</scene>
+		<x>294</x>
+		<y>1156</y>
+		<direction>right</direction>
+		<label>
+			<text>GO UP</text>
+			<type>exitUp</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

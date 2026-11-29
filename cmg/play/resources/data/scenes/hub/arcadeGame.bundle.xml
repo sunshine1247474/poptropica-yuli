@@ -1,0 +1,39 @@
+<merged>
+	<!--
+	<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">game_show_main_theme.mp3</asset>
+	</sound>
+</sounds></file>
+-->
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>960</right>
+		<bottom>2145</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>960</right>
+		<bottom>2050</bottom>
+	</bounds>
+	<!--<data>sounds.xml</data>-->
+	<assets></assets>
+	<layers>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>364</x>
+			<y>190</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+	<noCharacters>true</noCharacters>
+	<saveLocation>false</saveLocation>
+	<suppressAdPopup>true</suppressAdPopup>
+</scene></file>
+
+</merged>

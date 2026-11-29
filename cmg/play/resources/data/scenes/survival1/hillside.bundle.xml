@@ -1,0 +1,215 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>handbookPage6</id>
+		<asset>handbookPage.zip</asset>
+		<x>1909</x>
+		<y>297</y>
+		<label>
+			<text>Examine</text>
+			<type>exitDown</type>
+		</label>
+	</item>
+	
+	<item>
+		<id>mittens</id>
+		<asset>mittens.zip</asset>
+		<x>235</x>
+		<y>790</y>
+		<label>
+			<text>Examine</text>
+			<type>exitDown</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x990000" id="log" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x0066FF" id="snow" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x009999" id="snowyBranch" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xA8CFFF" id="ice" platform="true">
+		<component type="platform">
+			<friction>
+				<x>1.1</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+	<hit color="0x333333" id="boulderTop1" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x666666" id="boulderTop2" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x999999" id="boulderTop3" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit color="0xFF0000" id="bounce0" platform="true">
+		<component type="bounce">
+	      <velocity>
+	        <x>0</x>
+	        <y>-1100</y>
+	      </velocity>
+		</component>
+	</hit>
+	<hit color="0xDD0000" id="bounce1" platform="true">
+		<component type="bounce">
+	      <velocity>
+	        <x>0</x>
+	        <y>-1100</y>
+	      </velocity>
+		</component>
+	</hit>
+	<hit color="0xCC0000" id="bounce2" platform="true">
+		<component type="bounce">
+	      <velocity>
+	        <x>0</x>
+	        <y>-1100</y>
+	      </velocity>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" loop="true">Survival_1_Main_Theme.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">cold_winds.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="log">ls_tree_01.mp3, ls_tree_02.mp3</asset>
+		<!-- <asset id="snow">ls_snow_01.mp3, ls_snow_02.mp3</asset> -->
+		<asset id="snow">ls_crisp_snow_slide_01.mp3, ls_crisp_snow_01.mp3, ls_crisp_snow_02.mp3</asset>
+		
+		<asset id="snowyBranch">ls_snow_01.mp3, ls_snow_02.mp3</asset>
+		<asset id="ice">ls_snow_01.mp3, ls_snow_02.mp3</asset>
+	
+		<asset id="bounce0">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+		<asset id="bounce1">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+		<asset id="bounce2">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+		
+		<asset id="boulderTopRight1">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="boulderTopLeft1">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="boulderTopRight2">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="boulderTopLeft2">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="boulderTopRight3">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="boulderTopLeft3">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="log">fs_tree_01.mp3, fs_tree_02.mp3, fs_tree_03.mp3, fs_tree_04.mp3</asset>
+		<!-- <asset id="snow">fs_snow_01.mp3, fs_snow_02.mp3, fs_snow_03.mp3, fs_snow_04.mp3</asset> -->
+		<asset id="snow">fs_crisp_snow_01.mp3, fs_crisp_snow_02.mp3, fs_crisp_snow_03.mp3, fs_crisp_snow_04.mp3</asset>
+		
+		<asset id="ice">fs_glass_01.mp3, fs_glass_02.mp3, fs_glass_03.mp3, fs_glass_04.mp3</asset>
+		<asset id="snowyBranch">fs_snow_01.mp3, fs_snow_02.mp3, fs_snow_03.mp3, fs_snow_04.mp3</asset>
+		
+		<asset id="boulderTopRight1">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="boulderTopLeft1">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="boulderTopRight2">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="boulderTopLeft2">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="boulderTopRight3">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="boulderTopLeft3">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>4290</right>
+		<bottom>1500</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>4290</right>
+		<bottom>1420</bottom>
+	</bounds>
+	<data>doors.xml,sounds.xml,hits.xml,items.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths>scenes/survival1/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer> 
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>180</x>
+			<y>55</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>	
+	<door id="doorWoods">
+		<scene>game.scenes.survival1.adStreet3.AdStreet3</scene>
+		<x>1874</x>
+		<y>1045</y>
+		<label>
+			<text>GO LEFT</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.survival1.knollside.Knollside</scene>
+				<x>2350</x>
+				<y>1750</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.survival1.hillside.Hillside</scene>
+				<x>180</x>
+				<y>55</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	
+	<door id="doorCave">
+		<scene>game.scenes.survival1.cave.Cave</scene>
+		<x>220</x>
+		<y>850</y>
+		<label>
+			<text>ENTER</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

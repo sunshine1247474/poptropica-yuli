@@ -1,0 +1,305 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>metal_cup</id>
+		<asset>metal_cup.zip</asset>
+		<x>886</x>
+		<y>927</y>
+		<label>
+			<text>Examine</text>
+			<type>exitDown</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit id="clip_pipe" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+		<depth>0</depth>
+	</hit>
+
+	<!-- These are hits in the corridor but don't need to be removed -->
+	<hit color="0x666666" id="pipe" platform="true">
+		<component type="platform"/>
+	</hit>	
+	<hit color="0x33FF99" id="corridor_concrete" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<!-- Cell hits that will need to be turned off in the corridor -->
+	<hit color="0x00FF00" id="cell_concrete" platform="true">
+		<component type="platform"/>
+		<depth>1</depth>
+	</hit>
+	<hit color="0x660000" id="cell_bed" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit id="climb1">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb2">
+		<component type="climb"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="nightingale">
+		<statement linkEntityId="ratchet" id="start_intro" link="privilege">You'll be entitled to food, clothing, and shelter.</statement>
+		<statement linkEntityId="ratchet" id="rules" link="rules">You know what they say: break the rules, you go to prison.</statement>
+		<statement linkEntityId="ratchet" id="noise" link="threat">Keep the noise down.</statement>
+		<statement forceOnScreen="true" id="lights_out">Lights out!</statement>
+		<statement id="caught" link="caught2">What do you think you are doing?</statement>
+		<statement id="caught2">That'll cost you gum if you don't want me to bring this up to the warden.</statement>
+		<statement id="painted_head">Ahh, nice to see all the prisoners sleeping.</statement>
+		
+		<statement>Lights are out! Go to sleep prisoner!</statement>
+    </character>
+    
+    <character id="ratchet">
+    	<statement linkEntityId="nightingale" id="privilege" link="rules">Anything else you get is a privilege!</statement>
+    	<statement linkEntityId="nightingale" id="rules" link="noise">Break the prison rules, and you come here.</statement>
+    	<statement id="threat" triggerEventArgs="lock_up" triggerEvent="triggerEvent">Or we'll keep it down for you.</statement>
+    </character>
+    
+    <character id="player">
+    	<statement id="no_spoon">There's space to move around back there... but is there a way through the vent?</statement>
+    	<statement id="regular_spoon">This spoon isn't getting through. Maybe I can sharpen it somehow.</statement>
+    	<statement id="guard_here">This would be too suspicious while the guard is still here.</statement>
+    	<statement id="finished_chisel">I made it through!</statement>
+    	<statement id="dummy_head">This is useless unless I can get it painted to look like me.</statement>
+    	<statement id="vent_locked">I can't climb through while the guard is looking!</statement>
+    	<statement id="door_locked">I shouldn't leave, the guard will be back soon.</statement>
+    	<statement id="back_to_bed">I'd better get back to bed!</statement>
+    	<statement id="plaster">I wonder if I could use this plaster? I need something to carry it.</statement>
+    	 <statement id="busting_out">No time to sleep -- I'm busting out of here tonight!</statement>
+    	
+    	<conversation id="sleep">    		
+    		<exchange>
+    			<question triggerEventArgs="goto_sleep" triggerEvent="triggerEvent">Better get some sleep.</question>
+    		</exchange>
+    		
+    		<exchange>
+    			<question>I still want to look around.</question>
+    		</exchange>
+    	</conversation>
+    </character>   
+</dialogs></file>
+
+<file path="/male/npcs.xml"><npcs>
+	<npc id="nightingale">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xd2aa72</skinColor>
+			<hairColor>0x513b2b</hairColor>
+			<mouth>prisoner1</mouth>
+			<facial>pr_nightingale</facial>
+			<hair>1</hair>
+			<shirt>pr_guard</shirt>
+			<pants>mtpoliceman</pants>
+			<overpants>shadycop</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1350</x>
+			<y>1080</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	
+	<npc event="not_sent_to_cell" id="ratchet">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfee0d8</skinColor>
+			<hairColor>0x875927</hairColor>
+			<mouth>14</mouth>
+			<hair>pr_ratchet</hair>
+			<shirt>pr_guard2</shirt>
+			<pants>mtpoliceman</pants>
+			<overpants>shadycop</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1510</x>
+			<y>1080</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+</npcs></file>
+
+<file path="/male/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<data>npcs.xml</data>
+</scene></file>
+
+<file path="/npcs.xml"><npcs>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">Prisoner.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true" triggeredByEvent="in_the_cell">room_tone_01_loop.mp3</asset>
+		<asset fade="true" exclusiveType="true" loop="true" triggeredByEvent="behind_cell">sewers_or_cave_01_loop.mp3</asset>
+	</sound>
+	
+	<sound action="climb" type="effects">
+		<asset allowOverlap="false" id="climb1">metal_rattle_01.mp3, metal_rattle_02.mp3, metal_rattle_03.mp3, metal_rattle_04.mp3</asset>
+		<asset allowOverlap="false" id="climb2">metal_rattle_01.mp3, metal_rattle_02.mp3, metal_rattle_03.mp3, metal_rattle_04.mp3</asset>
+	</sound>
+	
+	<sound action="climbDown" type="effects">
+		<asset allowOverlap="false" id="climb1">ls_chains_01.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="pipe">ls_heavy_metal_verb_01.mp3, ls_heavy_metal_verb_02.mp3</asset>
+		<asset id="clip_pipe">ls_heavy_metal_verb_01.mp3, ls_heavy_metal_verb_02.mp3</asset>
+		<asset id="corridor_concrete">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+		<asset id="cell_concrete">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="cell_bed">ls_cloth_01.mp3, ls_cloth_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="pipe">fs_heavy_metal_verb_01.mp3, fs_heavy_metal_verb_02.mp3, fs_heavy_metal_verb_03.mp3, fs_heavy_metal_verb_04.mp3</asset>
+		<asset id="clip_pipe">fs_heavy_metal_verb_01.mp3, fs_heavy_metal_verb_02.mp3, fs_heavy_metal_verb_03.mp3, fs_heavy_metal_verb_04.mp3</asset>
+		<asset id="corridor_concrete">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+		<asset id="cell_concrete">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="cell_bed">fs_cloth_01.mp3, fs_cloth_02.mp3, fs_cloth_03.mp3, fs_cloth_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/female/npcs.xml"><npcs>
+	<npc id="nightingale">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xd2aa72</skinColor>
+			<hairColor>0x513b2b</hairColor>
+			<mouth>athena</mouth>
+			<facial>pr_nightingalef</facial>
+			<hair>1</hair>
+			<shirt>pr_guard</shirt>
+			<pants>mtpoliceman</pants>
+			<overpants>shadycop</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1350</x>
+			<y>1080</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	
+	<npc event="not_sent_to_cell" id="ratchet">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xfee0d8</skinColor>
+			<hairColor>0x875927</hairColor>
+			<mouth>14</mouth>
+			<hair>pr_ratchetf</hair>
+			<shirt>pr_guard2</shirt>
+			<pants>mtpoliceman</pants>
+			<overpants>shadycop</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1510</x>
+			<y>1080</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+</npcs></file>
+
+<file path="/female/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<data>npcs.xml</data>
+</scene></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1358</right>
+		<bottom>1125</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>1500</right>
+		<bottom>1113</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,items.xml</data>
+	<absoluteFilePaths>scenes/prison/shared/dialog.xml</absoluteFilePaths>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background1.zip</asset>
+		</layer>
+		<layer>
+			<asset>background0.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>600</x>
+			<y>1010.8</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.prison.metalShopVents.MetalShopVents</scene>
+		<x>2600</x>
+		<y>568.8</y>
+		<direction>left</direction>
+		<label>
+			<text>GO LEFT</text>
+			<type>exitLeft</type>
+		</label>
+	</door>
+	<door id="door2">
+		<scene>game.scenes.prison.messHallVents.MessHallVents</scene>
+		<x>50</x>
+		<y>442.9</y>
+		<direction>right</direction>
+		<label>
+			<text>GO RIGHT</text>
+			<type>exitRight</type>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

@@ -1,0 +1,93 @@
+<merged>
+
+<file path="/custom.xml">
+	<ad>
+		<offset>
+			<x>950</x>
+			<y>870</y>
+		</offset>
+	</ad>
+</file>
+	
+<file path="/hits.xml">
+	<hits>
+		<hit id="baseGround" platform="true">
+			<component type="platform"/>
+		</hit>
+	</hits>
+</file>
+
+<file path="/sounds.xml">
+	<sounds>
+		<sound type="music">
+			<asset>arabian_twang1.mp3</asset>
+		</sound>
+		<sound type="ambient">
+			<asset loop="true" baseVolume="0.5">car_idle.mp3</asset>
+		</sound>
+		<sound type="effects" action="doorOpened">
+			<asset>openDoor_pushBar.mp3</asset>
+		</sound>
+	</sounds>
+</file>
+	
+<file path="/scene.xml">
+	<scene>
+		<sceneType>mainstreet</sceneType>
+		<cameraLimits>
+			<left>0</left>
+			<top>0</top>
+			<right>2232</right>
+			<bottom>1000</bottom>
+		</cameraLimits>
+		<bounds>
+			<left>-100</left>
+			<top></top>
+			<right>2400</right>
+			<bottom>880</bottom>
+		</bounds>
+		<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+		<assets>bundle.zip</assets>
+		<layers>
+			<layer>
+				<asset>background.zip</asset>
+			</layer>
+			<layer>
+				<asset>bitmap_hits.zip</asset>
+			</layer>
+			<layer hit="true">
+				<asset>interactive.zip</asset>
+			</layer>
+		</layers>
+		<player>
+			<defaultPosition>
+			<x>2000</x>
+			<y>980</y>
+			</defaultPosition>
+			<defaultDirection>left</defaultDirection>
+			<scale>1</scale>
+		</player>
+	</scene>
+</file>
+	
+<file path="/doors.xml">
+	<doors>
+		<!-- would like to associate art with this door so they both can appear at the same time-->
+		<door id="door_village">
+			<scene>game.scenes.jadeScarab.village.Village</scene>
+			<x>224</x>
+			<y>1228</y>
+			<direction>left</direction>
+			<label>
+				<text>GO LEFT</text>
+				<type>exitLeft</type>
+				<offset>
+					<x>0</x>
+					<y>0</y>
+				</offset>
+			</label>
+		</door>
+	</doors>
+</file>
+
+</merged>

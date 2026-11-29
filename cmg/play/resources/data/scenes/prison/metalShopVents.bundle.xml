@@ -1,0 +1,145 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00ff00" id="ventFloor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00cc99" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x99cc00" id="machineFloor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x996600" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x006600" id="pipe" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x009900" id="machine" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="vents">I think that did it, now the vents exit over the guard's office.</statement>
+	</character>
+</dialogs></file>
+
+<file path="/male/npcs.xml"><npcs>
+	
+</npcs></file>
+
+<file path="/male/scene.xml"><scene>
+	<sceneType>default</sceneType>&gt;
+	<data>npcs.xml</data>
+</scene></file>
+
+<file path="/npcs.xml"><npcs>
+	
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Pelican_Rock.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">sewers_or_cave_01_loop.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="ventFloor">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+		<asset id="floor">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="machineFloor">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="machine">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+		<asset id="pipe">ls_general_metal_verb_01.mp3, ls_general_metal_verb_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="ventFloor">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3,fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+		<asset id="floor">fs_concrete_01.mp3, fs_concrete_02.mp3,fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="machineFloor">fs_carpet_01.mp3, fs_carpet_02.mp3,fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3,fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3,fs_wood_01.mp3, fs_wood_02.mp3</asset>
+		<asset id="machine">fs_general_metal_01.mp3,fs_general_metal_02.mp3,fs_general_metal_03.mp3,fs_general_metal_04.mp3</asset>
+		<asset id="pipe">fs_general_metal_verb_01.mp3,fs_general_metal_verb_02.mp3,fs_general_metal_verb_03.mp3,fs_general_metal_verb_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/female/npcs.xml"><npcs>
+	
+</npcs></file>
+
+<file path="/female/scene.xml"><scene>
+	<sceneType>default</sceneType>&gt;
+	<data>npcs.xml</data>
+</scene></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>2</left>
+		<top>0</top>
+		<right>2755</right>
+		<bottom>840</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>51</left>
+		<top>0</top>
+		<right>2800</right>
+		<bottom>840</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<absoluteFilePaths>scenes/prison/shared/dialog.xml</absoluteFilePaths>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>2600</x>
+			<y>560</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorCorridor">
+		<scene>game.scenes.prison.cellBlock.CellBlock</scene>
+		<x>80</x>
+		<y>302.9</y>
+		<direction>right</direction>
+		<label>
+			<text>GO RIGHT</text>
+			<type>exitRight</type>
+			<offset>
+				<x>-50</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

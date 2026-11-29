@@ -1,0 +1,46 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="platform" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" loop="true">poptropicon2_main_theme.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>30</top>
+		<right>3000</right>
+		<bottom>640</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>30</left>
+		<top>0</top>
+		<right>3000</right>
+		<bottom>465</bottom>
+	</bounds>
+	<data>sounds.xml,hits.xml</data>
+	<layers>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>130</x>
+			<y>465</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+	<saveLocation>false</saveLocation>
+	<suppressAdPopup>true</suppressAdPopup>
+</scene></file>
+
+</merged>

@@ -1,0 +1,248 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCC6600" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x66FFFF" id="tub" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFF0000" id="bounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-850</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+		<character id="baron">
+		<statement link="monkey" forceOnScreen="true">Monkey has located an ancient treasure the Baron's been searching for for some time.</statement>
+		<statement id="monkey" triggerEventArgs="questions_event" triggerEvent="triggerEvent" link="questions_event" forceOnScreen="true">Let's go on a little adventure.</statement>
+		<conversation event="questions_event">
+			<exchange>
+				<question forceOnScreen="true" triggerEvent="triggerEvent" triggerEventArgs="start_barons_quest,true">Let's go!</question>
+				<answer triggerEvent="loadScene" triggerEventArgs="game.scenes.hub.baronCaveEntrance.BaronCaveEntrance">Monkey! Hoist the sails.</answer>
+			</exchange>
+			<exchange>
+				<question forceOnScreen="true">What do you need?</question>
+				<answer>I'll tell you more about it once we've left.</answer>
+			</exchange>
+			<exchange>
+				<question forceOnScreen="true">Where is it?</question>
+				<answer>It's an uncharted island you won't find on your map.</answer>
+			</exchange>
+		</conversation>
+		<statement event="start_barons_quest" link="again" forceOnScreen="true">Are you ready to take another crack at it?</statement>
+		<conversation id="again">
+			<exchange>
+				<question forceOnScreen="true">Let's go.</question>
+				<answer triggerEvent="loadScene" triggerEventArgs="game.scenes.hub.baronCaveEntrance.BaronCaveEntrance">Ack! Hoist the sails.</answer>
+			</exchange>
+			<exchange>
+				<question forceOnScreen="true">Not yet.</question>
+				<answer>Alright, come back when your ready.</answer>
+			</exchange>
+		</conversation>
+		<conversation event="complete_barons_quest">
+			<exchange>
+				<question forceOnScreen="true">When will you let the baron go?</question>
+				<answer>Once I've had a date with their dear mother, the red queen.</answer>
+			</exchange>
+			<exchange>
+				<question forceOnScreen="true">Who's the red queen?</question>
+				<answer>A terrible woman. The worst. Obsessed with cats and breaking things.</answer>
+			</exchange>
+			<exchange>
+				<question forceOnScreen="true">Why her?</question>
+				<answer link="trust">She locked me away, long ago...</answer>
+
+			</exchange>
+		</conversation>
+		<statement forceOnScreen="true" lockInput="true" id="trust">Thinks she can own everything. But why own it, when you can play with it?</statement>
+		<statement forceOnScreen="true" lockInput="true" id="tub1">Get out of there.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="tub2">Stop that.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="tub3">You'll make it cold!</statement>
+		<statement forceOnScreen="true" lockInput="true" id="tub4">Ack drew that bath for me!</statement>
+		<statement forceOnScreen="true" lockInput="true" id="tub5">You're clean enough, get out.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="tub6">You're splashing all the baron's floor.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="legends">They're legends, and none more legendary than myself.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="ack">See, the monkey is fine.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="skeleton1" triggerEvent="loadScene" triggerEventArgs="game.scenes.hub.arcadeGame.ArcadeGame">Practice makes perfect, I'll gladly pay you to keep that arm strong.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="skeleton2" triggerEvent="loadScene" triggerEventArgs="game.scenes.hub.arcadeGame.ArcadeGame">Ha! Practice eh? Have at it!</statement>
+		<statement forceOnScreen="true" lockInput="true" id="skeleton3" triggerEvent="loadScene" triggerEventArgs="game.scenes.hub.arcadeGame.ArcadeGame">Let's smash things!</statement>
+		<statement forceOnScreen="true" lockInput="true" id="skeleton4" triggerEvent="loadScene" triggerEventArgs="game.scenes.hub.arcadeGame.ArcadeGame">Keep that wrench-arm strong, whack 'em!</statement>
+	</character>
+<!--	<character id="baron">
+		<statement link="monkey" forceOnScreen="true">First Mate Ack has located an ancient treasure I've been searching for for some time.</statement>
+		<statement id="monkey" triggerEventArgs="questions_event" triggerEvent="triggerEvent" link="questions_event" forceOnScreen="true">While Ack is very capable, I could use someone with a strong arm.</statement>
+		<conversation event="questions_event">
+			<exchange>
+				<question forceOnScreen="true" triggerEvent="triggerEvent" triggerEventArgs="start_barons_quest,true">Let's go!</question>
+				<answer triggerEvent="loadScene" triggerEventArgs="game.scenes.hub.baronCaveEntrance.BaronCaveEntrance">Ack! Hoist the sails.</answer>
+			</exchange>
+			<exchange>
+				<question forceOnScreen="true">What do you need?</question>
+				<answer>I'll tell you more about it once we've left.</answer>
+			</exchange>
+			<exchange>
+				<question forceOnScreen="true">Where is it?</question>
+				<answer>It's an uncharted island you won't find on your map.</answer>
+			</exchange>
+		</conversation>
+		<statement event="start_barons_quest" link="again" forceOnScreen="true">Are you ready to take another crack at it?</statement>
+		<conversation id="again">
+			<exchange>
+				<question forceOnScreen="true">Let's go.</question>
+				<answer triggerEvent="loadScene" triggerEventArgs="game.scenes.hub.baronCaveEntrance.BaronCaveEntrance">Ack! Hoist the sails.</answer>
+			</exchange>
+			<exchange>
+				<question forceOnScreen="true">Not yet.</question>
+				<answer>Alright, come back when your ready.</answer>
+			</exchange>
+		</conversation>
+		<conversation event="complete_barons_quest">
+			<exchange>
+				<question forceOnScreen="true">You hunt treasure often?</question>
+				<answer>When it suits me.</answer>
+			</exchange>
+			<exchange>
+				<question forceOnScreen="true">And you live in this ship all the time?</question>
+				<answer>Of course. However Ack and I are known to splurge at a local Inn or two after an adventure.</answer>
+			</exchange>
+			<exchange>
+				<question forceOnScreen="true">It's just you and Ack?</question>
+				<answer link="trust">I had a crew once...</answer>
+
+			</exchange>
+		</conversation>
+		<statement forceOnScreen="true" lockInput="true" id="trust">Mate, when you've been in the game as long as me, you find trust is hard to come by.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="tub1">Get out of there.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="tub2">Stop that.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="tub3">You'll make it cold!</statement>
+		<statement forceOnScreen="true" lockInput="true" id="tub4">Ack drew that bath for me!</statement>
+		<statement forceOnScreen="true" lockInput="true" id="tub5">You're clean enough, get out.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="tub6">You're splashing all over my floor.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="legends">They're legends, mate, there's a difference.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="ack">A good shipmate is a well rested one.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="skeleton1" triggerEvent="loadScene" triggerEventArgs="game.scenes.hub.arcadeGame.ArcadeGame">Practice makes perfect, I'll gladly pay you to keep that arm strong.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="skeleton2" triggerEvent="loadScene" triggerEventArgs="game.scenes.hub.arcadeGame.ArcadeGame">Ha! Practice eh? Have at it!</statement>
+		<statement forceOnScreen="true" lockInput="true" id="skeleton3" triggerEvent="loadScene" triggerEventArgs="game.scenes.hub.arcadeGame.ArcadeGame">A practiced crew is a ready crew.</statement>
+		<statement forceOnScreen="true" lockInput="true" id="skeleton4" triggerEvent="loadScene" triggerEventArgs="game.scenes.hub.arcadeGame.ArcadeGame">Keep that wrench-arm strong, whack 'em!</statement>
+	</character>-->
+	<character id="player">
+		<statement lockInput="true" id="book" link="more">"Lost Cities of poptropica", "Grappling with Grapple-Pap"...</statement>
+		<statement lockInput="true" id="more" link="myths">"Into the Maw of Glowbhax: In search of the island devourer"?</statement>
+		<statement lockInput="true" id="myths" link="legends" linkEntityId="baron">You're sure into myths...</statement>
+		<statement id="litter">Gross.</statement>
+		<statement id="dummy">Wonder what The Baron wants with all this.</statement>
+	</character>
+</dialogs></file>
+	<file path="/npcs.xml"><npcs>
+	<!--  -->
+	<npc id="baron" variant="movieclip">
+		<movieClip>scenes/hub/sidequests/baron_event/baronHouse/baron_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<talkMouth>mouth</talkMouth>
+		<direction>right</direction>
+		<position>
+			<x>1037</x> <!-- from left edge of ad unit -->
+			<y>520</y> <!-- add 5 pixels to custom Y value -->
+		</position>
+		<faceSpeaker>false</faceSpeaker>
+		</npc></npcs></file>
+	<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" baseVolume="0.5" loop="true">carnival_dusk.mp3</asset>
+		<!--<asset fade="true" exclusiveType="true" baseVolume="0.7" loop="true">grand_adventure.mp3</asset>-->
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="floor">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="wood">ls_carpet_wood_01.mp3, ls_carpet_wood_02.mp3</asset>
+		<asset id="hollow">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="tub">ls_water_splash_01.mp3, ls_water_splash_02.mp3, ls_water_splash_03.mp3</asset>
+		<asset id="bounce">ls_spring_misc_furniture_01.mp3, ls_spring_misc_furniture_03.mp3</asset>
+
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="floor">fs_carpet_wood_01.mp3, fs_carpet_wood_02.mp3, fs_carpet_wood_03.mp3, fs_carpet_wood_04.mp3</asset>
+		<asset id="wood">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="hollow">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset id="tub">ls_water_splash_01.mp3, ls_water_splash_02.mp3, ls_water_splash_03.mp3</asset>
+
+	</sound>
+		<sound type="effects">
+		<asset triggeredByEvent="over">ui_roll_over.mp3</asset>
+		<asset triggeredByEvent="down">ui_button_click.mp3</asset>
+		<asset triggeredByEvent="page_turn" baseVolume="0.2">door_pressure_short_01.mp3, door_pressure_short_02.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2013</right>
+		<bottom>1030</bottom>
+	</cameraLimits>
+	<bounds>
+		<left>250</left>
+		<top>0</top>
+		<right>1800</right>
+		<bottom>1030</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+
+	</layers>
+	<player>
+		<scale>.52</scale>
+		<defaultPosition>
+			<x>1236</x>
+			<y>450</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+	<saveLocation>true</saveLocation>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+<!--		This needs to return user to the island they were on when they entered the store (they can enter via door on home island or from their menu)
+-->		<scene>game.scenes.hub.baronStore.BaronStore</scene>
+		<x>1200</x>
+		<y>500</y>
+		<label>
+			<text>Exit</text>
+			<type>exitUp</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

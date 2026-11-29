@@ -1,0 +1,297 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>gunpowder</id>
+		<asset>gunpowder.zip</asset>
+		<x>3222</x>
+		<y>1362</y>
+		<label>
+			<text>Examine</text>
+			<type>click</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="grass" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x993300" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x663399" id="brick" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCC9999" id="hayRoof" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x0099FF" id="pot" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFF0066" id="greatWall" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xFFFF00" id="climb">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb1">
+		<component type="climb"/>
+	</hit>
+	
+	<hit id="woodTip1">
+		<component type="movingPlatform">
+			<visible>wood1</visible>
+		</component>
+	</hit>
+	
+	<hit id="brickHit">
+		<component type="hazard">
+			<visible followProperties="x,y,rotation">fallingBrick</visible>
+			<knockBackVelocity>
+				<x>2500</x>
+				<y>600</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="char1">
+		<conversation>
+			<exchange>
+				<question>What are you doing?</question>
+				<answer>I'm supposed to send smoke signals to the other towers.</answer>
+			</exchange>
+			<exchange>
+				<question>You look concerned.</question>
+				<answer>I am! I can't find my stone bowl!</answer>
+			</exchange>
+			<exchange>
+				<question>What would you do with a stone bowl?</question>
+				<answer>I need it to make smoke signals. Without it I can't warn the others if there's danger!</answer>
+			</exchange>
+		</conversation>
+		<conversation event="hasItem_stoneBowl">
+			<exchange>
+				<question>What are you doing?</question>
+				<answer>I'm supposed to send smoke signals to the other towers.</answer>
+			</exchange>
+			<exchange>
+				<question>You look concerned.</question>
+				<answer>I am! I can't find my stone bowl!</answer>
+			</exchange>
+			<exchange>
+				<question style="haveitem">I have the stone bowl!</question>
+				<answer triggerEventArgs="stoneBowl, char1" triggerEvent="takeItem">Thank you! Now I'll be ready to send smoke signals when needed.</answer>
+			</exchange>
+		</conversation>
+    	<statement event="returned_stoneBowl">Thank you! Now I'll be ready to send smoke signals when needed.</statement>
+    </character>
+    <character id="char2">
+    	<statement triggerEventArgs="memory_game" triggerEvent="triggerEvent">Like the amulet I'm wearing? You can win it if you beat me in a simple memory game.</statement>
+    	<statement event="gotItem_amulet" triggerEventArgs="memory_game" triggerEvent="triggerEvent">You've already won the amulet, but you can play again if you'd like.</statement>
+    	<statement id="memory_game_lost">Sorry, that's wrong. Try again sometime.</statement>
+    	<statement id="memory_game_win" triggerEventArgs="amulet" triggerEvent="giveItem">Lucky guess! Here, take the amulet.</statement>
+    	<statement id="memory_game_win_extra">Lucky guess!</statement>
+    </character>
+    <character id="char3">
+    	<statement>We mix sticky rice and lime together to make mortar for the wall.</statement>
+    </character>
+    <character id="char4">
+    	<statement>Be careful, this is a construction zone!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE88A</skinColor>
+			<hairColor>0x333333</hairColor>
+			<mouth>2</mouth>
+			<marks>goat2</marks>
+			<facial>chinesewarrior</facial>
+			<hair>chinesewarrior</hair>
+			<shirt>chinesewarrior</shirt>
+			<pants>chinesewarrior</pants>
+			<overpants>chinesewarrior</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>578.3</x>
+			<y>969.5</y>
+		</position>
+		<direction>right</direction>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char2">
+		<animations>
+			<animation>game.data.animation.entity.character.Sit</animation>
+		</animations>
+		<faceSpeaker>false</faceSpeaker>
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE88A</skinColor>
+			<hairColor>0x666666</hairColor>
+			<mouth>rat</mouth>
+			<marks>goat2</marks>
+			<hair>chinesewiseguy</hair>
+			<shirt>chinesewiseguy</shirt>
+			<pants>chinesewiseguy</pants>
+			<overshirt>amulet</overshirt>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>	
+			<x>3176</x>
+			<y>965</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char3">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE88A</skinColor>
+			<hairColor>0x333333</hairColor>
+			<mouth>rat</mouth>
+			<marks>goat1</marks>
+			<hair>chineseartist</hair>
+			<shirt>chineseartist</shirt>
+			<pants>chineseartist</pants>
+			<item>mallet</item>
+			<overpants>chineseartist</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>923</x>
+			<y>1614</y>
+		</position>
+		<direction>right</direction>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char4">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE88A</skinColor>
+			<hairColor>0x000000</hairColor>
+			<mouth>2</mouth>
+			<hair>chinesepeasant</hair>
+			<shirt>chinesepeasant</shirt>
+			<pants>chinesepeasant</pants>
+			<item>chineseshovel</item>
+			<overpants>chinesepeasant</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>2023</x>
+			<y>1243</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Great_Wall_of_China.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset exclusiveType="false" loop="true" faded="true">sunny_clear_day.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset triggeredByEvent="brick_falls">brick_fall_01.mp3</asset>
+		<asset triggeredByEvent="majong_all_flip">majong_flip_game_start_01.mp3</asset>
+		<asset triggeredByEvent="majong_slide">majong_slide_01.mp3</asset>
+		<asset triggeredByEvent="majong_swap">majong_swap_01.mp3</asset>
+		<asset triggeredByEvent="majong_single_flip">majong_single_flip_01.mp3</asset>
+		<asset triggeredByEvent="majong_won">event_04.mp3</asset>
+		<asset exclusiveType="true" triggeredByEvent="move_wood_tipper">wood_plank_creak_01.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+		<asset id="brick">ls_brick_01.mp3, ls_brick_02.mp3</asset>
+		<asset id="pot">ls_claypot_01.mp3, ls_claypot_02.mp3</asset>
+		<asset id="hayRoof">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+		<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="greatWall">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="baseGround">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+		<asset id="brickHit">rock_hit_03.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+		<asset id="brick">fs_brick_01.mp3, fs_brick_02.mp3, fs_brick_03.mp3, fs_brick_04.mp3</asset>
+		<asset id="pot">none</asset>
+		<asset id="hayRoof">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+		<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset id="greatWall">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="baseGround">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>3417</right>
+		<bottom>1700</bottom>
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>0</top>
+		<right>3517</right>
+		<bottom>1658</bottom>
+	</bounds>
+	<data>dialog.xml,npcs.xml,sounds.xml,hits.xml,items.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+			<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>296</x>
+			<y>1620</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+</merged>

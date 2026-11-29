@@ -1,0 +1,651 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit id="d1" platform="true">
+		<component type="wall"/>
+	</hit>
+	<hit id="d2" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="d3" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="d4" platform="true">
+		<component type="ceiling"/>
+	</hit>
+	
+	<hit color="0x999900" id="floor" platform="true">
+		<component type="platformRebound">
+			<bounce>0</bounce>
+		</component>
+		<component type="platform"/>
+	</hit>
+	<hit id="wireFloor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="wirePlank" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00ff00" id="grass" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x993300" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFF6699" id="glass" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x996600" id="woodPlank" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x996666" id="crate" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFFFF99" id="wire" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCC33FF" id="triggerPlat" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFF6666" id="triggerPlat2" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff0000" id="bounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-800</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit id="climb1">
+		<component type="climb"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="money" triggerEventArgs="betrayal" triggerEvent="triggerEvent">That's a lot of money... but where did the thief go?</statement>
+		<statement id="there" triggerEventArgs="start_run" triggerEvent="triggerEvent">There's the thief!</statement>
+		<statement linkEntityId="tex" id="not_booted" link="always_knew">I'm not the Booted Bandit! </statement>
+		<statement linkEntityId="tex" id="framed" link="save_it">What? I've been framed!</statement>
+		<statement id="tower">I've got to get up to that tower. There must be something there to help clear my name!</statement>
+		<statement id="no_enter">Hope I never have to go back in there... creepy!</statement>
+    </character>
+	<character id="bandit">
+		<statement id="odds" triggerEventArgs="remove_mask" link="double" triggerEvent="triggerEvent">What are the odds? You're the perfect patsy--</statement>
+		<statement id="double" triggerEventArgs="double" triggerEvent="triggerEvent">--my exact double!</statement>
+		<statement id="enjoy" triggerEventArgs="bandit_out" triggerEvent="triggerEvent">Enjoy your trip. I'll just have to come back for the tower treasure!</statement>
+    </character>
+	<character id="tex">
+		<statement id="fan_out" triggerEventArgs="fan_out" triggerEvent="triggerEvent">Fan out, guys. This chicken won't fly the coop this time.</statement>
+		<statement linkEntityId="player" id="got_you" triggerEventArgs="stand_up" link="not_booted" triggerEvent="triggerEvent">We meet again, Booted Bandit!</statement>
+		<statement linkEntityId="player" id="got_you" link="framed">I always knew you'd come back here.</statement>
+		<statement id="save_it" triggerEventArgs="capture" triggerEvent="triggerEvent">Save it for the warden at Pelican Rock Prison. I'm sure your big friend will be happy to see you there.</statement>
+		<statement linkEntityId="p2" id="listen_up" link="gee">Listen up, you mugs! There was a break from Pelican Rock Prison last night. The Booted Bandit is sure to return to the scene of the crime.</statement>
+		<statement id="score" triggerEventArgs="manhunt" triggerEvent="triggerEvent">Because they hid the score of the lifetime somewhere on this hill! And we're going to nab it first.</statement>
+    </character>
+	<character id="p1">
+		<statement id="stop">Stop right there!</statement>
+    </character>
+	<character id="p2">
+		<statement id="stop">Stop right there!</statement>
+		<statement linkEntityId="tex" id="gee" link="score">Gee, Marshal. Why would they go and do a thing like that?</statement>
+    </character>
+	<character id="p3">
+		<statement id="stop">Stop right there!</statement>
+    </character>
+	<character id="p4">
+		<statement id="stop">Stop right there!</statement>
+    </character>
+	<character id="p5">
+		<statement id="stop">Stop right there!</statement>
+    </character>
+	<character id="p6">
+		<statement id="stop">Stop right there!</statement>
+    </character>
+	<character id="les">
+		<statement linkEntityId="sal" id="vamoose" link="now_on">It's been fun, but time for us to vamoose.</statement>
+		<statement linkEntityId="sal" id="seed_money" link="knock_over">Just need some seed money to get started.</statement>
+    </character>
+	<character id="sal">
+		<statement linkEntityId="les" id="now_on" link="seed_money">We live on the straight and narrow from now on.</statement>
+		<statement id="knock_over" triggerEventArgs="sal_les_out" triggerEvent="triggerEvent">Okay, we knock over the Bay City Bank once, and then no more!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/male/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="there" triggerEventArgs="start_run" triggerEvent="triggerEvent">There's the thief!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/male/npcs.xml"><npcs>
+	<npc event="player_escaped" id="les">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfbdfcb</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>15</mouth>
+			<facial>pr_les_sal</facial>
+			<hair>1</hair>
+			<shirt>psingerguy1</shirt>
+			<pants>sears2</pants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1820</x>
+			<y>671</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	
+	<npc event="player_escaped" id="sal">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfbdfcb</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>16</mouth>
+			<facial>pr_les_sal</facial>
+			<hair>1</hair>
+			<shirt>psingerguy2</shirt>
+			<pants>van</pants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1800</x>
+			<y>671</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+</npcs></file>
+
+<file path="/male/scene.xml"><scene>
+	<sceneType>default</sceneType>&gt;
+	<data>dialog.xml,npcs.xml</data>
+</scene></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="tex">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0x754a2f</skinColor>
+			<hairColor>0x0</hairColor>
+			<mouth>pPirateGuy1</mouth>
+			<marks>3</marks>
+			<facial>pr_tex</facial>
+			<hair>1</hair>
+			<shirt>pr_tex</shirt>
+			<pants>adams</pants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>-100</x>
+			<y>2968</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	<npc event="saw_bandit" id="bandit">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfee0d8</skinColor>
+			<hairColor>0x999999</hairColor>
+			<mouth>teethGrin2</mouth>
+			<facial>pr_bandit</facial>
+			<hair>1</hair>
+			<shirt>pr_bandit</shirt>
+			<pants>2</pants>
+			<item>pr_moneybag</item>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1441</x>
+			<y>2222</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	<npc event="saw_bandit" id="police2">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfee0d8</skinColor>
+			<hairColor>0x513b2b</hairColor>
+			<mouth>greekWarrior</mouth>
+			<marks>mk_disgruntled_programmer</marks>
+			<facial>pr_police</facial>
+			<hair>1</hair>
+			<shirt>pr_police</shirt>
+			<pants>pdarkknight_boy</pants>
+			<overpants>poptropicon_consec</overpants>
+			<eyeState>casual</eyeState>
+		</skin>
+		<position>
+			<x>-100</x>
+			<y>2968</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	<npc event="saw_bandit" id="police1">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0x917151</skinColor>
+			<hairColor>0x0</hairColor>
+			<mouth>thinking</mouth>
+			<marks>bangs3</marks>
+			<facial>pr_policef</facial>
+			<hair>1</hair>
+			<shirt>pr_police</shirt>
+			<pants>pdarkknight_boy</pants>
+			<overpants>poptropicon_consec</overpants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>-100</x>
+			<y>2968</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	<npc event="player_escaped" id="p1">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0x917151</skinColor>
+			<hairColor>0x0</hairColor>
+			<mouth>thinking</mouth>
+			<marks>bangs3</marks>
+			<facial>pr_policef</facial>
+			<hair>1</hair>
+			<shirt>pr_police</shirt>
+			<pants>pdarkknight_boy</pants>
+			<overpants>poptropicon_consec</overpants>
+			<eyeState>casual</eyeState>
+		</skin>
+		<position>
+			<x>1323</x>
+			<y>2921</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	<npc event="player_escaped" id="p2">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfee0d8</skinColor>
+			<hairColor>0x513b2b</hairColor>
+			<mouth>greekWarrior</mouth>
+			<marks>mk_disgruntled_programmer</marks>
+			<facial>pr_police</facial>
+			<hair>1</hair>
+			<shirt>pr_police</shirt>
+			<pants>pdarkknight_boy</pants>
+			<overpants>poptropicon_consec</overpants>
+			<eyeState>casual</eyeState>
+		</skin>
+		<position>
+			<x>807</x>
+			<y>2643</y>
+		</position>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	<npc event="player_escaped" id="p3">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0x917151</skinColor>
+			<hairColor>0x0</hairColor>
+			<mouth>thinking</mouth>
+			<marks>bangs3</marks>
+			<facial>pr_policef</facial>
+			<hair>1</hair>
+			<shirt>pr_police</shirt>
+			<pants>pdarkknight_boy</pants>
+			<overpants>poptropicon_consec</overpants>
+			<eyeState>casual</eyeState>
+		</skin>
+		<position>
+			<x>1191</x>
+			<y>2104</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	<npc event="player_escaped" id="p4">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfee0d8</skinColor>
+			<hairColor>0x513b2b</hairColor>
+			<mouth>greekWarrior</mouth>
+			<marks>mk_disgruntled_programmer</marks>
+			<facial>pr_police</facial>
+			<hair>1</hair>
+			<shirt>pr_police</shirt>
+			<pants>pdarkknight_boy</pants>
+			<overpants>poptropicon_consec</overpants>
+			<eyeState>casual</eyeState>
+		</skin>
+		<position>
+			<x>293</x>
+			<y>1660</y>
+		</position>
+		<range>
+			<x>200</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	<npc event="player_escaped" id="p5">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0x917151</skinColor>
+			<hairColor>0x0</hairColor>
+			<mouth>thinking</mouth>
+			<marks>bangs3</marks>
+			<facial>pr_policef</facial>
+			<hair>1</hair>
+			<shirt>pr_police</shirt>
+			<pants>pdarkknight_boy</pants>
+			<overpants>poptropicon_consec</overpants>
+			<eyeState>casual</eyeState>
+		</skin>
+		<position>
+			<x>1688</x>
+			<y>1100</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	<npc event="player_escaped" id="p6">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfee0d8</skinColor>
+			<hairColor>0x513b2b</hairColor>
+			<mouth>greekWarrior</mouth>
+			<marks>mk_disgruntled_programmer</marks>
+			<facial>pr_police</facial>
+			<hair>1</hair>
+			<shirt>pr_police</shirt>
+			<pants>pdarkknight_boy</pants>
+			<overpants>poptropicon_consec</overpants>
+			<eyeState>casual</eyeState>
+		</skin>
+		<position>
+			<x>745</x>
+			<y>949</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset baseVolume="0.5" loop="true">free_poptropican.mp3</asset>
+		<asset event="saw_bandit" baseVolume="0.5" loop="true">Dramatic_Chase.mp3</asset>
+		<asset event="player_escaped" baseVolume="0.5" loop="true">sneaky_shop_theme.mp3</asset>
+		<asset event="gotItem_medal_prison" baseVolume="0.5" loop="true">free_poptropican.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset fade="true" loop="true">sunny_clear_day_02_loop.mp3</asset>
+	</sound>
+	<sound action="doorOpened" type="effects">
+		<asset>openDoor_pushBar.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="floor">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="wireFloor">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+		<asset id="metal">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="d3">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="woodPlank">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="wirePlank">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="triggerPlat">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="triggerPlat2">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="crate">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="wire">ls_wicker_01.mp3, ls_wicker_02.mp3</asset>
+		<asset id="glass">ls_glass_01.mp3, ls_glass_02.mp3</asset>
+		<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="floor">fs_concrete_01.mp3, fs_concrete_02.mp3,fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="wireFloor">fs_concrete_01.mp3, fs_concrete_02.mp3,fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3,fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+		<asset id="metal">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3,fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset id="d3">fs_wood_01.mp3, fs_wood_02.mp3,fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset id="woodPlank">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3,fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="wirePlank">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3,fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="triggerPlat">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="triggerPlat2">fs_wood_01.mp3, fs_wood_02.mp3,fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset id="crate">fs_wood_01.mp3, fs_wood_02.mp3,fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset id="wire">fs_wicker_01.mp3, fs_wicker_02.mp3,fs_wicker_03.mp3, fs_wicker_04.mp3</asset>
+		<asset id="glass">fs_glass_01.mp3, fs_glass_02.mp3,fs_glass_03.mp3, fs_glass_04.mp3</asset>
+	</sound>
+	<sound action="climb" type="effects" baseVolume="0.4">
+		<asset allowOverlap="false" id="climb1">metal_rattle_01.mp3, metal_rattle_02.mp3, metal_rattle_03.mp3, metal_rattle_04.mp3</asset>
+	</sound>
+	<sound action="climbDown" type="effects">
+		<asset allowOverlap="false" id="climb1">ls_chains_01.mp3</asset>
+	</sound>
+	<sound action="push" type="effects">
+		<asset allowOverlap="false" baseVolume="2" fade="true" id="can">drag_trashcan_loop_01.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/female/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="there" triggerEventArgs="start_run" triggerEvent="triggerEvent">There's the thief!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/female/npcs.xml"><npcs>
+	<npc event="player_escaped" id="les">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xfbdfcb</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>15</mouth>
+			<facial>pr_les_salf</facial>
+			<hair>1</hair>
+			<shirt>psingerguy1</shirt>
+			<pants>sears2</pants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1820</x>
+			<y>671</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	
+	<npc event="player_escaped" id="sal">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xfbdfcb</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>sponsorLM_Stella</mouth>
+			<facial>pr_les_salf</facial>
+			<hair>1</hair>
+			<shirt>psingerguy2</shirt>
+			<pants>4</pants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1800</x>
+			<y>671</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+</npcs></file>
+
+<file path="/female/scene.xml"><scene>
+	<sceneType>default</sceneType>&gt;
+	<data>dialog.xml,npcs.xml</data>
+</scene></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1851</right>
+		<bottom>2986</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>-100</top>
+		<right>1890</right>
+		<bottom>2969</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<absoluteFilePaths>scenes/prison/shared/dialog.xml</absoluteFilePaths>
+	<assets></assets>
+	<layers>
+		<layer event="player_escaped" id="background">
+			<asset>background2.zip</asset>
+		</layer>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer event="player_escaped" id="bitmap_hits">
+			<asset>bitmap_hits2.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer event="player_escaped" id="interactive" hit="true">
+			<asset>interactive2.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>45</x>
+			<y>2969</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorMainStreet">
+	<scene>game.scenes.prison.adStreet1.AdStreet1</scene>
+		<x>1900</x>
+		<y>1620</y>
+		<direction>left</direction>
+		<label>
+			<text>GO LEFT</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>150</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+		<door id="doorLeft">
+			<scene>game.scenes.prison.mainStreet.MainStreet</scene>
+			<x>5100</x>
+			<y>1693</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.prison.hill.Hill</scene>
+						<x>20</x>
+						<y>2965</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	<door id="doorTower">
+		<scene>game.scenes.prison.tower.Tower</scene>
+		<x>630</x>
+		<y>2693</y>
+		<direction>right</direction>
+		<label>
+			<text>GO UP</text>
+			<type>exitUp</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="doorWarehouse">
+		<scene>game.scenes.prison.hill.Hill</scene>
+		<x>20</x>
+		<y>2965</y>
+		<direction>left</direction>
+		<label>
+			<text>ENTER</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

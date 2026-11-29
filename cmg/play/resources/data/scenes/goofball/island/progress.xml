@@ -1,0 +1,18 @@
+<progress>
+	<island>goofball</island>
+	<events>
+		<event>intro_seen</event>
+		<event>clue_found</event>
+		<event>start_dance</event>
+		<event>print_mayor</event>
+		<event>print_planner</event>
+		<event>print_bosko</event>
+		<event>print_bobby</event>
+		<event>won_danceoff</event>
+		<event>caught_mayor</event>
+		<event>blandified_bosko</event>
+		<event>detective_ran</event>
+		<event>blandified_detective</event>
+		<event>fate_sealed</event>
+	</events>
+</progress>

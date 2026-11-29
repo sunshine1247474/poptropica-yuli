@@ -1,0 +1,231 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+			<hit color="0xffcc00" id="ceiling">
+				<component type="ceiling"/>
+			</hit>
+
+			<hit color="0x0000ff" id="water">
+				<component type="water">
+					<splashColor1>0xFF339900</splashColor1>
+					<splashColor2>0x33ccff33</splashColor2>
+				</component>
+			</hit>
+
+			<hit color="0xA3A8E5" id="boat" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xA3853C" id="sand" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x33CCFF" id="bones" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x006699" id="sign" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x9933FF" id="hercsBoulder" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit id="baseGround" platform="true">
+				<component type="platform"/>
+			</hit>
+		</hits>
+	</file>
+
+<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement triggeredByEvent="rocks_blocking">I'm not strong enough but I bet Hercules could move it.</statement>
+				<statement triggeredByEvent="closer_to_the_beast">I need to be closer to the beast.</statement>
+			</character>
+			<!-- HERCULES -->
+			<character id="herc">
+				<statement id="open_path">A little pebble like this is no match for Herc's mighty muscles!</statement>
+				<statement id="go_ahead">Go on ahead. I'll be waiting out here.</statement>
+				<statement>Go on ahead. I'll be waiting out here.</statement>
+				<statement event="hasItem_hadesCrown" triggerEventArgs="use_mirror" triggerEvent="triggerEvent">Where to next?</statement>
+			</character>
+			<!-- CHARON -->
+			<character id="charon">
+				<statement triggerEventArgs="talked_with_charon" triggerEvent="completeEvent">I hope you've brought a lullaby to lull this beast to sleep.</statement>
+				<statement event="hasItem_medalMythology">Came back to visit the Underworld? I don't blame you.</statement>
+			</character>
+		</dialogs>
+	</file>
+
+<file path="/npcs.xml">
+		<npcs>
+			<npc event="hercules_mining" id="herc" questMarker="talked_with_hades,talked_with_hercCerberus">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0xE6BC7D</skinColor>
+					<hairColor>0x443828</hairColor>
+					<mouth>hercules</mouth>
+					<marks>hercules</marks>
+					<hair>hercules</hair>
+					<shirt>bare</shirt>
+					<pants>1</pants>
+					<overshirt>hercules</overshirt>
+					<overpants>hercules</overpants>
+					<eyeState>squint</eyeState>
+				</skin>
+				<position>
+					<x>2700</x>
+					<y>440</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<scale>.5</scale>
+				<direction>left</direction>
+			</npc>
+			<npc id="charon" questMarker="talked_with_servent,talked_with_charon">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0xffffff</skinColor>
+					<hairColor>0xcccccc</hairColor>
+					<eyes>eyes</eyes>
+					<mouth>prisoner4</mouth>
+					<marks>charon</marks>
+					<hair>charon</hair>
+					<shirt>charon</shirt>
+					<pants>charon</pants>
+					<item>charon</item>
+					<overpants>charon</overpants>
+					<eyeState>squint</eyeState>
+				</skin>
+				<position>
+					<x>756.3</x>
+					<y>1155</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+		</npcs>
+	</file>
+
+<file path="/sounds.xml">
+		<sounds>
+
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">hades_realm.mp3</asset>
+			</sound>
+
+			<sound type="ambient">
+				<asset loop="true">eerie_moaning.mp3</asset>
+			</sound>
+
+			<sound action="doorOpened" type="effects">
+				<asset id="doorThrone">door_hatch_01.mp3</asset>
+			</sound>
+
+			<sound type="effects">
+				<asset id="boulder" triggeredByEvent="move_boulder">heavy_rock_drag_01_loop.mp3</asset>
+				<asset exclusiveType="true" id="head1" triggeredByEvent="idle">myth_cerb_idle_01_loop.mp3</asset>
+				<asset exclusiveType="true" id="head1" triggeredByEvent="chomp1">dog_chomp_01.mp3</asset>
+				<asset exclusiveType="true" id="head2" triggeredByEvent="chomp2">dog_chomp_01.mp3</asset>
+				<asset exclusiveType="true" id="head3" triggeredByEvent="chomp3">dog_chomp_01.mp3</asset>
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="boat">ls_wood_on_water_01.mp3, ls_wood_on_water_02.mp3, ls_wood_on_water_03.mp3</asset>
+				<asset id="sand">ls_sand_01.mp3, ls_sand_02.mp3</asset>
+				<asset id="hercsBoulder">ls_sand_01.mp3, ls_sand_02.mp3</asset>
+				<asset id="bones">ls_wood_plank_decay_01.mp3, ls_wood_plank_decay_02.mp3</asset>
+				<asset id="sign">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+				<asset id="baseGround">ls_sand_01.mp3, ls_sand_02.mp3</asset>
+			</sound>
+			<sound action="step" type="effects">
+				<asset id="boat">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+				<asset id="sand">fs_sand_01.mp3, fs_sand_02.mp3, fs_sand_03.mp3, fs_sand_04.mp3</asset>
+				<asset id="hercsBoulder">fs_sand_01.mp3, fs_sand_02.mp3, fs_sand_03.mp3, fs_sand_04.mp3</asset>
+				<asset id="bones">fs_wood_plank_decay_01.mp3, fs_wood_plank_decay_02.mp3, fs_wood_plank_decay_03.mp3, fs_wood_plank_decay_04.mp3</asset>
+				<asset id="sign">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="baseGround">fs_sand_01.mp3, fs_sand_02.mp3, fs_sand_03.mp3, fs_sand_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+
+<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>-3162</top>
+				<right>3000</right>
+				<bottom>1190.05</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>0</left>
+				<top>-3162</top>
+				<right>3000</right>
+				<bottom>1158</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+			<assets>bundle.zip,background.zip</assets>
+			<absoluteFilePaths prependTypePath="true">scenes/myth/shared/sounds.xml, scenes/myth/shared/dialog.xml</absoluteFilePaths>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer>
+					<asset>foreground.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<defaultPosition>
+					<x>106.3</x>
+					<y>1158.45</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+
+<file path="/doors.xml">
+		<doors>
+			<door id="doorPit">
+				<scene>game.scenes.myth.grove.Grove</scene>
+				<x>2158</x>
+				<y>1671.3</y>
+				<label>
+					<text>Go Back</text>
+					<type>exitLeft</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+			<door id="doorThrone">
+				<scene>game.scenes.myth.hadesThrone.HadesThrone</scene>
+				<x>353</x>
+				<y>514</y>
+				<label>
+					<text>Enter</text>
+					<type>exit3D</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

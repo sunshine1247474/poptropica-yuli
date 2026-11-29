@@ -1,0 +1,215 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit id="climb1">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb2">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb3">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb4">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb5">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb6">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb7">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb8">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb9">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb10">
+		<component type="climb"/>
+	</hit>
+
+	<hit id="scorpionHit">
+		<component type="hazard">
+			<visible followProperties="x,y,rotation">scorpion</visible>
+			<knockBackVelocity>
+				<x>2500</x>
+				<y>600</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+
+	<hit color="0x6DBDB2" id="stone" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+<!-- PAN -->
+	<character id="pan">
+		<conversation>
+			<exchange>
+				<question>Who are you?</question>
+				<answer triggerEventArgs="talked_with_pan" triggerEvent="completeEvent">I was once known as Pan.</answer>
+			</exchange>
+			<exchange>
+				<question>Can you help me through the labyrinth?</question>
+				<answer>Remember this: There is more than one way to read the bones.</answer>
+			</exchange>
+		</conversation>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="pan" questMarker="talked_with_minotaur,talked_with_pan">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFFFFF</skinColor>
+			<hairColor>0xAAAAAA</hairColor>
+			<eyes></eyes>
+			<mouth>astroGuard1</mouth>
+			<marks>satyr</marks>
+			<hair>satyr</hair>
+			<shirt>bare</shirt>
+			<pants>satyr</pants>
+			<pack>satyr</pack>
+			<item>satyr</item>
+			<overshirt/>
+			<lineColor></lineColor>
+			<eyeState>squint</eyeState>
+			<lineWidth></lineWidth>
+		</skin>
+		<position>
+			<x>2706.35</x>
+			<y>530</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<scale>.5</scale>
+		<direction>left</direction>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">ancient_temple.mp3</asset>
+	</sound>
+		
+	<sound action="climb" type="effects">
+		<asset allowOverlap="false" id="climb1">ls_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb2">ls_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb3">ls_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb4">ls_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb5">ls_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb6">ls_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb7">ls_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb8">ls_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb9">ls_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb10">ls_chains_01.mp3</asset>
+	</sound>
+	
+	<sound action="climbDown" type="effects">
+		<asset allowOverlap="false" id="climb1">down_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb2">down_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb3">down_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb4">down_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb5">down_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb6">down_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb7">down_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb8">down_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb9">down_chains_01.mp3</asset>
+		<asset allowOverlap="false" id="climb10">down_chains_01.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="stone">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="stone">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>4059.75</right>
+		<bottom>2075.9</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>4059.75</right>
+		<bottom>2012</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/myth/shared/sounds.xml, scenes/myth/shared/dialog.xml, scenes/myth/shared/npcs.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>214</x>
+			<y>526</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorLabyrinthRoom">
+		<scene>game.scenes.myth.labyrinthRoom.LabyrinthRoom</scene>
+		<x>485</x>
+		<y>524</y>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="doorLabyrinthSnake">
+		<scene>game.scenes.myth.labyrinthRoom.LabyrinthRoom</scene>
+		<x>485</x>
+		<y>524</y>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

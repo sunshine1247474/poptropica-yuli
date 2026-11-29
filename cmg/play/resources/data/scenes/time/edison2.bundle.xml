@@ -1,0 +1,269 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x996600" id="table" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCC6666" id="light" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0x663399" id="edisonTable" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x999900" id="edisonLight" platform="true">
+		<component type="platform"/>
+	</hit>
+
+	<hit color="0x00FF00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="char1">
+		<conversation>
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I'm Thomas Edison. I'm an inventor.</answer>
+			</exchange>
+			<exchange>
+				<question>Is something wrong?</question>
+				<answer>My phonograph is gone! It's an important invention and I need it back!</answer>
+			</exchange>
+			<exchange>
+				<question>How can I help?</question>
+				<answer>Please let me know if you see my phonograph!</answer>
+			</exchange>
+		</conversation>
+		<conversation event="hasItem_phonograph">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I'm Thomas Edison. I'm an inventor.</answer>
+			</exchange>
+			<exchange>
+				<question>Is something wrong?</question>
+				<answer>My phonograph is gone! It's an important invention and I need it back!</answer>
+			</exchange>
+			<exchange>
+				<question style="haveitem">I have your phonograph!</question>
+				<answer link="worry">I was so worried!</answer>
+			</exchange>
+		</conversation>		
+		<statement id="worry" triggerEventArgs="phonograph, char1" triggerEvent="takeItem">Thank you for returning it.</statement>
+		
+		<conversation event="returned_phonograph">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I'm Thomas Edison. I'm an inventor.</answer>
+			</exchange>
+			<exchange>
+				<question>What is a phonograph, anyway?</question>
+				<answer>It's an invention of mine that records and plays sounds.</answer>
+			</exchange>
+			<exchange>
+				<question>Is there anything else you need?</question>
+				<answer>I'm all set. Thanks for returning my phonograph!</answer>
+			</exchange>
+		</conversation>
+    </character>
+    <character id="char2">
+    	<statement>If you're looking for Edison, he's up one level.</statement>
+    </character>
+    <character id="char3">
+    	<statement>Welcome! Please be careful as you view our current experiments.</statement>
+    </character>
+    <character id="char4">
+    	<statement>Excuse me. I've got a lot of work to do.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE88A</skinColor>
+			<hairColor>0x55402D</hairColor>
+			<mouth>14</mouth>
+			<hair>44</hair>
+			<shirt>edison</shirt>
+			<pants>edison</pants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>589</x>
+			<y>472</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char2">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0x333333</hairColor>
+			<mouth>leo</mouth>
+			<marks>mustache1</marks>
+			<facial>edworker4</facial>
+			<hair>44</hair>
+			<shirt>edworker2</shirt>
+			<pants>bartholdi</pants>
+			<overshirt>apron</overshirt>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>490</x>
+			<y>821</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char3">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0xC69709</hairColor>
+			<mouth>16</mouth>
+			<facial>edworker5</facial>
+			<hair>44</hair>
+			<shirt>edworker1</shirt>
+			<pants>bartholdi</pants>
+			<overshirt>apron</overshirt>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1490</x>
+			<y>821</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char4">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0x999999</hairColor>
+			<mouth>rat</mouth>
+			<facial>franklin</facial>
+			<hair>44</hair>
+			<shirt>edison</shirt>
+			<pants>van</pants>
+			<overshirt>apron</overshirt>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1563</x>
+			<y>472</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Edisons_Workshop.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset exclusiveType="true" loop="true" faded="true">bubbling.mp3</asset>
+	</sound>
+	
+	<sound action="doorOpened" type="effects">
+		<asset>door_light_close_01.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="table">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="light">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+		<asset id="edisonTable">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="edisonLight">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+		<asset id="floor">ls_wood_crate_01.mp3</asset>
+		<asset id="baseGround">ls_wood_crate_01.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="table">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="light">fs_general_metal_01.mp3, fs_general_metal_02.mp3, fs_general_metal_03.mp3, fs_general_metal_04.mp3</asset>
+		<asset id="edisonTable">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="edisonLight">fs_general_metal_01.mp3, fs_general_metal_02.mp3, fs_general_metal_03.mp3, fs_general_metal_04.mp3</asset>
+		<asset id="floor">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset id="baseGround">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2010</right>
+		<bottom>870</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>40</left>
+		<top>0</top>
+		<right>2003</right>
+		<bottom>821</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1926</x>
+			<y>740</y>
+		</defaultPosition>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.time.edison.Edison</scene>
+		<x>1280</x>
+		<y>1680</y>
+		<label>
+			<text>EXIT</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

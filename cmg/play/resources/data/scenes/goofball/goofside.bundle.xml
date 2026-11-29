@@ -1,0 +1,449 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+			<hit color="0xffff00" id="ceiling">
+				<component type="ceiling"/>
+			</hit>
+			<hit color="0x333333" id="floor" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xC2D6D6" id="stone" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x006633" id="grass" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x993300" id="gravel" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x993300" id="tower" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x66FF00" id="plastic" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x00FFF0" id="glass" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit id="bounce" color="0xff0000" platform="true">
+				<component type="bounce">
+					<velocity>
+						<x>0</x>
+						<y>-1600</y>
+					</velocity>
+				</component>
+			</hit>
+			<hit id="bucketHit1">
+				<component type="movingPlatform">
+					<visible>birdAnim</visible>
+					<velocity>100</velocity>
+					<teleportToStart>true</teleportToStart>
+					<points>
+						<point>
+							<x>-215</x>
+							<y>275</y>
+						</point>
+						<point>
+							<x>2523</x>
+							<y>275</y>
+						</point>
+					</points>
+				</component>
+			</hit>
+			<hit id="baseGround" platform="true">
+				<component type="platform"/>
+			</hit>
+		</hits>
+	</file>
+	<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement id="hint">Hmm... maybe I should collect more finger prints while I wait for the club to open.</statement>
+				<statement id="nice">Nice one, Bosko...</statement>
+				<statement id="sure">You sure are.</statement>
+				<statement id="no" lockInput="true" link="blandified_bosko" linkEntityId="bosko">Bosko nooooooo!</statement>
+				<statement lockInput="true" id="one">There's more than one Blandston? I really gotta get to Detective Gram now!</statement>
+				<statement id="gram">Really need to get to Detective Gram.</statement>
+				<statement triggeredByEvent="cant_use_leaf_blower">I don't think this is of any use here.</statement>
+			</character>
+			<character id="bosko">
+				<conversation>
+					<exchange>
+						<question lockInput="true">Bosko I presume? I'm going to need your thumb print for Gram's investigation.</question>
+						<answer lockInput="true" link="formality">Bosko bad guy? Yes?</answer>
+					</exchange>
+				</conversation>
+				<conversation id="formality">
+					<exchange>
+						<question lockInput="true">Not necessarily, It's just a formality.</question>
+						<answer lockInput="true" link="joke0">Okay. Try new joke first, yes?</answer>
+					</exchange>
+				</conversation>
+				<conversation id="joke0">
+					<exchange>
+						<question link="thumb" linkEntityId="bosko" lockInput="true">Deal.</question>
+					</exchange>
+					<exchange>
+						<question link="thumb" linkEntityId="bosko" lockInput="true">Please just give me the print.</question>
+					</exchange>
+				</conversation>
+				<statement id="thumb" link="givePrint">What thumb say... to you?</statement>
+				<conversation id="givePrint">
+					<exchange>
+						<question lockInput="true">What?</question>
+						<answer lockInput="true" triggerEvent="triggerEvent" triggerEventArgs="print_bosko,true">...Bosko make up on spot, sorry, here go.</answer>
+					</exchange>
+				</conversation>
+				<statement event="print_bosko" link="monster">Hallo</statement>
+				<conversation id="monster">
+					<exchange>
+						<question>Hi, are you a monster?</question>
+						<answer link="joke1">Bosko is proud monster, yes. You like joke?</answer>
+					</exchange>
+				</conversation>
+				<conversation id="joke1">
+					<exchange>
+						<question>I guess.</question>
+						<answer link="punch1">What did rock say to... other rock?</answer>
+					</exchange>
+				</conversation>
+				<statement id="punch1" triggerEventArgs="joke2" triggerEvent="triggerEvent" link="nice" linkEntityId="player">Nothing... they is rock, yes! Hah Hah Hah!</statement>
+				<statement event="joke2" link="hint">Knock, Knock...</statement>
+				<statement id="hint" link="whos_there">You say, who there.</statement>
+				<conversation id="whos_there">
+					<exchange>
+						<question>Who there?</question>
+						<answer link="punch2">It Bosko.</answer>
+					</exchange>
+				</conversation>
+				<conversation id="punch2">
+					<exchange>
+						<question>Bosko who?</question>
+						<answer triggerEventArgs="joke3" triggerEvent="triggerEvent" link="sure" linkEntityId="player">... it me... I Bosko, yes?</answer>
+					</exchange>
+				</conversation>
+				<statement event="joke3" link="sure">You ready... more joke?</statement>
+				<conversation id="sure">
+					<exchange>
+						<question>Sure.</question>
+						<answer link="punch3">What six say to, uhhh, seven?</answer>
+					</exchange>
+				</conversation>
+				<conversation id="punch3">
+					<exchange>
+						<question>What?</question>
+						<answer triggerEventArgs="joke4" triggerEvent="triggerEvent">We thirteen! Bosko good math, yes! Hah Hah Hah!</answer>
+					</exchange>
+				</conversation>
+				<statement event="joke4" link="yes">Joke, yes?</statement>
+				<conversation id="yes">
+					<exchange>
+						<question>Yes.</question>
+						<answer link="punch4">Your mom...</answer>
+					</exchange>
+				</conversation>
+				<conversation id="punch4">
+					<exchange>
+						<question>...yes?</question>
+						<answer triggerEventArgs="joke5" triggerEvent="triggerEvent">Is nice mom.</answer>
+					</exchange>
+				</conversation>
+				<statement event="joke5" link="tired">Bosko tired, no joke.</statement>
+				<conversation id="tired">
+					<exchange>
+						<question>There there, bud.</question>
+						<answer triggerEventArgs="joke6" triggerEvent="triggerEvent">Not! Hah Hah Hah!</answer>
+					</exchange>
+				</conversation>
+				<statement event="joke6" link="no">Bosko tired.</statement>
+				<conversation id="no">
+					<exchange>
+						<question>... No joke?</question>
+						<answer>Bosko mechanic, not machine!</answer>
+					</exchange>
+				</conversation>
+				<conversation event="blandified_bosko">
+					<exchange>
+						<question lockInput="true">Bosko, I'm so sorry.</question>
+						<answer lockInput="true" link="lifetime">Bosko is... doing really rather fine.</answer>
+					</exchange>
+				</conversation>
+				<statement lockInput="true" id="lifetime" link="chap">I haven't felt this loquacious in, well, a lifetime.</statement>
+				<statement lockInput="true" id="chap" link="friend">Worry not, chap, I wrote myself a note should such an occurrence ever come about.</statement>
+				<statement lockInput="true" id="friend" triggerEvent="giveItem" triggerEventArgs="leaf_blower" link="one" linkEntityId="player">It reads "Friend, Bosko give bestest thing you". Here you go!</statement>
+				<statement event="gotItem_leaf_blower">I do so hope you find a use for it.</statement>
+			</character>
+			<character id="bouncer">
+				<statement>Crazy club has crazy hours, come back when we're open.</statement>
+				<statement event="clue_found" link="hint" linkEntityId="player">Crazy club has crazy hours, come back when we're open.</statement>
+				<statement id="come_in">Come on in.</statement>
+				<statement id="not_crazy">You gotta be crazy enough to get inside. Come back when you look the part.</statement>
+			</character>
+		</dialogs>
+	</file>
+	<file path="/costumeCheck.xml">
+		<look>
+			<facial>goofball_pinata</facial>
+			<overshirt>goofball_pinata</overshirt>
+		</look>
+	</file>
+	<file path="/npcs.xml">
+		<npcs>
+			<npc id="mayor_follower" event="caught_mayor">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0x909090</skinColor>
+					<hairColor>0xfffbd7</hairColor>
+					<eyeState>squint</eyeState>
+					<mouth>sponsoredith</mouth>
+					<facial>goofball_mayor_head</facial>
+					<hair>goofball_mayor_bland</hair>
+					<pants>goofball_mayor_bland</pants>
+					<shirt>goofball_mayor_bland</shirt>
+					<overshirt>goofball_roped_mayor</overshirt>
+				</skin>
+				<position>
+					<x>1500</x>
+					<y>1000</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+			<npc id="mayor_follower" event="detective_ran">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0x909090</skinColor>
+					<hairColor>0xfffbd7</hairColor>
+					<eyeState>squint</eyeState>
+					<mouth>sponsoredith</mouth>
+					<facial>goofball_mayor_bland</facial>
+					<hair>goofball_mayor_bland</hair>
+					<pants>goofball_mayor_bland</pants>
+					<shirt>goofball_mayor_bland</shirt>
+					<overshirt>goofball_roped_mayor</overshirt>
+				</skin>
+				<position>
+					<x>1500</x>
+					<y>1000</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+			<npc id="blandston" event="caught_mayor">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0x909090</skinColor>
+					<hairColor>0xfffbd7</hairColor>
+					<eyeState>casual</eyeState>
+					<mouth>1</mouth>
+					<facial>goofball_blandston</facial>
+					<hair>goofball_blandston</hair>
+					<pants>goofball_blandston</pants>
+					<shirt>goofball_blandston</shirt>
+					<overshirt>goofball_blandston</overshirt>
+				</skin>
+				<position>
+					<x>650</x>
+					<y>1030</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+			<npc id="bosko" variant="movieclip">
+				<movieClip>scenes/goofball/goofside/bosco_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>left</direction>
+				<position>
+					<x>900</x> <!-- from left edge of ad unit -->
+					<y>1030</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="bosko" variant="movieclip" event="blandified_bosko">
+				<movieClip>scenes/goofball/mainStreet/boscoBland_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>900</x> <!-- from left edge of ad unit -->
+					<y>1030</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="bouncer" variant="movieclip">
+				<movieClip>scenes/goofball/goofside/bouncer_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>1450</x> <!-- from left edge of ad unit -->
+					<y>1030</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+		</npcs>
+	</file>
+	<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">washington_dc_lengthened.mp3</asset>
+			</sound>
+
+			<sound type="ambient">
+				<asset loop="true">sunny_clear_day_02_loop.mp3</asset>
+			</sound>
+			<sound action="doorOpened" type="effects">
+				<asset id="doorThrone">door_hatch_01.mp3</asset>
+			</sound>
+			
+			<sound action="climb" type="effects">
+				<asset allowOverlap="false" id="climb1">rope_strain_02.mp3</asset>
+				<asset allowOverlap="false" id="climb2">rope_strain_02.mp3</asset>
+			</sound>
+			
+			<sound type="effects">
+				<asset triggeredByEvent="frogBounce" baseVolume="0.5">ls_bounce_01.mp3</asset>
+				<asset triggeredByEvent="frogBounce2" baseVolume="0.5">ls_bounce_02.mp3</asset>
+				<asset triggeredByEvent="pinataFall">boss_shell_crack_02.mp3</asset>
+				<asset triggeredByEvent="pinataCrash">whack_02.mp3</asset>
+				<asset triggeredByEvent="bosko_woosh" baseVolume="0.7">gust_of_wind.mp3</asset>
+				<asset triggeredByEvent="bland_woosh" baseVolume="0.5">jump_scare.mp3</asset>
+				<asset triggeredByEvent="transition_woosh">sparkle_01.mp3</asset>
+				<asset triggeredByEvent="bland_ray">bland_ray_medium.mp3</asset>
+				<asset triggeredByEvent="swipe">whoosh_06.mp3</asset>
+				<asset triggeredByEvent="tink">ding.mp3</asset>
+				
+				<asset triggeredByEvent="lock">wood_impact_logs_01.mp3</asset>
+				<asset triggeredByEvent="lock2">big_pow_05.mp3</asset>
+				<asset triggeredByEvent="ropePull">rope_strain_01.mp3</asset>
+				<asset triggeredByEvent="ding">churchBell.mp3</asset>
+				<asset triggeredByEvent="ding2" baseVolume="0.5">churchBell.mp3</asset>
+				<asset triggeredByEvent="ding3" baseVolume="0.2">churchBell.mp3</asset>
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="mud">ls_mud_01.mp3, ls_mud_02.mp3</asset>
+				<asset id="baseGround">ls_concrete_2_01.mp3, ls_concrete_2_02.mp3</asset>
+				<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+				<asset id="stone">ls_concrete_2_01.mp3, ls_concrete_2_02.mp3</asset>
+				<asset id="muck">ls_squishy_muck_01.mp3, ls_squishy_muck_02.mp3</asset>
+				<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+				<asset id="concrete">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+				<asset id="gravel">ls_gravel_01.mp3, ls_gravel_02.mp3</asset>
+				<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+				<asset id="glass">ls_hard_plastic_01.mp3, ls_hard_plastic_02.mp3</asset>
+				<asset id="tower">ls_porcelain_01.mp3 ls_porcelain_02.mp3</asset>
+				<asset id="plastic">ls_hard_plastic_01.mp3, ls_hard_plastic_02.mp3</asset>
+
+			</sound>
+			
+			<sound action="step" type="effects">
+				<asset id="mud">fs_mud_01.mp3, fs_mud_02.mp3, fs_mud_03.mp3, fs_mud_04.mp3</asset>
+				<asset id="baseGround">fs_concrete_2_01.mp3, fs_concrete_2_02.mp3, fs_concrete_2_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="stone">fs_concrete_2_01.mp3, fs_concrete_2_02.mp3, fs_concrete_2_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="muck">fs_squishy_muck_01.mp3, fs_squishy_muck_02.mp3, fs_squishy_muck_03.mp3, fs_squishy_muck_04.mp3</asset>
+				<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+				<asset id="concrete">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="gravel">fs_gravel_01.mp3, fs_gravel_02.mp3, fs_gravel_03.mp3, fs_gravel_04.mp3</asset>
+				<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+				<asset id="glass">fs_glass_01.mp3, fs_glass_02.mp3, fs_glass_03.mp3, fs_glass_04.mp3</asset>
+				<asset id="tower">fs_porcelain_tap_01.mp3, fs_porcelain_tap_02.mp3, fs_porcelain_tap_03.mp3, fs_porcelain_tap_04.mp3</asset>
+				<asset id="plastic">fs_hard_plastic_01.mp3, fs_hard_plastic_04.mp3, fs_hard_plastic_03.mp3, fs_hard_plastic_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>25</left>
+				<top>25</top>
+				<right>2340</right>
+				<bottom>1080</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>0</left>
+				<top>0</top>
+				<right>2400</right>
+				<bottom>1040</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,vendor_cart.xml</data>
+			<assets>bundle.zip</assets>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<defaultPosition>
+					<x>100</x>
+					<y>1000</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+	<file path="/doors.xml">
+		<doors>
+			<door id="door_mainstreet">
+				<scene>game.scenes.goofball.adstreet2.Adstreet2</scene>
+				<x>1800</x>
+				<y>980</y>
+				<label>
+					<text>Go Left</text>
+					<type>exitLeft</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+				<connectingSceneDoors>
+					<door id="door2">
+						<scene>game.scenes.goofball.mainStreet.MainStreet</scene>
+						<x>3200</x>
+						<y>1290</y>
+						<direction>left</direction>
+					</door>
+					<door id="door1">
+						<scene>game.scenes.goofball.goofside.Goofside</scene>
+						<x>100</x>
+						<y>1010</y>
+						<direction>right</direction>
+					</door>
+				</connectingSceneDoors>
+			</door>
+			<door id="door_crazyclub">
+				<scene>game.scenes.goofball.crazyClub.CrazyClub</scene>
+				<x>100</x>
+				<y>1350</y>
+				<direction>right</direction>
+				<label>
+					<text>Enter</text>
+					<type>exit3D</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

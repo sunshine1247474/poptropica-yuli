@@ -1,0 +1,28 @@
+<island>
+	<name>Zomberry Island</name>
+	<eventsClass></eventsClass>
+	<gameVersion>AS3</gameVersion>
+	<island>zomberry2</island>
+	
+	<!-- All 'permanentEvents' will be stored to the server with the 'islandName_' prefix added. -->
+	<permanentEvents>
+		<event>started</event>
+		<event>intro_complete</event>
+		<event>shown_credits</event>
+	</permanentEvents>
+	
+	<firstScene>
+		<scene>game.scenes.zomberry2.level1.Level1</scene>
+		<x>300</x>
+		<y>1030</y>
+		<direction>right</direction>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</firstScene>
+</island>

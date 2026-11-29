@@ -1,0 +1,343 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+			<hit color="0xffff00" id="ceiling">
+				<component type="ceiling"/>
+			</hit>
+			<hit color="0x333333" id="floor" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit id="baseGround" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xD2D6D6" id="stone" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xFF2BE5" id="carpet" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x00FFF0" id="glass" platform="true">
+				<component type="platform"/>
+			</hit>
+		</hits>
+	</file>
+	<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement>What have I done! This is taking forever!</statement>
+				<statement triggeredByEvent="cant_use_leaf_blower">I don't think this is of any use here.</statement>
+				<statement linkEntityId="room3" id="rude">Rude!</statement>
+					<statement linkEntityId="room5" id="paper">Dang, I really wanted me some clips!</statement>
+			</character>
+			<character id="tv">
+				<statement link="city">Sightings of Dr. Blandston have increased exponentially in recent days.</statement>
+				<statement id="city" link="half">City Hall and several people in the area are Blandston's latest victims.</statement>
+				<statement id="half" link="gangs">Now, nearly half of Goofball island is bland, up 20 percent from last year.</statement>
+				<statement id="gangs" link="more">With so many incedents, some are reporting sightings of gangs of doctors in the streets.</statement>
+				<statement id="more" link="plan">Just who is Dr. Blandston?</statement>
+				<statement id="plan">And what is their plan for our fair island?</statement>
+			</character>
+			<character id="room1">
+				<conversation>
+					<exchange>
+						<question>Hello? I'm looking for Detective Gram.</question>
+						<answer>Her office is upstairs, room 7.</answer>
+					</exchange>
+				</conversation>
+			</character>
+			<character id="room2">
+				<conversation>
+					<exchange>
+						<question>Anybody home?</question>
+						<answer>Nope. Nobody here...</answer>
+					</exchange>
+				</conversation>
+			</character>
+			<character id="room3">
+			<statement linkEntityId="player" link="rude">Get out of here!</statement>
+			</character>
+			<character id="room4">
+			<conversation>
+					<exchange>
+						<question>Helloooo?</question>
+						<answer link="news">What on earth are you doing? Be quiet!</answer>
+					</exchange>
+				</conversation>
+				<statement id="news">Don't you know there are Blandstons afoot? It's all over the news!</statement>
+			</character>
+			<character id="room5">
+			<statement linkEntityId="player" link="paper">Pete's is closed. No paper clips for you.</statement>
+			</character>
+			<character id="room6">
+			<conversation>
+					<exchange>
+						<question>I'm looking for Gram?</question>
+						<answer>The uh...dancer? Dentist? Designer?</answer>
+					</exchange>
+				<exchange>
+						<question>The Detective?</question>
+						<answer>Whatever she is these days, she's next door.</answer>
+					</exchange>
+				</conversation>
+			</character>
+		</dialogs>
+	</file>
+	<file path="/npcs.xml">
+		<npcs>
+			<npc id="tv" variant="movieclip">
+				<movieClip>scenes/goofball/saneAssylum/tv_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<direction>left</direction>
+				<position>
+					<x>637</x> <!-- from left edge of ad unit -->
+					<y>1791</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="room1" variant="movieclip">
+				<movieClip>scenes/goofball/saneAssylum/invis_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<direction>left</direction>
+				<position>
+					<x>1827</x> <!-- from left edge of ad unit -->
+					<y>1835</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="room2" variant="movieclip">
+				<movieClip>scenes/goofball/saneAssylum/invis_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<direction>left</direction>
+				<position>
+					<x>1827</x> <!-- from left edge of ad unit -->
+					<y>1250</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="room3" variant="movieclip">
+				<movieClip>scenes/goofball/saneAssylum/invis_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<direction>left</direction>
+				<position>
+					<x>1004</x> <!-- from left edge of ad unit -->
+					<y>1250</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="room4" variant="movieclip">
+				<movieClip>scenes/goofball/saneAssylum/invis_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<direction>left</direction>
+				<position>
+					<x>1004</x> <!-- from left edge of ad unit -->
+					<y>823</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="room5" variant="movieclip">
+				<movieClip>scenes/goofball/saneAssylum/invis_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<direction>left</direction>
+				<position>
+					<x>1828</x> <!-- from left edge of ad unit -->
+					<y>823</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="room6" variant="movieclip">
+				<movieClip>scenes/goofball/saneAssylum/invis_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<direction>left</direction>
+				<position>
+					<x>1826</x> <!-- from left edge of ad unit -->
+					<y>399</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			
+			<npc id="mayor_follower" event="caught_mayor">
+				<skin>
+					<gender>male</gender>
+						<gender>male</gender>
+					<skinColor>0x909090</skinColor>
+					<hairColor>0xfffbd7</hairColor>
+					<eyeState>squint</eyeState>
+					<mouth>sponsoredith</mouth>
+					<facial>goofball_mayor_head</facial>
+					<hair>goofball_mayor_bland</hair>
+					<pants>goofball_mayor_bland</pants>
+					<shirt>goofball_mayor_bland</shirt>
+					<overshirt>goofball_roped_mayor</overshirt>
+					</skin>
+				<scale>.42</scale>
+				<position>
+					<x>923</x>
+					<y>985</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+				<npc id="mayor_follower" event="detective_ran">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0x909090</skinColor>
+					<hairColor>0xfffbd7</hairColor>
+					<eyeState>squint</eyeState>
+					<mouth>sponsoredith</mouth>
+					<facial>goofball_mayor_bland</facial>
+					<hair>goofball_mayor_bland</hair>
+					<pants>goofball_mayor_bland</pants>
+					<shirt>goofball_mayor_bland</shirt>
+					<overshirt>goofball_roped_mayor</overshirt>
+				</skin>
+				<position>
+					<x>1500</x>
+					<y>1000</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+		</npcs>
+	</file>
+	<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">investigation_timey.mp3</asset>
+			</sound>
+
+			<sound action="doorOpened" type="effects">
+				<asset id="doorThrone">door_hatch_01.mp3</asset>
+			</sound>
+			
+			<sound action="climb" type="effects">
+				<asset allowOverlap="false" id="climb1">rope_strain_02.mp3</asset>
+				<asset allowOverlap="false" id="climb2">rope_strain_02.mp3</asset>
+			</sound>
+			<!-- trying to figure out a way to assign audio to a specific entity -->
+			<sound action="start" type="effects">
+				<asset id="drain" loop="true" modifiers="effects,position">water_flow_01_loop.mp3</asset>
+			</sound>
+
+			<sound action="start" type="ambient">
+				<asset id="river" loop="true" modifiers="ambient,position" baseVolume="3.0">lapping_water_loop.mp3</asset>
+				<asset id="pigAnim" loop="true" modifiers="ambient,position" baseVolume="2.0">AMB_ConstructionWork.mp3</asset>
+			</sound>
+			
+			<sound type="effects">
+				<asset triggeredByEvent="elevator_closing">dreary_elevator_up.mp3</asset>
+				<asset triggeredByEvent="elevator_opening">dreary_elevator_open.mp3</asset>
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="mud">ls_mud_01.mp3, ls_mud_02.mp3</asset>
+				<asset id="baseGround">ls_mud_01.mp3, ls_mud_02.mp3</asset>
+				<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+				<asset id="stone">ls_concrete_2_01.mp3, ls_concrete_2_02.mp3</asset>
+				<asset id="muck">ls_squishy_muck_01.mp3, ls_squishy_muck_02.mp3</asset>
+				<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+				<asset id="concrete">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+				<asset id="gravel">ls_gravel_01.mp3, ls_gravel_02.mp3</asset>
+				<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+				<asset id="root">ls_hard_plastic_01.mp3, ls_hard_plastic_02.mp3</asset>
+				<asset id="tower">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+				<asset id="carpet">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+				<asset id="glass">ls_glass_01.mp3, ls_glass_02.mp3</asset>
+
+
+			</sound>
+			
+			<sound action="step" type="effects">
+				<asset id="mud">fs_mud_01.mp3, fs_mud_02.mp3, fs_mud_03.mp3, fs_mud_04.mp3</asset>
+				<asset id="baseGround">fs_mud_01.mp3, fs_mud_02.mp3, fs_mud_03.mp3, fs_mud_04.mp3</asset>
+				<asset id="stone">fs_concrete_2_01.mp3, fs_concrete_2_02.mp3, fs_concrete_2_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="muck">fs_squishy_muck_01.mp3, fs_squishy_muck_02.mp3, fs_squishy_muck_03.mp3, fs_squishy_muck_04.mp3</asset>
+				<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+				<asset id="concrete">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="gravel">fs_gravel_01.mp3, fs_gravel_02.mp3, fs_gravel_03.mp3, fs_gravel_04.mp3</asset>
+				<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+				<asset id="root">fs_hard_plastic_01.mp3, fs_hard_plastic_02.mp3, fs_hard_plastic_03.mp3, fs_hard_plastic_04.mp3</asset>
+				<asset id="tower">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+				<asset id="carpet">fs_carpet_01.mp3, fs_carpet_02.mp3, fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+				<asset id="glass">fs_glass_01.mp3, fs_glass_02.mp3, fs_glass_03.mp3, fs_glass_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>2014</right>
+				<bottom>1906</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>27</left>
+				<top>0</top>
+				<right>1960</right>
+				<bottom>1906</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,vendor_cart.xml</data>
+			<assets>bundle.zip</assets>
+			<layers>
+				<layer extraAnimLayer="true" hit="true">
+					<asset>interactive2.zip</asset>
+				</layer>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer hit="true" extraAnimLayer="true">
+					<asset>interactive3.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<scale>.42</scale>
+				<defaultPosition>
+					<x>1000</x>
+					<y>1800</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+	<file path="/doors.xml">
+		<doors>
+			<door id="door_dullsville">
+				<scene>game.scenes.goofball.dullsville.Dullsville</scene>
+				<x>450</x>
+				<y>970</y>
+				<label>
+					<text>Exit</text>
+					<type>exit3D</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+			<door id="door_office">
+				<scene>game.scenes.goofball.detectiveOffice.DetectiveOffice</scene>
+				<x>557</x>
+				<y>512</y>
+				<label>
+					<text>Enter</text>
+					<type>exit3D</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

@@ -1,0 +1,25 @@
+<merged>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset baseVolume="0.5" loop="true">Pelican_Rock.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset baseVolume="0.3" loop="true">beach_waves_loop.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>cutscene</sceneType>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>960</right>
+		<bottom>640</bottom>
+	</bounds>
+	<data>sounds.xml</data>
+	<assets>escape.zip</assets>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+</merged>

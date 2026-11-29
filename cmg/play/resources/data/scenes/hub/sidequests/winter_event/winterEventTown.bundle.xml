@@ -1,0 +1,509 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xAEBBE8" id="snow" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xC47B39" id="cobble" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xC4A67D" id="stone" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x09C479" id="shingles" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x660000" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xA768A8" id="ice" platform="true">
+		<component type="platform">
+			<friction>
+				<x>1.1</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+	<hit color="0xFF0000" id="bounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-650</y>
+			</velocity>
+		</component>
+	</hit>
+</hits></file>
+	
+<file path="/dialog.xml"><dialogs>
+	<character id="npc">
+		<conversation>
+			<exchange>
+				<question>That's quite the get-up.</question>
+				<answer>It's my traditional Grapple-Pap outfit! Where's yours?</answer>
+			</exchange>
+			<exchange>
+				<question>Uh, must have misplaced it. I'm looking for Clareta.</question>
+				<answer>Hmm don't know her, but somebody in town must! Happy Grapple-Pap to you!</answer>
+			</exchange>
+		</conversation>
+		<statement event="returned_town">I guess Grapple-Pap gifted us a sweet old lady!</statement>
+	</character>
+	
+	<character id="npc2">
+		<conversation>
+			<exchange>
+				<question>I'm looking for Clareta, know her?</question>
+				<answer>Hasn't been around here in years. Some say Grapple-Pap got her.</answer>
+			</exchange>
+			<exchange>
+				<question>What in the world does that mean?</question>
+				<answer link="getya">You know what they say, If you don't spread cheer to all who are near</answer>
+			</exchange>
+		</conversation>
+		<statement id="getya" link="holiday">Grapple-Pap will get you for one whole year!</statement>
+		<conversation id="holiday">
+			<exchange>
+				<question>Grapple-Pap is a person and a holiday?</question>
+				<answer>Yeah it's named after him! Isn't he great!</answer>
+			</exchange>
+		</conversation>
+		<statement event="returned_town">I guess you can spread too much cheer, judging by this thing.</statement>
+	</character>
+	
+	<character id="npc3">
+		<conversation>
+			<exchange>
+				<question>I need to deliver this gift to Clareta, seen her?</question>
+				<answer>She used to come by The Salty Nugget each year. Grapple-Pap got her for sure.</answer>
+			</exchange>
+			<exchange>
+				<question>Why do you say that?</question>
+				<answer link="nice">Ain't nobody meaner in town, other than me.</answer>
+			</exchange>
+		</conversation>
+		<statement id="nice">And I'm nice talk'n to you. Grap will probably gift me a wet sock this year.</statement>
+		<statement event="returned_town">I'll stick to the nuggets. I think my stomach's gunna spread cheer all over the place.</statement>
+	</character>
+	
+	<character id="npc4">
+		<conversation>
+			<exchange>
+				<question>Do you know Clareta?</question>
+				<answer link="lives">She doesn't come here anymore. Used to love my Grapple-Pops.</answer>
+			</exchange>
+		</conversation>
+		<statement id="lives" link="maybe">She lives out beyond Cold-Cliff Pass.</statement>
+		<statement id="maybe">She's gotten real mean over the years but maybe you'll lift her spirits.</statement>
+		<statement event="returned_town" link="stick">Glad to have her back. Never seen her quite like this.</statement>
+		<statement id="stick">Think I'll stick to selling the Pops rather than eating them.</statement>
+	</character>
+	
+	<character id="Clareta">
+		<conversation>
+			<exchange>
+				<question triggerEvent="triggerEvent" triggerEventArgs="given_gift">Your brother asked me to give this to you.</question>
+				<answer triggerEvent="giveItem" triggerEventArgs="3738">Oh thank you! Take this as a sign of thanks and help me spread holiday cheer.</answer>
+			</exchange>
+		</conversation>
+		<statement event="hasItem_3738">Thanks for reminding me what Grapple-Pap is all about.</statement>
+		<!-- was ruled we will not be adding a mini game
+		<statement event="hasItem_3738" triggerEvent="triggerEvent" triggerEventArgs="check" link="check">Thanks for reminding me what Grapple-Pap is all about. Want to play a game?</statement>
+		<conversation event="check">
+			<exchange>
+				<question>Your on!</question>
+				<answer triggerEvent="triggerEvent" triggerEventArgs="game.scenes.hub.arcadeGame.ArcadeGame">Confident are we? I'll show you the meaning of fun!</answer>
+			</exchange>
+			<exchange>
+				<question>Not now.</question>
+				<answer>That's too bad. I was all excited to play games again!</answer>
+			</exchange>
+		</conversation>
+		-->
+	</character>
+</dialogs></file>
+	
+<file path="/npcs.xml"><npcs>
+	<npc id="npc">
+		<skin>
+		  <gender>male</gender>
+		  <skinColor>0xDB9261</skinColor>
+		  <hairColor>0xFCE4B3</hairColor>
+		  <eyes>eyes</eyes>
+		  <mouth>youngsherpa</mouth>
+			<marks>empty</marks>
+		  <hair>ev_villager2</hair>
+		  <shirt>ev_villager2</shirt>
+		  <pants>1</pants>
+		  <eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>809</x>
+			<y>1789</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	
+	<npc event="returned_town" id="npc">
+		<skin>
+		  <gender>male</gender>
+		  <skinColor>0xDB9261</skinColor>
+		  <hairColor>0xFCE4B3</hairColor>
+		  <eyes>eyes</eyes>
+		  <mouth>youngsherpa</mouth>
+			<marks>empty</marks>
+		  <hair>ev_villager2</hair>
+		  <shirt>ev_villager2</shirt>
+		  <pants>1</pants>
+			<item>ev_egg_npc</item>
+		  <eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>809</x>
+			<y>1789</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+
+	<npc id="npc2">
+		<skin>
+		  <gender>female</gender>
+		  <skinColor>0x744A2F</skinColor>
+		  <hairColor>0x0</hairColor>
+		  <eyes>eyes</eyes>
+		  <mouth>p_wafflegirl</mouth>
+			<marks>empty</marks>
+			<facial>ev_villager1</facial>
+			<hair>ev_villager1</hair>
+		  <shirt>ev_villager1</shirt>
+		  <pants>1</pants>
+		  <eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1266</x>
+			<y>1735</y>
+		</position>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	
+	<npc event="returned_town" id="npc2">
+		<skin>
+		  <gender>female</gender>
+		  <skinColor>0x744A2F</skinColor>
+		  <hairColor>0x0</hairColor>
+		  <eyes>eyes</eyes>
+		  <mouth>farmerboy</mouth>
+			<marks>empty</marks>
+			<facial>ev_villager1</facial>
+			<hair>ev_villager1</hair>
+		  <shirt>ev_villager1</shirt>
+		  <pants>1</pants>
+			<item>ev_egg_npc</item>
+		  <eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1266</x>
+			<y>1735</y>
+		</position>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	
+	<npc id="npc3">
+		<animations random="true" loop="true">
+			<animation>game.data.animation.entity.character.TootsiePop</animation>
+			<animation duration="20">game.data.animation.entity.character.Stand</animation>
+		</animations>
+		<skin>
+		  <gender>female</gender>
+		  <skinColor>0xF7B88D</skinColor>
+		  <hairColor>0xFCE4B3</hairColor>
+		  <eyes>eyes</eyes>
+		  <mouth>mtrich03</mouth>
+			<marks>empty</marks>
+		  <hair>ev_villager3</hair>
+		  <shirt>ev_villager3</shirt>
+		  <pants>1</pants>
+			<item>ev_nugget</item>
+		  <eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>2454</x>
+			<y>1171</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	
+	<npc event="returned_town" id="npc3">
+		<animations random="true" loop="true">
+			<animation>game.data.animation.entity.character.TootsiePop</animation>
+			<animation duration="20">game.data.animation.entity.character.Stand</animation>
+		</animations>
+		<skin>
+		  <gender>female</gender>
+		  <skinColor>0xF7B88D</skinColor>
+		  <hairColor>0xFCE4B3</hairColor>
+		  <eyes>eyes</eyes>
+		  <mouth>wwgambler</mouth>
+			<facial>ev_egg_eyes</facial>
+			<marks>ev_egg_face</marks>
+		  <hair>ev_villager3</hair>
+		  <shirt>ev_villager3</shirt>
+		  <pants>1</pants>
+			<item>ev_egg_npc</item>
+		  <eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>2454</x>
+			<y>1171</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	
+	<npc id="npc4">
+		<animations random="true" loop="true">
+			<animation>game.data.animation.entity.character.BabyIdle</animation>
+		</animations>
+		<skin>
+		  <gender>male</gender>
+		  <skinColor>0xF9BE8F</skinColor>
+		  <hairColor>0xFCE4B3</hairColor>
+		  <eyes>eyes</eyes>
+		  <mouth>16</mouth>
+			<facial>ev_bartender</facial>
+			<marks>empty</marks>
+		  <hair>ev_bartender</hair>
+		  <shirt>ev_bartender</shirt>
+		  <pants>wwconductor</pants>
+		  <eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>2671</x>
+			<y>1130</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	
+	<npc event="returned_town" id="npc4">
+		<animations random="true" loop="true">
+			<animation>game.data.animation.entity.character.BabyIdle</animation>
+		</animations>
+		<skin>
+		  <gender>male</gender>
+		  <skinColor>0xF9BE8F</skinColor>
+		  <hairColor>0xFCE4B3</hairColor>
+		  <eyes>eyes</eyes>
+		  <mouth>ppromking1</mouth>
+			<facial>ev_bartender</facial>
+			<marks>empty</marks>
+		  <hair>ev_bartender</hair>
+		  <shirt>ev_bartender</shirt>
+		  <pants>wwconductor</pants>
+			<item>ev_egg_npc</item>
+		  <eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>2671</x>
+			<y>1130</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	
+	<npc event="returned_town" id="Clareta">
+		<animations loop="true">
+			<animation>game.data.animation.entity.character.Disco</animation>
+			<animation duration="20">game.data.animation.entity.character.KeyboardTyping</animation>
+		</animations>
+		<skin>
+		  <gender>female</gender>
+		  <skinColor>0xEEDFD4</skinColor>
+		  <hairColor>0xFCE4B3</hairColor>
+		  <eyes>eyes</eyes>
+		  <mouth>limited_spot</mouth>
+			<marks>empty</marks>
+			<facial>ev_hag</facial>
+		  <hair>ev_hag</hair>
+		  <shirt>ev_hag</shirt>
+		  <pants>1</pants>
+			<item>ev_egg</item>
+		  <eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>2878</x>
+			<y>1174</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	<npc event="given_gift" id="Clareta">
+		<animations loop="true">
+			<animation>game.data.animation.entity.character.KeyboardTyping</animation>
+		</animations>
+		<skin>
+		  <gender>female</gender>
+		  <skinColor>0xEEDFD4</skinColor>
+		  <hairColor>0xFCE4B3</hairColor>
+		  <eyes>eyes</eyes>
+		  <mouth>limited_spot</mouth>
+			<marks>empty</marks>
+			<facial>ev_hag</facial>
+		  <hair>ev_hag</hair>
+		  <shirt>ev_hag</shirt>
+		  <pants>1</pants>
+			<item>ev_horse</item>
+		  <eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>2878</x>
+			<y>1174</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">GrandUniversityB.mp3</asset>
+	</sound>
+	<sound action="climb" type="effects">
+		<asset allowOverlap="false" id="climb1">rope_strain_02.mp3</asset>
+		<asset allowOverlap="false" id="climb2">rope_strain_02.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="stone">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="cobble">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="bounce">ls_spring_02.mp3, ls_spring_03.mp3</asset>
+		<asset id="snow">ls_crisp_snow_01.mp3, ls_crisp_snow_02.mp3</asset>
+		<asset id="ice">ls_ice_01.mp3, ls_ice_02.mp3</asset>
+		<asset id="shingles">ls_linoleum_01.mp3, ls_linoleum_02.mp3</asset>
+		<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="stone">fs_concrete_01.mp3, fs_concrete_02.mp3</asset>
+		<asset id="cobble">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="snow">fs_crisp_snow_01.mp3, fs_crisp_snow_02.mp3, fs_crisp_snow_03.mp3, fs_crisp_snow_04.mp3</asset>
+		<asset id="ice">fs_ice_01.mp3, fs_ice_02.mp3, fs_ice_03.mp3, fs_ice_04.mp3</asset>
+		<asset id="shingles">fs_linoleum_01.mp3, fs_linoleum_02.mp3, fs_linoleum_03.mp3, fs_linoleum_04.mp3</asset>
+		<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>4000</right>
+		<bottom>1890</bottom>
+	</cameraLimits>
+	<bounds>
+		<left>75</left>
+		<top>0</top>
+		<right>4000</right>
+		<bottom>1890</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>532</x>
+			<y>1823</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorPass">
+		<scene>game.scenes.hub.winterEventAdGround.WinterEventAdGround</scene>
+		<x>200</x>
+		<y>1015</y>
+		<direction>right</direction>
+		<label>
+			<text>Go Right</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="exitToMap">
+		<scene>game.scenes.map.map.Map</scene>
+		<x>0</x>
+		<y>0</y>
+		<label>
+			<text>TRAVEL</text>
+			<type>exitUp</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

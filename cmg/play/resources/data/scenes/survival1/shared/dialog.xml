@@ -1,0 +1,24 @@
+<dialogs>
+	<character id="player">
+		<statement event="used_kindling">This kindling is too wet to use!</statement>
+		<statement event="freezing">I need to move around more or else I'll freeze!</statement>
+		
+		<statement id="not_here">I can't build a fire here...</statement>
+		<statement id="its_cold">Brrrrr, it's cold. I'd better keep moving.</statement>
+		<statement id="rough_landing">That was a rough landing!</statement>
+		<statement id="squirrel_runs_up">Where's he going?</statement>
+		<statement id="too_heavy">I'll never be able to move this without help!</statement>	
+		<statement id="not_from_here">I'd better stand on the other side so I don't crush myself!</statement>
+		<statement id="cant_grip_it">I just can't get a grip on it.</statement>
+		<statement id="dont_wrip_it">I don't want to rip it.</statement>
+		<statement id="cant_reach_it">I don't think I can reach it from here.</statement>
+		<statement id="got_striker">I already found the striker that fell.</statement>
+		
+		<statement triggeredByEvent="fire_too_windy">It's too windy to build a fire here.</statement>
+		<statement triggeredByEvent="fire_too_wet">The fire's too wet to stay lit.</statement>
+		<statement triggeredByEvent="fire_died">The fire went out.</statement>
+		<statement triggeredByEvent="fire_built_wrong">I don't think I built it the right way.</statement>
+		<statement triggeredByEvent="fire_cold_hands">My hand's too cold to clear the snow!</statement>
+		<statement triggeredByEvent="fire_completed">Ahhh! That feels nice!</statement>
+	</character>
+</dialogs>

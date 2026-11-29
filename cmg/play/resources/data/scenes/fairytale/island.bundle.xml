@@ -1,0 +1,75 @@
+<merged>
+
+<file path="/progress.xml"><progress>
+	<island>fairytale</island>
+  	<events>
+  		<event>started</event>
+			<event>start_redridinghood</event>
+			<event>entered_cabin</event>
+			<event>start_snowwhite</event>
+			<event>talked_to_king</event>
+			<event>start_cinderella</event>
+			<event>start_rumpelstiltskin</event>
+			<event>find_true_love</event>
+			<event>complete_redridinghood</event>
+			<event>complete_snowwhite</event>
+			<event>complete_cinderella</event>
+			<event>complete_rumpelstiltskin</event>
+  	</events>
+</progress></file>
+
+<file path="/island.xml"><island>
+	<name>Fairytale Island</name>
+	<eventsClass>game.scenes.fairytale.FairytaleEvents</eventsClass>
+	<gameVersion>AS3</gameVersion>
+	<island>fairytale</island>
+
+	<!-- All 'permanentEvents' will be stored to the server with the 'islandName_' prefix added. -->
+	<permanentEvents>
+		<event>start_redridinghood</event>
+		<event>entered_cabin</event>
+		<event>gate_opened</event>
+		<event>talked_to_pig</event>
+		<event>talked_to_king</event>
+		<event>find_true_love</event>
+		<event>start_snowwhite</event>
+		<event>start_cinderella</event>
+		<event>start_rumpelstiltskin</event>
+		<event>complete_redridinghood</event>
+		<event>complete_snowwhite</event>
+		<event>complete_cinderella</event>
+		<event>complete_rumpelstiltskin</event>
+		<event>saved_king</event>
+	</permanentEvents>
+	<!-- All island items will be converted from their string format into the ints specified here before being stored in the database. -->
+	<itemIdMap>
+		<item id="medal_fairytale">1061</item>
+	</itemIdMap>
+	<firstScene>
+		<scene>game.scenes.fairytale.mainStreet.MainStreet</scene>
+		<x>1250</x>
+		<y>910</y>
+		<direction>left</direction>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</firstScene>
+	<!-- Invalidating island for 1.10 -->
+	<medallion>medal_fairytale</medallion>
+</island></file>
+
+<file path="/eventGroups.xml"><groups>	
+	<group event="pre_call_to_action" triggerAndSave="true">
+		<and>
+			<event type="call_to_action" not="true"/>
+		</and>
+	</group>
+	
+</groups></file>
+
+</merged>

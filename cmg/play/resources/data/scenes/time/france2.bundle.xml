@@ -1,0 +1,220 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	
+	<hit color="0xCC9900" id="sign" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x660000" id="barrel" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCC0099" id="statueTops" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00CCFF" id="molding" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00FF00" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="char1">
+		<conversation>
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am Frederic Auguste Bartholdi, sculptor of the statue.</answer>
+			</exchange>
+			<exchange>
+				<question>What is wrong?</question>
+				<answer>My original study model is gone! I must have it back!</answer>
+			</exchange>
+			<exchange>
+				<question>How can I help?</question>
+				<answer>Please! You must find and return my sculpture!</answer>
+			</exchange>
+		</conversation>
+		<conversation event="hasItem_statuette">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am Frederic Auguste Bartholdi, sculptor of the statue.</answer>
+			</exchange>
+			<exchange>
+				<question>What is wrong?</question>
+				<answer>My original study model is gone! I must have it back!</answer>
+			</exchange>
+			<exchange>
+				<question style="haveitem">I have your study model!</question>
+				<answer triggerEventArgs="statuette, char1" triggerEvent="takeItem">My study model! Thank you for returning it!</answer>
+			</exchange>
+		</conversation>
+		<conversation event="returned_statuette">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am Frederic Auguste Bartholdi, sculptor of the statue.</answer>
+			</exchange>
+			<exchange>
+				<question>Tell me about the study model.</question>
+				<answer>It's the original sculpture I made as a reference for the statue.</answer>
+			</exchange>
+			<exchange>
+				<question>Is there anything else you need?</question>
+				<answer>Thank you for returning the model. You've saved this project!</answer>
+			</exchange>
+		</conversation>
+    </character>
+    <character id="char2">
+    	<statement>Bartholdi is distraught. His study model is missing.</statement>
+    	<statement event="returned_statuette">Break's over. Time to get back to work.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE88A</skinColor>
+			<hairColor>0x55402D</hairColor>
+			<mouth>rat</mouth>
+			<marks>beardshort4</marks>
+			<hair>bartholdi</hair>
+			<shirt>bartholdi</shirt>
+			<pants>bartholdi</pants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1670</x>
+			<y>980</y>
+		</position>
+		<direction>left</direction>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<animations random="true" loop="true">
+			<animation duration="100">game.data.animation.entity.character.Grief</animation>
+			<animation duration="100">game.data.animation.entity.character.Stand</animation>
+		</animations>
+	</npc>
+	<npc id="char2">
+		<animations>
+			<animation>game.data.animation.entity.character.Sit</animation>
+		</animations>
+		<faceSpeaker>false</faceSpeaker>
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0xA76A10</hairColor>
+			<mouth>rat</mouth>
+			<marks>mustache1</marks>
+			<hair>44</hair>
+			<shirt>edison</shirt>
+			<pants>van</pants>
+			<item>mallet</item>
+			<overshirt>apron</overshirt>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>562</x>
+			<y>980</y>
+		</position>
+		<direction>right</direction>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Statue_of_Liberty.mp3</asset>
+	</sound>
+	
+	<sound action="doorOpened" type="effects">
+		<asset>door_heavy_open_creak_01.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="wood">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="barrel">ls_wood_crate_01.mp3</asset>
+		<asset id="sign">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="crate">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="statueTops">ls_linoleum_01.mp3, ls_linoleum_02.mp3</asset>
+		<asset id="molding">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="wood">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="barrel">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="sign">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="crate">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset id="statueTops">fs_linoleum_01.mp3, fs_linoleum_02.mp3, fs_linoleum_03.mp3, fs_linoleum_04.mp3</asset>
+		<asset id="molding">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2023</right>
+		<bottom>1040</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>2023</right>
+		<bottom>980</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1016</x>
+			<y>915</y>
+		</defaultPosition>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.time.france.France</scene>
+		<x>611</x>
+		<y>2240</y>
+		<label>
+			<text>EXIT</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

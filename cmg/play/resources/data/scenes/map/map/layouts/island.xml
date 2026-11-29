@@ -1,0 +1,37 @@
+<layout>
+	<assets>
+		<asset>
+			<folder>island</folder>
+			<name>logo.zip</name>
+			<components>
+				<component class="engine.components.Id">
+					<constructor>
+						<id>logo</id>
+					</constructor>
+				</component>
+			</components>
+		</asset>
+		<asset>
+			<folder>page</folder>
+			<name>slides.zip</name>
+			<components>
+				<component class="engine.components.Id">
+					<constructor>
+						<id>slides</id>
+					</constructor>
+				</component>
+			</components>
+		</asset>
+		<asset>
+			<folder>island</folder>
+			<name>medallion.zip</name>
+			<components>
+				<component class="engine.components.Id">
+					<constructor>
+						<id>medallion</id>
+					</constructor>
+				</component>
+			</components>
+		</asset>
+	</assets>
+</layout>

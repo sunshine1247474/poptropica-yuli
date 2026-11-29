@@ -1,0 +1,175 @@
+<merged>
+
+<file path="/progress.xml"><progress>
+	<island>time</island>
+	<events>
+		<event>started</event>
+		<event>gotItem_timeDevice</event>
+		<event>gotItem_sunstone</event>
+		<event>gotItem_gunpowder</event>
+		<event>gotItem_goggles</event>
+		<event>gotItem_phonograph</event>
+		<event>gotItem_declaration</event>
+		<event>gotItem_statuette</event>
+		<event>gotItem_goldenVase</event>
+		<event>gotItem_saltRocks</event>
+		<event>gotItem_silverMedal</event>
+		<event>gotItem_stoneBowl</event>
+		<event>gotItem_notebook</event>
+		<event>gotItem_medalTime</event>
+	</events>
+</progress></file>
+
+<file path="/island.xml"><island>
+	<name>Time Tangled Island</name>
+	<eventsClass>game.scenes.time.TimeEvents</eventsClass>
+	<gameVersion>AS3</gameVersion>
+	<island>time</island>
+	
+	<!-- All 'permanentEvents' will be stored to the server with the 'islandName_' prefix added. -->
+	<permanentEvents>
+		<event>started</event>
+		<event>enter_lab</event>
+		<event>victory</event>
+		<event>time_repaired</event>
+		<event>cave_open</event>
+	</permanentEvents>
+	
+	<!-- All island items will be converted from their string format into the ints specified here before being stored in the database. -->
+	<itemIdMap>
+	  	<item id="printout">35</item>
+	  	<item id="timeDevice">33</item>
+	  	<item id="sunstone">25</item>
+	  	<item id="warriorMask">29</item>
+	  	<item id="ability_glider">34</item>
+	  	<item id="vikingSuit">36</item>
+	  	<item id="amulet">32</item>
+	  	<item id="goggles">30</item>
+	  	<item id="gunpowder">24</item>
+	  	<item id="phonograph">22</item>
+		<item id="declaration">31</item>
+	  	<item id="statuette">26</item>
+	  	<item id="goldenVase">23</item>
+	  	<item id="saltRocks">21</item>
+	  	<item id="silverMedal">28</item>
+	  	<item id="stoneBowl">27</item>
+	  	<item id="notebook">20</item>
+	  	<item id="medalTime">1003</item>
+	</itemIdMap>
+	
+	<firstScene>
+  		<scene>game.scenes.time.mainStreet.MainStreet</scene>
+		<x>972</x>
+		<y>1933</y>
+		<direction>right</direction>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</firstScene>
+    <!-- Invalidating island for 1.10 -->
+    
+    <playerMap></playerMap>
+	<medallion>medalTime</medallion>
+</island></file>
+
+<file path="/eventGroups.xml"><groups>
+	<group event="warrior_mask_no_goggles" triggerAndSave="true">
+		<and>
+			<event type="warriorMaskOn"/>
+			<event type="gotItem_goggles" not="true"/>
+		</and>
+	</group>
+	<group event="not_entered_lab" triggerAndSave="true">
+		<and>
+			<event type="enter_lab" not="true"/>
+		</and>
+	</group>
+	<group event="returned_sunstone" triggerAndSave="true">
+		<and>
+			<event type="hasItem_sunstone" not="true"/>
+			<event type="gotItem_sunstone"/>
+		</and>
+	</group>
+	<group event="returned_amulet" triggerAndSave="true">
+		<and>
+			<event type="hasItem_amulet" not="true"/>
+			<event type="gotItem_amulet"/>
+		</and>
+	</group>
+	<group event="returned_goggles" triggerAndSave="true">
+		<and>
+			<event type="hasItem_goggles" not="true"/>
+			<event type="gotItem_goggles"/>
+		</and>
+	</group>
+	<group event="returned_phonograph" triggerAndSave="true">
+		<and>
+			<event type="hasItem_phonograph" not="true"/>
+			<event type="gotItem_phonograph"/>
+		</and>
+	</group>
+	<group event="returned_declaration" triggerAndSave="true">
+		<and>
+			<event type="hasItem_declaration" not="true"/>
+			<event type="gotItem_declaration"/>
+		</and>
+	</group>
+	<group event="returned_statuette" triggerAndSave="true">
+		<and>
+			<event type="hasItem_statuette" not="true"/>
+			<event type="gotItem_statuette"/>
+		</and>
+	</group>
+	<group event="returned_goldenVase" triggerAndSave="true">
+		<and>
+			<event type="hasItem_goldenVase" not="true"/>
+			<event type="gotItem_goldenVase"/>
+		</and>
+	</group>
+	<group event="returned_saltRocks" triggerAndSave="true">
+		<and>
+			<event type="hasItem_saltRocks" not="true"/>
+			<event type="gotItem_saltRocks"/>
+		</and>
+	</group>
+	<group event="returned_silverMedal" triggerAndSave="true">
+		<and>
+			<event type="hasItem_silverMedal" not="true"/>
+			<event type="gotItem_silverMedal"/>
+		</and>
+	</group>
+	<group event="returned_stoneBowl" triggerAndSave="true">
+		<and>
+			<event type="hasItem_stoneBowl" not="true"/>
+			<event type="gotItem_stoneBowl"/>
+		</and>
+	</group>
+	<group event="returned_notebook" triggerAndSave="true">
+		<and>
+			<event type="hasItem_notebook" not="true"/>
+			<event type="gotItem_notebook"/>
+		</and>
+	</group>
+	<group event="time_repaired" triggerAndSave="true">
+		<and>
+			<event type="returned_sunstone"/>
+			<event type="returned_amulet"/>
+			<event type="returned_goggles"/>
+			<event type="returned_phonograph"/>
+			<event type="returned_declaration"/>
+			<event type="returned_statuette"/>
+			<event type="returned_goldenVase"/>
+			<event type="returned_saltRocks"/>
+			<event type="returned_silverMedal"/>
+			<event type="returned_stoneBowl"/>
+			<event type="returned_notebook"/>
+		</and>
+	</group>
+</groups></file>
+
+</merged>

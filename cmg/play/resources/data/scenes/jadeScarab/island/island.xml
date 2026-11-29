@@ -1,0 +1,49 @@
+<island>
+	<name>Jade Scarab Island</name>
+	<eventsClass>game.scenes.jadeScarab.JadeScarabEvents</eventsClass>
+	<gameVersion>AS3</gameVersion>
+	<island>jadeScarab</island>
+
+	<permanentEvents>
+		<event>intro_seen</event>
+		<event>meet_bes</event>
+		<event>bes_gives_tips</event>
+		<event>met_diggory</event>
+		<event>camels_thirsty</event>
+		<event>fan_invests_in_camels</event>
+		<event>tomb_opened</event>
+		<event>returned_falcon</event>
+		<event>returned_digger</event>
+		<event>translated_story</event>
+		<event>opened_story_door</event>
+		<event>reveal_secret_door</event>
+		<event>finale_complete</event>
+	</permanentEvents>
+
+	<itemIdMap>
+		<item id="hawk_blinder">1073</item>
+		<item id="charcoal">1074</item>
+		<item id="receipt">1075</item>
+		<item id="rubbing">1076</item>
+		<item id="merkhet">1077</item>
+		<item id="true_scarab">1078</item>
+		<item id="medal_jade_scarab">1079</item>
+	</itemIdMap>
+
+	<firstScene>
+		<scene>game.scenes.jadeScarab.mainStreet.MainStreet</scene>
+		<x>500</x>
+		<y>1400`</y>
+		<direction>left</direction>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</firstScene>
+
+	<medallion>medal_jade_scarab</medallion>
+</island>

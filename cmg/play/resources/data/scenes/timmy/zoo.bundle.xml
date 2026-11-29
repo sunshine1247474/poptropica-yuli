@@ -1,0 +1,143 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>bucket</id>
+		<asset>bucket.zip</asset>
+		<x>1132</x>
+		<y>750</y>
+		<label>
+			<type>click</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="fans" triggerEventArgs="pan_player" triggerEvent="triggerEvent">If only I had some way to reach the controls...</statement>
+		<statement id="bear" triggerEventArgs="pan_player" triggerEvent="triggerEvent">Funny bear...</statement>
+		<statement id="nuggets" triggerEventArgs="get_nuggets" triggerEvent="triggerEvent">I'd like some nuggets, please.</statement>
+	</character>
+	<character id="worker">
+		<statement id="normal">Less than 3 bucks gets you the best nuggets around!</statement>
+		<statement id="distracted">That is one talented polar bear. The one here just lies in her pool all day.</statement>
+	</character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="worker" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/zoo_attendant.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>805</x>
+			<y>808</y>
+		</position>
+		<direction>left</direction>
+	</npc>
+	
+	<npc id="total" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/total.zip</movieClip>
+		<position>
+			<x>-100</x>
+			<y>833</y>
+		</position>
+		<direction>right</direction>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">timmy_failure_main_theme.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="floor">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="floor">fs_concrete_01.mp3, fs_concrete_02.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<asset triggeredByEvent="ball_bounce">balloon_bounce_02.mp3</asset>
+		<asset triggeredByEvent="click_fan">switch_03.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>14</left>
+		<top>14</top>
+		<right>2345</right>
+		<bottom>1200</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>14</left>
+		<top>14</top>
+		<right>2345</right>
+		<bottom>1200</bottom>
+	</bounds>
+	<data>hits.xml,doors.xml,dialog.xml,items.xml,npcs.xml,sounds.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/timmy/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>50</x>
+			<y>833</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorMainStreet">
+		<scene>game.scenes.timmy.adMixed1.AdMixed1</scene>
+		<x>1274</x>
+		<y>1040</y>
+		<label>
+			<text>Go Left</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>100</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.timmy.mainStreet.MainStreet</scene>
+				<x>5425</x>
+				<y>1558</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.timmy.zoo.Zoo</scene>
+				<x>50</x>
+				<y>830</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+</doors></file>
+
+</merged>

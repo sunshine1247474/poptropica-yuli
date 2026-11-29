@@ -1,0 +1,34 @@
+<merged>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" loop="true">crash_landing.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">strong_winds_01.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset triggeredByEvent="lightning">thunder_clap_01.mp3, thunder_clap_02.mp3, thunder_clap_03.mp3</asset>
+		
+		<asset triggeredByEvent="surge">lightning_strike_02.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>cutscene</sceneType>
+	<data>sounds.xml</data>
+	<assets>crashLanding.zip</assets>
+	<player>
+		<defaultPosition>
+			<x>0</x>
+			<y>0</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+	<saveLocation>false</saveLocation>
+	<suppressFollower>true</suppressFollower>
+</scene></file>
+
+</merged>

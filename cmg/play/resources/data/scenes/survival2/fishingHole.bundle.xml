@@ -1,0 +1,246 @@
+<merged>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="redHerring">This is no use -- it's just a red herring!</statement>
+		<statement id="wrongBait" forceOnScreen="true">I must not be using the right bait.</statement>
+		<statement id="wrongSpot" forceOnScreen="true">I must not be fishing in the right spot.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorUnfrozenLake">
+		<scene>game.scenes.survival2.adStreet3.AdStreet3</scene>
+		<x>1860</x>
+		<y>1050</y>
+		<direction>left</direction>
+		<label>
+			<text>GO LEFT</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.survival2.unfrozenLake.UnfrozenLake</scene>
+				<x>5400</x>
+				<y>1440</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.survival2.fishingHole.FishingHole</scene>
+				<x>150</x>
+				<y>200</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	
+	<door id="doorBeaverDen">
+		<scene>game.scenes.survival2.adMixed2.AdMixed2</scene>
+		<x>50</x>
+		<y>1050</y>
+		<direction>right</direction>
+		<label>
+			<text>GO RIGHT</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.survival2.fishingHole.FishingHole</scene>
+				<x>3550</x>
+				<y>750</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.survival2.beaverDen.BeaverDen</scene>
+				<x>25</x>
+				<y>1000</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+</doors></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xCCFF00" id="treePushedPlatform" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0x99CCCC" id="treeUnpushedPlatform" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0x9966CC" id="stonePlatform" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0x006699" id="icePlatform" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xCC9966" id="iceCeiling">
+		<component type="ceiling"/>
+	</hit>
+	
+	<hit color="0xD6D5C7" id="rock" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xDCF7F5" id="snow" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xC5BEAD" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0x9FD8F1" id="ice" platform="true">
+		<component type="platform">
+		<!-- doesnt work well with fishing<friction><x>1.1</x><y>0</y></friction> -->
+		</component>
+	</hit>
+	
+	<hit color="0xff0000" id="bounce1" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1100</y>
+			</velocity>
+		</component>
+	</hit>
+	
+	<hit color="0xdd0000" id="bounce2" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1100</y>
+			</velocity>
+		</component>
+	</hit>
+	
+	<hit color="0xbb0000" id="bounce3" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1100</y>
+			</velocity>
+		</component>
+	</hit>
+	
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	
+	<hit color="0x0000ff" id="water">
+		<component type="water">
+			<splashColor1>0x6BC3D9</splashColor1>
+			<splashColor2>0xE1E8FF</splashColor2>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>fishingPole</id>
+		<asset>fishingPole.zip</asset>
+		<x>3054</x>
+		<y>175</y>
+		<label>
+			<text>Examine</text>
+			<type>exitDown</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</item>
+</items></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>3660</right>
+		<bottom>1120</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>-200</top>
+		<right>3760</right>
+		<bottom>1120</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml,items.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths>scenes/survival2/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset><elementsToBitmap>waterCover</elementsToBitmap>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>3365</x>
+			<y>805</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" loop="true">Survival_2_Main_Theme.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset fade="true" loop="true">cold_winds.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="water">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3, fs_swim_water_01.mp3, fs_swim_water_02.mp3, fs_swim_water_03.mp3</asset>
+		<asset id="rock">fs_cobble_01.mp3,fs_cobble_02.mp3,fs_cobble_03.mp3,fs_cobble_04.mp3</asset>
+		<asset id="stonePlatform">fs_cobble_01.mp3,fs_cobble_02.mp3,fs_cobble_03.mp3,fs_cobble_04.mp3</asset>
+		<asset id="ice">fs_ice_01.mp3,fs_ice_02.mp3,fs_ice_03.mp3,fs_ice_04.mp3</asset>
+		<asset id="icePlatform">fs_ice_01.mp3,fs_ice_02.mp3,fs_ice_03.mp3,fs_ice_04.mp3</asset>
+		<asset id="snow">fs_snow_01.mp3,fs_snow_02.mp3,fs_snow_03.mp3,fs_snow_04.mp3</asset>
+		<asset id="wood">fs_tree_01.mp3,fs_tree_02.mp3,fs_tree_03.mp3,fs_tree_04.mp3</asset>
+		<asset id="treePushedPlatform">fs_tree_01.mp3,fs_tree_02.mp3,fs_tree_03.mp3,fs_tree_04.mp3</asset>
+		<asset id="treeUnpushedPlatform">fs_tree_01.mp3,fs_tree_02.mp3,fs_tree_03.mp3,fs_tree_04.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="water">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+		<asset id="rock">ls_cobble_01.mp3,ls_cobble_02.mp3</asset>
+		<asset id="stonePlatform">ls_cobble_01.mp3,ls_cobble_02.mp3</asset>
+		<asset id="ice">ls_ice_01.mp3,ls_ice_02.mp3</asset>
+		<asset id="icePlatform">ls_ice_01.mp3,ls_ice_02.mp3</asset>
+		<asset id="snow">ls_snow_01.mp3,ls_snow_02.mp3</asset>
+		<asset id="wood">ls_tree_01.mp3,ls_tree_02.mp3</asset>
+		<asset id="treePushedPlatform">ls_tree_01.mp3,ls_tree_02.mp3</asset>
+		<asset id="treeUnpushedPlatform">ls_tree_01.mp3,ls_tree_02.mp3</asset>
+		<asset id="bounce1">ls_bounce_01.mp3,ls_bounce_02.mp3</asset>
+		<asset id="bounce2">ls_bounce_01.mp3,ls_bounce_02.mp3</asset>
+		<asset id="bounce3">ls_bounce_01.mp3,ls_bounce_02.mp3</asset>
+	</sound>
+</sounds></file>
+
+</merged>

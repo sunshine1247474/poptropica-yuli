@@ -1,0 +1,17 @@
+<progress>
+	<island>fairytale</island>
+  	<events>
+			<event>started</event>
+			<event>start_redridinghood</event>
+			<event>entered_cabin</event>
+			<event>start_snowwhite</event>
+			<event>talked_to_king</event>
+			<event>start_cinderella</event>
+			<event>start_rumpelstiltskin</event>
+			<event>find_true_love</event>
+			<event>complete_redridinghood</event>
+			<event>complete_snowwhite</event>
+			<event>complete_cinderella</event>
+			<event>complete_rumpelstiltskin</event>
+  	</events>
+</progress>

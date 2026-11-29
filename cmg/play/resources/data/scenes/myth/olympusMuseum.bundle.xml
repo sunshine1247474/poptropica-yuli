@@ -1,0 +1,155 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+</hits></file>
+
+	<file path="/items.xml"><items>
+		<item triggeredByEvent="rumples_quest_step1_started" triggerEvent="found_clue_2,true,hub">
+			<id>rumpleRiddle</id>
+			<type>hub</type>
+			<asset>rumple_riddle1.zip</asset>
+			<x>3396</x>
+			<y>604</y>
+			<label>
+				<text>Examine</text>
+				<type>exitDown</type>
+			</label>
+		</item>
+	</items></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="infoInteraction1" link="infoInteraction1b"><![CDATA[Athena<br/>Zeus's daughter is as sharp as one of his thunderbolts, which is why she's known as the goddess of wisdom.]]></statement>
+		<statement id="infoInteraction1b">She is also a warrior goddess. Olives, snakes, and spiders are all sacred to Athena.</statement>
+		<statement id="infoInteraction2" link="infoInteraction2b"><![CDATA[Hephaestus<br/>This skilled son of Zeus and Hera could star in his own home improvement show if he wanted to.]]></statement>
+		<statement id="infoInteraction2b">He is the god of blacksmiths and other craftsmen. He can make armor that no arrow can pierce.</statement>
+		<statement id="infoInteraction3"><![CDATA[Hades<br/>This deadly serious god rules the Underworld. He's the brother of Zeus and Poseidon and the pomegranate is his sacred fruit.]]></statement>
+		<statement id="infoInteraction4"><![CDATA[Zeus<br/>Zeus defeated his brothers Poseidon and Hades to become King of the gods. Don't mess with Zeus!]]></statement>
+		<statement id="infoInteraction5"><![CDATA[Poseidon<br/>Zeus's brother rules the seas, from the smallest plankton to the largest sea monster.]]></statement>
+		<statement id="infoInteraction6" link="infoInteraction6b"><![CDATA[Apollo<br/>The original rock star, this shining son of Zeus is god of the sun and music.]]></statement>
+		<statement id="infoInteraction6b">His followers include the nine Muses, minor goddesses who lend creative inspiration to those who ask.</statement>
+		<statement id="infoInteraction7" link="infoInteraction7b"><![CDATA[Hestia<br/>Zeus's older sister is the goddess of hearth and home.]]></statement>
+		<statement id="infoInteraction7b">When she was a kid, she never got in trouble for having a messy room. Oil and water are sacred to her.</statement>
+		<statement id="infoInteraction8"><![CDATA[Demeter<br/>Thank Demeter every time you eat a sandwich! The goddess of grains and the harvest is Zeus's sister.]]></statement>
+		<statement id="infoInteraction9"><![CDATA[Hera<br/>Queen of Olympus and guardian of women and children. Peacocks are sacred to Hera.]]></statement>
+		<statement id="infoInteraction10"><![CDATA[Dionysus<br/>The god of wine, he often leads mortals astray.]]></statement>
+		<statement id="infoInteraction11"><![CDATA[Hermes<br/>This son of Zeus is the messenger of the gods, thanks to the winged cap and sandals his dad gave him.]]></statement>
+		<statement id="infoInteraction12" link="infoInteraction12b"><![CDATA[Aphrodite<br/>This goddess of love and beauty sprang into life from the foam of the sea.]]></statement>
+		<statement id="infoInteraction12b" link="infoInteraction12c">The rose is sacred to Aphrodite-although whatever you do, don't compare her to a rose.</statement>
+		<statement id="infoInteraction12c">Aphrodite thinks she's more beautiful than any flower on earth.</statement>
+		<statement id="infoInteraction13" link="infoInteraction13b"><![CDATA[Artemis<br/>Apollo's twin sister is more of a nature girl.]]></statement>
+		<statement id="infoInteraction13b">She's the goddess of hunting and protector of young animals. She always carries a bow and arrow.</statement>
+		<statement id="infoInteraction14" link="infoInteraction14b"><![CDATA[Ares<br/>Tougher than a mixed martial arts fighter, this son of Zeus is the god of war.]]></statement>
+		<statement id="infoInteraction14b">His battle cry alone can bring down warriors on the battlefield.</statement>
+    </character>
+	<character id="customDialog1">
+		<statement linkEntityId="customDialog2" id="talk1" link="talk2">Come, brothers, we must defeat the Titans!</statement>
+    </character>
+    <character id="customDialog2">
+		<statement linkEntityId="customDialog3" id="talk2" link="talk3">Aaaaaaaaaaa aaaaaaaaaah!</statement>
+    </character>
+    <character id="customDialog3">
+		<statement linkEntityId="customDialog4" id="talk3" link="talk4">I rule the Underworld!</statement>		
+<!-- <statement id="talk6" link="talk7" linkEntityId="customDialog4">I will never bow to you, brother.</statement> -->
+    </character>
+    <character id="customDialog4">
+		<statement linkEntityId="customDialog5" id="talk4" link="talk5">I rule the Seas!</statement>		
+<!-- <statement id="talk7" link="talk8" linkEntityId="customDialog5">Nor I.</statement> -->
+    </character>
+    <character id="customDialog5">
+		<statement linkEntityId="customDialog6" id="talk5" link="talk6">I rule the Heavens! All must bow before me!</statement>
+<!-- <statement id="talk8" triggerEvent="triggerEvent" triggerEventArgs="tour_over">Perhaps not now... but one day.</statement> -->
+    </character>
+    <character id="customDialog6">
+		<statement linkEntityId="customDialog7" id="talk6" link="talk7">I will never bow to you, brother.</statement>    
+    </character>
+    <character id="customDialog7">
+    	<statement linkEntityId="customDialog8" id="talk7" link="talk8">Nor I.</statement>
+    </character>
+    <character id="customDialog8">
+    	<statement id="talk8" triggerEventArgs="museum_tour_over" triggerEvent="triggerEvent">Perhaps not now... but one day.</statement>
+    </character>
+
+</dialogs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">mythology_main_theme.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="baseGround">ls_linoleum_verb_01.mp3, ls_linoleum_verb_02.mp3</asset>
+		<asset id="floor">ls_linoleum_verb_01.mp3, ls_linoleum_verb_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="baseGround">fs_linoleum_verb_01.mp3, fs_linoleum_verb_02.mp3, fs_linoleum_verb_03.mp3, fs_linoleum_verb_04.mp3</asset>
+		<asset id="floor">fs_linoleum_verb_01.mp3, fs_linoleum_verb_02.mp3, fs_linoleum_verb_03.mp3, fs_linoleum_verb_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>4400</right>
+		<bottom>1115</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>4400</right>
+		<bottom>1070</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/myth/shared/sounds.xml, scenes/myth/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>152</x>
+			<y>1060</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorMainStreet">
+		<scene>game.scenes.myth.mainStreet.MainStreet</scene>
+		<x>2848</x>
+		<y>1316</y>
+		<label>
+			<text>Exit</text>
+			<asset>exit3D</asset>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

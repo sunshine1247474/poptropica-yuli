@@ -1,0 +1,205 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff3300" id="b_squid_hit" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-650</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xff3311" id="b_frog_hit" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-600</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xff3322" id="b_fish_hit" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-800</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xff3333" id="b_rabbit_hit" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-900</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xffff11" id="b_flower1_hit" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1000</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xffff22" id="b_flower2_hit" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1000</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xffff33" id="b_flower3_hit" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1000</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xffff44" id="b_flower4_hit" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-750</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xffff55" id="b_flower5_hit" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1000</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xffff66" id="b_flower6_hit" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-600</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xffff77" id="b_flower7_hit" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-600</y>
+			</velocity>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="npc">
+		<conversation>
+			<exchange>
+				<question>A bit foggy this evening, isn't it?</question>
+				<answer>Indeed, Neptune himself has covered the sea with his gossamer cloak.</answer>
+			</exchange>
+			<exchange>
+				<question>Weird, I thought it was just water vapor?</question>
+				<answer>Aye, there be much you don't know, har har!</answer>
+			</exchange>
+			<exchange>
+				<question>Know any good poems?</question>
+				<answer>The moon shone pale as bone, as I stood there alone...</answer>
+			</exchange>
+		</conversation>
+    </character>
+</dialogs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">game_show_main_theme.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="floor">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="b_squid_hit">ls_spring_02.mp3, ls_spring_03.mp3</asset>
+		<asset id="b_frog_hit">ls_spring_02.mp3, ls_spring_03.mp3</asset>
+		<asset id="b_fish_hit">ls_spring_02.mp3, ls_spring_03.mp3</asset>
+		<asset id="b_rabbit_hit">ls_spring_02.mp3, ls_spring_03.mp3</asset>
+		<asset id="b_flower1_hit">ls_spring_02.mp3, ls_spring_03.mp3</asset>
+		<asset id="b_flower2_hit">ls_spring_02.mp3, ls_spring_03.mp3</asset>
+		<asset id="b_flower3_hit">ls_spring_02.mp3, ls_spring_03.mp3</asset>
+		<asset id="b_flower4_hit">ls_spring_02.mp3, ls_spring_03.mp3</asset>
+		<asset id="b_flower5_hit">ls_spring_02.mp3, ls_spring_03.mp3</asset>
+		<asset id="b_flower6_hit">ls_spring_02.mp3, ls_spring_03.mp3</asset>
+		<asset id="b_flower7_hit">ls_spring_02.mp3, ls_spring_03.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="floor">fs_concrete_01.mp3, fs_concrete_02.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1670</right>
+		<bottom>1235</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>1670</right>
+		<bottom>1235</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>670</x>
+			<y>1122</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorTown">
+		<scene>game.scenes.hub.homeHub.HomeHub</scene>
+		<x>4358</x>
+		<y>787</y>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

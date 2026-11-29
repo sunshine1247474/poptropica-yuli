@@ -1,0 +1,294 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="grass" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x666666" id="sidewalk" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCC6666" id="buildingPlatform" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCC9900" id="energyBuilding" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x336666" id="smokeStack" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x9933CC" id="sign" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	
+	<hit color="0x0000ff" id="water">
+		<component type="water">
+			<splashColor1>0x6BC3D9</splashColor1>
+			<splashColor2>0xE1E8FF</splashColor2>
+		</component>
+	</hit>
+	
+	<hit color="0x00eeff" id="airTube">
+		<component type="mover">
+			<acceleration>
+				<x>0</x>
+				<y>-1600</y>
+			</acceleration>
+			<friction>
+				<x>0</x>
+				<y>-500</y>
+			</friction>
+		</component>
+	</hit>
+	
+	<hit id="elevator">
+		<component type="movingPlatform">
+			<visible>lift</visible>
+		</component>
+	</hit>
+	
+	<hit id="train1BottomPlatform">
+		<component type="movingPlatform">
+			<visible>train1</visible>
+			<velocity>150</velocity>
+			<points>
+				<point>
+					<x>1966</x>
+					<y>2851</y>
+				</point>
+				<point>
+					<x>3185</x>
+					<y>2851</y>
+				</point>
+			</points>
+		</component>
+	</hit>
+	
+	<hit id="train1TopPlatform">
+		<component type="movingPlatform">
+			<visible>train1</visible>
+			<velocity>150</velocity>
+			<points>
+				<point>
+					<x>1966</x>
+					<y>2667</y>
+				</point>
+				<point>
+					<x>3185</x>
+					<y>2667</y>
+				</point>
+			</points>
+		</component>
+	</hit>
+	
+	<hit id="train2BottomPlatform">
+		<component type="movingPlatform">
+			<visible>train2</visible>
+			<velocity>150</velocity>
+			<points>
+				<point>
+					<x>1250</x>
+					<y>2407</y>
+				</point>
+				<point>
+					<x>2850</x>
+					<y>2407</y>
+				</point>
+			</points>
+		</component>
+	</hit>
+	
+	<hit id="train2TopPlatform">
+		<component type="movingPlatform">
+			<visible>train2</visible>
+			<velocity>150</velocity>
+			<points>
+				<point>
+					<x>1250</x>
+					<y>2222</y>
+				</point>
+				<point>
+					<x>2850</x>
+					<y>2222</y>
+				</point>
+			</points>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="char1"> <!-- need player name -->
+		<statement>Hello [PlayerName]. You're looking youthful today! Heading back up to your sky home?</statement>
+	</character>
+    <character id="char2">
+		<statement>Are you lost again? You'll have to ride the monorails and the hover platform to get back to your sky home.</statement>
+    </character>
+    <character id="char3">
+		<statement>The monorail will be here any second.</statement>
+    </character>
+    <character id="char4">
+		<statement>Going up?</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<skin random="true">
+		</skin>
+		<position>
+			<x>818</x>
+			<y>3435</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>200</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char2">
+		<skin random="true">
+		</skin>
+		<position>
+			<x>2978</x>
+			<y>3390</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char3">
+		<skin random="true">
+		</skin>
+		<position>
+			<x>3517</x>
+			<y>2855</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char4">
+		<skin random="true">
+		</skin>
+		<position>
+			<x>1357</x>
+			<y>2123</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Bright_Future.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset exclusiveType="true" loop="true" faded="true">sunny_clear_day.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset triggeredByEvent="entered_tube">elevator_tube_01.mp3</asset>
+	</sound>
+	
+	<sound action="doorOpened" type="effects">
+		<asset>elevator_tube_01.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="airTube">elevator_tube_01.mp3</asset>
+		<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+		<asset id="water">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+		<asset id="sidewalk">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="buildingPlatform">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="energyBuilding">ls_concrete_2_01.mp3, ls_concrete_2_02.mp3</asset>
+		<asset id="smokeStack">ls_metal_01.mp3, ls_metal_02.mp3</asset>
+		<asset id="sign">ls_metal_01.mp3, ls_metal_02.mp3</asset>
+		<asset id="train1TopPlatform">ls_heavy_metal_01.mp3, ls_heavy_metal_02.mp3</asset>
+		<asset id="train2TopPlatform">ls_heavy_metal_01.mp3, ls_heavy_metal_02.mp3</asset>
+		<asset id="train1BottomPlatform">ls_heavy_metal_01.mp3, ls_heavy_metal_02.mp3</asset>
+		<asset id="train2BottomPlatform">ls_heavy_metal_01.mp3, ls_heavy_metal_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+		<asset id="water">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3, fs_swim_water_01.mp3, fs_swim_water_02.mp3, fs_swim_water_03.mp3</asset>
+		<asset id="sidewalk">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="buildingPlatform">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="energyBuilding">fs_concrete_2_01.mp3, fs_concrete_2_02.mp3, fs_concrete_2_03.mp3, fs_concrete_2_04.mp3</asset>
+		<asset id="smokeStack">fs_metal_01.mp3, fs_metal_02.mp3, fs_metal_03.mp3, fs_metal_04.mp3</asset>
+		<asset id="sign">fs_metal_01.mp3, fs_metal_02.mp3, fs_metal_03.mp3, fs_metal_04.mp3</asset>
+		<asset id="train1TopPlatform">fs_heavy_metal_01.mp3, fs_heavy_metal_02.mp3, fs_heavy_metal_03.mp3, fs_heavy_metal_04.mp3</asset>
+		<asset id="train2TopPlatform">fs_heavy_metal_01.mp3, fs_heavy_metal_02.mp3, fs_heavy_metal_03.mp3, fs_heavy_metal_04.mp3</asset>
+		<asset id="train1BottomPlatform">fs_heavy_metal_01.mp3, fs_heavy_metal_02.mp3, fs_heavy_metal_03.mp3, fs_heavy_metal_04.mp3</asset>
+		<asset id="train2BottomPlatform">fs_heavy_metal_01.mp3, fs_heavy_metal_02.mp3, fs_heavy_metal_03.mp3, fs_heavy_metal_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>50</left>
+		<top>0</top>
+		<right>3850</right>
+		<bottom>3593</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>100</left>
+		<top>0</top>
+		<right>3800</right>
+		<bottom>3580</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>layers.zip,interactive.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+			<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>243</x>
+			<y>3415</y>
+		</defaultPosition>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.time.future2.Future2</scene>
+		<x>111</x>
+		<y>321.5</y>
+		<label>
+			<text>ENTER</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

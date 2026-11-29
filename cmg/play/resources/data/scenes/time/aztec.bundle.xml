@@ -1,0 +1,440 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x336699" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x996600" id="steps" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFFCC00" id="statueTop" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCC3300" id="temple" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFF9900" id="dirt" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00FF00" id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+    <character id="char1">
+    	<statement>Ssssssh! I'm spying!</statement>
+    </character>
+    <character id="char2">
+		<conversation>
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am king of the Aztec Empire.</answer>
+			</exchange>
+			<exchange>
+				<question>Is something wrong?</question>
+				<answer>A piece from the sun stone has disappeared!</answer>
+			</exchange>
+			<exchange>
+				<question>How can I help?</question>
+				<answer>Find and return the missing piece!</answer>
+			</exchange>
+		</conversation>
+		<conversation event="hasItem_sunstone">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am king of the Aztec Empire.</answer>
+			</exchange>
+			<exchange>
+				<question>Is something wrong?</question>
+				<answer>A piece from the sun stone has disappeared!</answer>
+			</exchange>
+			<exchange>
+				<question style="haveitem">I have the sun stone piece!</question>
+				<answer triggerEventArgs="sunstone, char2" triggerEvent="takeItem">Thank you! We will remember you forever!</answer>
+			</exchange>
+		</conversation>
+		<conversation event="returned_sunstone">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am king of the Aztec Empire.</answer>
+			</exchange>
+			<exchange>
+				<question>Tell me about the sun stone.</question>
+				<answer>It is dedicated to the sun god Tonatiuh, who keeps us from catastrophe.</answer>
+			</exchange>
+			<exchange>
+				<question>Is there anything else you need?</question>
+				<answer>You've restored the sun stone! What else could I need?</answer>
+			</exchange>
+		</conversation>
+    </character>
+    <character id="char3">
+    	<conversation>
+    		<exchange>
+    			<question>Who are you?</question>
+    			<answer>I am queen of the Aztec Empire.</answer>
+    		</exchange>
+    		<exchange>
+    			<question>Is something wrong?</question>
+    			<answer>The king is upset, because a piece from the sun stone has disappeared.</answer>
+    		</exchange>
+    		<exchange>
+    			<question>How can I help?</question>
+    			<answer>Find out what happened to the sun stone!</answer>
+    		</exchange>
+    	</conversation>
+    	<statement event="returned_sunstone">Thank you for restoring the sun stone!</statement>
+    </character> 
+    <character id="char5">
+    	<statement>Did you see what happened to the sun stone? The gods must be very angry!</statement>
+    	<statement event="returned_sunstone">Thank you! The gods are pleased!</statement>
+    </character>
+    <character id="char6">
+    	<statement>I can see you're not from around here. Watch out for the guards!</statement>
+    </character>
+    <character id="char7">
+    	<statement>The queen seems worried about something.</statement>
+    	<statement event="returned_sunstone">Thank you for bringing peace to our queen.</statement>
+    </character>
+    <character id="char8">
+    	<statement>Welcome to our great city, traveler.</statement>
+    </character>
+    <character id="char9">
+    	<statement triggerEventArgs="warriorMask" triggerEvent="giveItem">I'm too old for this! You're young. Here, take my warrior mask.</statement>
+    	<statement event="gotItem_warriorMask">You'll make a good warrior with that mask.</statement>
+    </character>
+    
+    <character id="attacker1">
+   		<statement event="gotItem_goggles">You can keep that weird mask I gave you.</statement>
+    	<statement event="warrior_mask_no_goggles" triggerEventArgs="goggles" triggerEvent="giveItem">Hello, fellow warrior! Check out this cool mask I found!</statement>
+    </character>
+    <character id="attacker2">
+    	<statement event="warriorMaskOn">I like your mask.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xF1BE5F</skinColor>
+			<hairColor>0x55402D</hairColor>
+			<mouth>rat</mouth>
+			<marks>beardshort4</marks>
+			<hair>spanishcon</hair>
+			<shirt>spanishcon</shirt>
+			<pants>spanishcon</pants>
+			<item>spansword</item>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>220</x>
+			<y>1661.5</y>
+		</position>
+		<direction>right</direction>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>200</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char2">
+		<animations random="true" loop="true">
+			<animation duration="100">game.data.animation.entity.character.Cry</animation>
+			<animation duration="100">game.data.animation.entity.character.Grief</animation>
+			<animation duration="100">game.data.animation.entity.character.Stand</animation>
+		</animations>
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xCA8C4F</skinColor>
+			<hairColor>0x000000</hairColor>
+			<mouth>14</mouth>
+			<hair>aztecking</hair>
+			<shirt>bare</shirt>
+			<pants>aztecking</pants>
+			<pack>azteccape</pack>
+			<overshirt>aztecking</overshirt>
+			<overpants>aztecking</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>3339.9</x>
+			<y>646.25</y>
+		</position>
+		<direction>right</direction>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char3">
+		<animations random="true" loop="true">
+			<animation duration="100">game.data.animation.entity.character.Cry</animation>
+			<animation duration="25">game.data.animation.entity.character.Stand</animation>
+		</animations>
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xCA8C4F</skinColor>
+			<hairColor>0x000000</hairColor>
+			<mouth>10</mouth>
+			<hair>aztecqueen</hair>
+			<shirt>aztecqueen</shirt>
+			<pants>aztecqueen</pants>
+			<overshirt>aztecqueen</overshirt>
+			<overpants>aztecqueen</overpants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1040.25</x>
+			<y>1045.3</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char5">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xCA8C4F</skinColor>
+			<hairColor>0x000000</hairColor>
+			<mouth>2</mouth>
+			<hair>aztecwiseguy</hair>
+			<shirt>aztecwiseguy</shirt>
+			<item>aztecstaff</item>
+			<overshirt>aztecwiseguy</overshirt>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>3624.25</x>
+			<y>646.25</y>
+		</position>
+		<direction>right</direction>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char6">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xCA8C4F</skinColor>
+			<hairColor>0x000000</hairColor>
+			<mouth>scuba</mouth>
+			<hair>aztecslave</hair>
+			<shirt>aztecslave</shirt>
+			<pants>aztecslave</pants>
+			<pack>sticks</pack>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>5000</x>
+			<y>1661.5</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>1000</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char7">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xCA8C4F</skinColor>
+			<hairColor>0x000000</hairColor>
+			<mouth>11</mouth>
+			<hair>aztecwoman</hair>
+			<shirt>aztecwoman</shirt>
+			<pants>aztecwoman</pants>
+			<overshirt>aztecwoman</overshirt>
+			<overpants>aztecwoman</overpants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>976.15</x>
+			<y>1223.25</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char8">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xCA8C4F</skinColor>
+			<hairColor>0x000000</hairColor>
+			<mouth>10</mouth>
+			<hair>aztecwomanslave</hair>
+			<shirt>aztecwomanslave</shirt>
+			<pants>aztecwomanslave</pants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>2200</x>
+			<y>1661.5</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>1000</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char9">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xCA8C4F</skinColor>
+			<hairColor>0xCCCCCC</hairColor>
+			<mouth>rat</mouth>
+			<marks>wrinkles</marks>
+			<hair>aztecslave</hair>
+			<shirt>aztecwarrior</shirt>
+			<pants>aztecwarrior</pants>
+			<item>aztecmask</item>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>5689</x>
+			<y>1016.3</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="attacker1">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xCA8C4F</skinColor>
+			<hairColor>0x000000</hairColor>
+			<mouth>14</mouth>
+			<facial>hillary</facial>
+			<hair>aztecwarrior</hair>
+			<shirt>bare</shirt>
+			<pants>aztecwarrior</pants>
+			<item>aztecclub</item>
+			<overshirt>aztecwarrior</overshirt>
+			<overpants>aztecwarrior</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>3060</x>
+			<y>1670</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="attacker2">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xCA8C4F</skinColor>
+			<hairColor>0x000000</hairColor>
+			<mouth>rat</mouth>
+			<facial>aztecmask</facial>
+			<hair>aztecslave</hair>
+			<shirt>bare</shirt>
+			<pants>aztecwarrior</pants>
+			<item>aztecSpear</item>
+			<overshirt>aztecwarrior</overshirt>
+			<overpants>aztecwarrior</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>3910</x>
+			<y>1661.5</y>
+		</position>
+		<direction>right</direction>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Aztec_Theme.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset exclusiveType="true" loop="true" faded="true">jungle_02.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset triggeredByEvent="warrior_whack">whack_02.mp3</asset>
+		<asset triggeredByEvent="warrior_angry">event_07.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="dirt">ls_dirt_01.mp3, ls_dirt_02.mp3</asset>
+		<asset id="temple">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="wood">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="steps">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="statueTop">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="dirt">fs_dirt_01.mp3, fs_dirt_02.mp3, fs_dirt_03.mp3, fs_dirt_04.mp3</asset>
+		<asset id="temple">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="wood">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="steps">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="statueTop">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>6650</right>
+		<bottom>1720</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>6644</right>
+		<bottom>1700</bottom>
+	</bounds>
+	<data>dialog.xml,hits.xml,npcs.xml,sounds.xml</data>
+	<assets>bundle.zip,backdrop.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>backdrop.zip</asset>
+		</layer>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>471.7</x>
+			<y>1660</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+</merged>

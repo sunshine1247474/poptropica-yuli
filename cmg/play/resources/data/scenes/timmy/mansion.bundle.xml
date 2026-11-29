@@ -1,0 +1,213 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>gardening_shears</id>
+		<asset>gardening_shears.zip</asset>
+		<x>774</x>
+		<y>1048</y>
+		<label>
+			<type>click</type>
+		</label>
+	</item>
+	<item>
+		<id>wagon</id>
+		<asset>wagon.zip</asset>
+		<x>-100</x>
+		<y>997</y>
+		<label>
+			<type>click</type>
+		</label>
+	</item>
+	<item>
+		<id>box</id>
+		<asset>box.zip</asset>
+		<x>1991</x>
+		<y>550</y>
+		<label>
+			<type>click</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x6699FF" id="stone_wall" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x996633" id="ladder" platform="true">
+		<component type="platform"/>
+	</hit>
+
+	<hit color="0x2CF5FF" id="triggerPlat" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="timmy">
+		<statement>That shoebox is perfect for the Lazy Bear 2000. We just need to find a way to get it down!</statement>
+		<statement id="throw_me" triggerEventArgs="throw_to_timmy" triggerEvent="triggerEvent">Perfect! Throw it to me, I'm a great shot!</statement>
+		<statement id="got_box">I'm not sure that's what I had in mind...</statement>
+    </character>
+	<character id="player">
+		<statement id="this_wagon">I could use this wagon for the Totalmobile!</statement>
+		<statement id="got_wagon">This wagon should come in handy.</statement>
+		<statement id="pole">The pole just isn't long enough... What I really need is something to throw!</statement>
+		<statement id="cant_reach">That shoebox is too high to get to. I need to find a way to knock it down!</statement>
+		<statement linkEntityId="timmy" id="beach_ball" link="throw_me">Maybe we can use the beach ball to knock it down!</statement>
+    </character>
+	<character id="bingo">
+		<conversation>
+			<exchange>
+				<question>What are you doing?</question>
+				<answer>Carefully trimming Ms. Colander's prized Topiarys.</answer>
+			</exchange>
+			<exchange>
+				<question>Why are you doing that?</question>
+				<answer>Ms. Colander likes it. I like it too, though I'd like it a lot more if she'd pay me.</answer>
+			</exchange>
+			<exchange>
+				<question>She doesn't pay you?</question>
+				<answer>Oh, I shouldn't say that. She eventually does. Most of the time.</answer>
+			</exchange>
+			<exchange>
+				<question>Can I climb up there?</question>
+				<answer>Okay. But be careful.</answer>
+			</exchange>
+		</conversation>
+		<statement id="no" triggerEventArgs="finish_nose" triggerEvent="triggerEvent">Noooooo!</statement>
+		<statement id="look">Look what you've done! How will I ever fix this?</statement>
+		<conversation id="wagon">
+			<exchange>
+				<question>Can I have that wagon?</question>
+				<answer>Oh, no! Not you again!</answer>
+			</exchange>
+			<exchange>
+				<question>I really need a wagon. If you'd just let me borrow it...</question>
+				<answer>No way! You've distracted me for the last time.</answer>
+			</exchange>
+		</conversation>
+		<statement id="mitts">Keep your mitts off that wagon!</statement>
+		<statement id="look_at_that">Would you look at that... a dancing bear...</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="bingo" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/bingo.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>708</x>
+			<y>1025</y>
+		</position>
+		<direction>left</direction>
+	</npc>
+	
+	<npc id="total" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/total.zip</movieClip>
+		<position>
+			<x>2800</x>
+			<y>1060</y>
+		</position>
+		<direction>right</direction>
+	</npc>
+	
+	<npc event="got_detective_log_page_2" id="timmy" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/timmy.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>1970</x>
+			<y>1053</y>
+		</position>
+		<direction>left</direction>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">timmy_failure_main_theme.mp3</asset>
+	</sound>
+
+	<sound action="impact" type="effects">
+		<asset id="floor">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="stone_wall">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="ladder">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="triggerPlat">ls_hard_grass_01.mp3, ls_hard_grass_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="floor">fs_concrete_01.mp3, fs_concrete_02.mp3</asset>
+		<asset id="stone_wall">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="ladder">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="triggerPlat">fs_hard_grass_01.mp3, fs_hard_grass_02.mp3, fs_hard_grass_03.mp3, fs_hard_grass_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<asset triggeredByEvent="break_branch">branch_break_with_leaves_01.mp3</asset>
+		<asset triggeredByEvent="hit_box">balloon_bounce_02.mp3</asset>
+		<asset triggeredByEvent="box_fall">blunt_hit_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2700</right>
+		<bottom>1085</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>2800</right>
+		<bottom>1052</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,items.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/timmy/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>2562</x>
+			<y>1052</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorTimmysStreet">
+		<scene>game.scenes.timmy.timmysStreet.TimmysStreet</scene>
+		<x>100</x>
+		<y>973</y>
+		<label>
+			<text>Go Right</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<direction>right</direction>
+	</door>
+</doors></file>
+
+</merged>

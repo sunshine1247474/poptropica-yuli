@@ -1,0 +1,163 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit id="baseGround" platform="true">
+				<component type="platform"></component>
+			</hit>
+			<hit color="0x00ff00" id="floor" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+		</hits>
+	</file>
+
+<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement id="helpMeStop" linkEntityId="poseidon" link="fightAlone">Can you stop him?</statement>
+				<statement id="howToUse" linkEntityId="poseidon" link="later">Thanks. How do I use this?</statement>
+				<statement id="agreed">Okay</statement>
+			</character>
+			<!-- POSEIDON -->
+			<character id="poseidon">
+				<conversation>
+					<exchange>
+						<question>Poseidon, your brother ZEUS is mad with power.</question>
+						<answer linkEntityId="player" link="helpMeStop" triggerEventArgs="talked_with_poseidon" triggerEvent="completeEvent">I know. It's time to put an end to this.</answer>
+					</exchange>
+				</conversation>
+				<statement id="fightAlone" linkEntityId="player" link="howToUse" triggerEventArgs="poseidonTrident" triggerEvent="giveItem">You must fight him alone but I'll help you. Take this.</statement>
+				<statement id="later" linkEntityId="player" link="agreed">You'll see.</statement>
+				<statement event="hasItem_medalMythology">Thanks for putting my brother in his place.</statement>
+			</character>
+		</dialogs>
+	</file>
+
+<file path="/npcs.xml">
+		<npcs>
+			<npc id="poseidon" questMarker="talked_with_hercMainStreet,talked_with_poseidon">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0xB8EDE8</skinColor>
+					<hairColor>0x216778</hairColor>
+					<eyes>eyes</eyes>
+					<mouth>rat</mouth>
+					<marks>poseidon</marks>
+					<hair>poseidon</hair>
+					<shirt>bare</shirt>
+					<pants>poseidon</pants>
+					<item>poseidon</item>
+					<overshirt>poseidon</overshirt>
+					<overpants>poseidon</overpants>
+					<lineColor></lineColor>
+					<eyeState>squint</eyeState>
+					<lineWidth></lineWidth>
+				</skin>
+				<position>
+					<x>1242</x>
+					<y>523</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>left</direction>
+				<scale>.65</scale>
+			</npc>
+		</npcs>
+	</file>
+
+<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">poseidon_realm.mp3</asset>
+			</sound>
+
+			<sound type="ambient">
+				<asset fade="true" exclusiveType="true" loop="true">under_water.mp3</asset>
+			</sound>
+
+			<sound action="random" type="effects">
+				<asset modifier="position" baseVolume=".3" id="fountain1" loop="true">water_fountain_large_01_loop.mp3</asset>
+				<asset modifier="position" baseVolume=".3" id="fountain2" loop="true">water_fountain_large_01_loop.mp3</asset>
+				<asset modifier="position" baseVolume=".3" id="fountain3" loop="true">water_fountain_large_01_loop.mp3</asset>
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="floor">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+				<asset id="baseGround">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+				<asset id="water">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+			</sound>
+
+			<sound action="step" type="effects">
+				<asset id="water">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3, fs_swim_water_01.mp3, fs_swim_water_02.mp3, fs_swim_water_03.mp3</asset>
+				<asset id="floor">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+				<asset id="baseGround">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+
+<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>1737</right>
+				<bottom>634</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>0</left>
+				<top>0</top>
+				<right>1737</right>
+				<bottom>700</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+			<assets>bundle.zip</assets>
+			<absoluteFilePaths prependTypePath="true">scenes/myth/shared/sounds.xml, scenes/myth/shared/dialog.xml</absoluteFilePaths>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer>
+					<asset>foreground.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<defaultPosition>
+					<x>150</x>
+					<y>575</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+
+<file path="/doors.xml">
+		<doors>
+			<door id="doorOcean">
+				<scene>game.scenes.myth.poseidonWater.PoseidonWater</scene>
+				<x>2079</x>
+				<y>2660</y>
+				<label>
+					<text>Exit</text>
+					<type>exit3D</type>
+					<offset>
+						<x>0</x>
+						<y>1</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

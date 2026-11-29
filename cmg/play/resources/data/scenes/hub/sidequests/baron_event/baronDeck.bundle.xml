@@ -1,0 +1,215 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="platform" color="0xF4DFA3" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="wall" color="0xff6600">
+		<component type="wall"/>
+	</hit>
+	<hit id="rope" color="0xFF66FF" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="wood" color="0x660000" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+		<character id="baron_deck">
+		<statement link="second" triggerEvent="triggerEvent" triggerEventArgs="second,true">Her royal highness, The Queen, will see you in the cabin.</statement>
+		<conversation event="second">
+			<exchange>
+				<question>What's going on here?</question>
+				<answer>The Great Red Queen of Fairy Tale, Conquerer of 7 systems, has returned to slay the beast once and for all.</answer>
+			</exchange>
+			<exchange>
+				<question>The beast? You mean Rumpel…</question>
+				<answer>Hush! You musn't say the beast's name!</answer>
+			</exchange>
+			<exchange>
+				<question>How's she plan to do that?</question>
+				<answer>Gulp… We call it "Hammer Time". She'll see you in the cabin.</answer>
+			</exchange>
+		</conversation>
+		<!--<statement event="barons_quest_init">Her Royal highness, The Queen, requests your presence in the cabin.</statement>-->
+	</character>
+	<!--baron regular dialog-->
+<!--	<character id="baron_deck">
+		<statement link="second" triggerEvent="triggerEvent" triggerEventArgs="second,true">Welcome aboard!</statement>
+		<conversation event="second">
+			<exchange>
+				<question>Who did you say you were?</question>
+				<answer>Why I'm the baron, of course! Greatest adventurer in Poptropica!</answer>
+			</exchange>
+			<exchange>
+				<question>I've never heard anyone mention you.</question>
+				<answer>Trust me, mate, you will. And I return each month for a short time to share my exploits with you!</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing here?</question>
+				<answer>I've returned to share my... discoveries with the adventurers of home island, visit me in my cabin.</answer>
+			</exchange>
+		</conversation>
+		<statement event="barons_quest_init">Head inside my shop and down the hatch, I'll meet you there.</statement>
+	</character>-->
+	<!--Baron Holiday Dialog-->
+		<!--<character id="baron_deck">
+		<statement link="second" triggerEvent="triggerEvent" triggerEventArgs="second,true">Welcome aboard! Happy Grapple-Pap to you!</statement>
+		<statement id="getya">"Grapple-Pap will get you for one whole year!"</statement>
+		<conversation event="second">
+			<exchange>
+				<question>Certainly looks festive around here.</question>
+				<answer>Of course! It's Grapple-Pap! But you already knew that, I'm sure.</answer>
+			</exchange>
+			<exchange>
+				<question>What's Grapple-Pap?</question>
+				<answer>It's the time of year where all of Poptropica spreads cheer! Or else!</answer>
+			</exchange>
+			<exchange>
+				<question>Or else what?</question>
+				<answer link="getya">"If you don't spread cheer to all who are near"...</answer>
+			</exchange>
+		</conversation>
+		<statement event="barons_quest_init">Head inside my shop and down the hatch, I'll meet you there.</statement>
+	</character>-->
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<!--<npc id="baron_deck" variant="movieclip">
+		<movieClip>scenes/hub/sidequests/baron_event/baronDeck/baron_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+		<!--<talkMouth>mouth</talkMouth>
+		<direction>left</direction>
+		<position>
+			<x>775</x> 
+			<y>732</y>-->
+		<!--<x>609</x> 
+			<y>514</y>-->
+		<!--</position>
+		<faceSpeaker>false</faceSpeaker>
+		</npc>-->
+	</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<!--<asset fade="true" exclusiveType="true" baseVolume="0.7" loop="true">prepare_for_liftoff.mp3</asset>-->
+		<!--<asset fade="true" exclusiveType="true" baseVolume="0.7" loop="true">carnival_dusk.mp3</asset>-->
+		<asset fade="true" exclusiveType="true" baseVolume="0.7" loop="true">night_theme.mp3</asset>
+		
+
+	</sound>
+<sound type="ambient">
+		<!--<asset fade="true" exclusiveType="true" baseVolume="1.2" loop="true">cold_winds.mp3</asset>-->
+		<asset fade="true" exclusiveType="true" baseVolume=".5" loop="true">Plane_H_loop_01_loop.mp3</asset>
+	</sound>
+	<sound type="effects" action="impact">
+		<asset id="platform">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="rope">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+		<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+	</sound>
+	<sound type="effects" action="step">
+		<asset id="platform">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="rope">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+		<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<asset triggeredByEvent="spin">gears_04a.mp3</asset>
+		<asset triggeredByEvent="horn">horn_call_01.mp3</asset>
+		<asset triggeredByEvent="squak">monkey_squawk.mp3</asset>
+		<asset triggeredByEvent="scream" baseVolume="0.5">scream_wilhelm.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1880</right>
+		<bottom>920</bottom>
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>1880</right>
+		<bottom>1909</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+			<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+		<!--HolidaySnow interactive2-->
+		<layer hit="true" extraAnimLayer="true">
+					<asset>interactive2.zip</asset>
+				</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>790</x>
+			<y>730</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+	<saveLocation>true</saveLocation>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	
+	<door id="doorExit">
+		<scene>game.scenes.hub.homeHub.HomeHub</scene>
+		<x>2350</x>
+		<y>801</y>
+		<label>
+			<text>Exit</text>
+			<type>exitDown</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="doorShop">
+		<scene>game.scenes.hub.baronStore.BaronStore</scene>
+		<x>800</x>
+		<y>550</y>
+		<label>
+			<text>Shop</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="baron_quest_door" triggeredByEvent="barons_quest_init">
+		<scene>game.scenes.hub.baronStore.BaronStore</scene>
+		<x>800</x>
+		<y>550</y>
+		<visual>baron_quest_marker_anim</visual>
+		<inverseVisual>false</inverseVisual>
+		<label>
+			<text>Shop</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

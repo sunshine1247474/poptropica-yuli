@@ -1,0 +1,56 @@
+<island>
+	<name>Goofball Island</name>
+	<eventsClass>game.scenes.goofball.GoofballEvents</eventsClass>
+	<gameVersion>AS3</gameVersion>
+	<island>goofball</island>
+
+	<!-- All 'permanentEvents' will be stored to the server with the 'islandName_' prefix added. -->
+	<permanentEvents>
+		<event>intro_seen</event>
+		<event>clue_found</event>
+		<event>start_dance</event>
+		<event>won_danceoff</event>
+		<event>caught_mayor</event>
+		<event>blandified_bosko</event>
+		<event>detective_ran</event>
+		<event>blandified_detective</event>
+		<event>got_crystal</event>
+		<event>fate_boring</event>
+		<event>fate_mixed</event>
+		<event>fate_goofy</event>
+		<event>fate_sealed</event>
+		<event>print_mayor</event>
+		<event>print_planner</event>
+		<event>print_fry</event>
+		<event>print_bosko</event>
+		<event>print_bobby</event>
+		<event>print_baker</event>
+	</permanentEvents>
+	<!-- All island items will be converted from their string format into the ints specified here before being stored in the database. -->
+	<itemIdMap>
+		<item id="broken_device">1064</item>
+		<item id="matchbook">1065</item>
+		<item id="pinata_costume">1066</item>
+		<item id="blanding_device">1067</item>
+		<item id="leaf_blower">1068</item>
+		<item id="duster">1069</item>
+		<item id="medal_goofball">1070</item>
+		<item id="case_files">1071</item>
+	</itemIdMap>
+	<firstScene>
+		<scene>game.scenes.goofball.mainStreet.MainStreet</scene>
+		<x>850</x>
+		<y>1010</y>
+		<direction>left</direction>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</firstScene>
+	<!-- Invalidating island for 1.10 -->
+	<medallion>medal_goofball</medallion>
+</island>

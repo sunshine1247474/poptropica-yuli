@@ -1,0 +1,18 @@
+<island>
+	<name>Mission Atlantis 2</name>
+	<island>deepDive2</island>
+	<gameVersion>AS3</gameVersion>
+	<islandFolder>scenes/map/map/islands/deepDive2/</islandFolder>
+	<showProgress>true</showProgress>
+	<mobileVersion>3.2.0</mobileVersion>
+	<membersOnly>false</membersOnly>
+	<!--<notification>For members only!</notification>-->
+	<pages>
+		<page class="game.scenes.map.map.groups.IslandPage">
+			<properties>
+				<pageFolder>island/</pageFolder>
+			</properties>
+		</page>
+	</pages>
+	
+</island>

@@ -1,0 +1,16 @@
+<island>
+	<name>Zomberry Hero Special Event</name>
+	<island>zomberry2</island>
+	<gameVersion>AS3</gameVersion>
+	<islandFolder>scenes/map/map/islands/zomberry2/</islandFolder>
+	<numEpisodes>0</numEpisodes>
+	<showProgress>false</showProgress>
+	<mobileVersion>10.0.0</mobileVersion> <!-- suppressed for mobile -->
+	<pages>
+		<page class="game.scenes.map.map.groups.IslandPage">
+			<properties>
+				<pageFolder>island/</pageFolder>
+			</properties>
+		</page>
+	</pages>
+</island>

@@ -1,0 +1,151 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="carpet" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x330066" id="counter" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit color="0xff0000" id="furniture" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1000</y>
+			</velocity>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="robot_following">Would you please stop following me around!</statement>
+	</character>
+	
+    <character id="char1">
+    	<statement link="medallion">Welcome home. I've been waiting for you.</statement>
+    	<statement id="medallion" triggerEventArgs="medalTime" triggerEvent="giveItem">Take this gold medallion. You've earned it!</statement>
+    	<conversation event="gotItem_medalTime">
+    		<exchange>
+ 				<question>Who are you?</question>
+ 				<answer>I am you 50 years in the future.</answer>
+ 			</exchange>
+ 			<exchange>
+ 				<question>So the future has been saved?</question>
+ 				<answer>You've done your part. But people all around the world have a large part to play too.</answer>
+ 			</exchange>
+    	</conversation>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<skin>
+			<hairColor>0xEEEEEE</hairColor>
+			<facial>old</facial>
+		</skin>
+		<position>
+			<x>1968</x>
+			<y>326</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Bright_Future.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset exclusiveType="true" loop="true" faded="true">room_tone.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset triggeredByEvent="robot_move">robot_move_01_L.mp3</asset>
+	</sound>
+	
+	<sound action="doorOpened" type="effects">
+		<asset>elevator_tube_01.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="furniture">ls_spring_misc_furniture_01.mp3, ls_spring_misc_furniture_02.mp3, ls_spring_misc_furniture_03.mp3</asset>
+		<asset id="carpet">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+		<asset id="counter">ls_linoleum_01.mp3, ls_linoleum_02.mp3</asset>
+		<asset id="baseGround">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="carpet">fs_carpet_01.mp3, fs_carpet_02.mp3, fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+		<asset id="counter">fs_linoleum_01.mp3, fs_linoleum_02.mp3, fs_linoleum_03.mp3, fs_linoleum_04.mp3</asset>
+		<asset id="baseGround">fs_carpet_01.mp3, fs_carpet_02.mp3, fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2095</right>
+		<bottom>690</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>2094</right>
+		<bottom>670</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>110</x>
+			<y>287</y>
+		</defaultPosition>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.time.future.Future</scene>
+		<x>751</x>
+		<y>490</y>
+		<label>
+			<text>EXIT</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

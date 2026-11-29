@@ -1,0 +1,185 @@
+<merged>
+
+<file path="/dialog.xml"><dialogs>
+</dialogs></file>
+<file path="/doors.xml"><doors>
+	<door id="door">
+		<scene>game.scenes.survival2.adMixed1.AdMixed1</scene>
+		<x>1860</x>
+		<y>1050</y>
+		<direction>left</direction>
+		<label>
+			<text>Go Left</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>75</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.survival2.beaverDen.BeaverDen</scene>
+				<x>5300</x>
+				<y>800</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.survival2.trees.Trees</scene>
+				<x>145</x>
+				<y>1460</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+</doors></file>
+<file path="/hits.xml"><hits>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0x00ff00" id="grass" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xD4F0F4" id="snow" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xB7AE9C" id="branch" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xC9C9B7" id="dirt" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0x993300" id="mud" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xcc0000" id="bounce1" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1100</y>
+			</velocity>
+		</component>
+	</hit>
+	
+	<hit color="0xbb0000" id="bounce2" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1100</y>
+			</velocity>
+		</component>
+	</hit>
+	
+	<hit color="0xaa0000" id="bounce3" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1100</y>
+			</velocity>
+		</component>
+	</hit>
+	
+	<hit color="0x990000" id="bounce4" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1100</y>
+			</velocity>
+		</component>
+	</hit>
+	
+	<hit color="0xFF6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	
+	<hit color="0xffff00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+</hits></file>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>fishing_costume</id>
+		<asset>fishing_costume.zip</asset>
+		<x>381</x>
+		<y>404</y>
+		<label>
+			<text>Examine</text>
+			<type>exitDown</type>
+		</label>
+	</item>
+</items></file>
+<file path="/npcs.xml"><npcs>
+</npcs></file>
+<file path="/scene.xml"><scene>
+	<sceneType>shortmain</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>3525</right>
+		<bottom>1482.5</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>-200</top>
+		<right>3520</right>
+		<bottom>1460</bottom>
+	</bounds>
+	<data>items.xml,doors.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths>scenes/survival2/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>3000</x>
+			<y>785</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" loop="true">Survival_2_Main_Theme.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="dirt">fs_dirt_01.mp3,fs_dirt_02.mp3,fs_dirt_03.mp3,fs_dirt_04.mp3</asset>
+		<asset id="mud">fs_mud_01.mp3,fs_mud_02.mp3,fs_mud_03.mp3,fs_mud_04.mp3</asset>
+		<asset id="grass">fs_grass_01.mp3,fs_grass_02.mp3,fs_grass_03.mp3,fs_grass_04.mp3</asset>
+		<asset id="snow">fs_snow_01.mp3,fs_snow_02.mp3,fs_snow_03.mp3,fs_snow_04.mp3</asset>
+		<asset id="branch">fs_tree_01.mp3,fs_tree_02.mp3,fs_tree_03.mp3,fs_tree_04.mp3</asset>
+		<asset id="baseGround">fs_dirt_01.mp3,fs_dirt_02.mp3,fs_dirt_03.mp3,fs_dirt_04.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="dirt">ls_dirt_01.mp3,ls_dirt_02.mp3</asset>
+		<asset id="mud">ls_mud_01.mp3,ls_mud_02.mp3</asset>
+		<asset id="grass">ls_grass_01.mp3,ls_grass_02.mp3</asset>
+		<asset id="snow">ls_snow_01.mp3,ls_snow_02.mp3</asset>
+		<asset id="branch">ls_tree_01.mp3,ls_tree_02.mp3</asset>
+		<asset id="bounce1">ls_bounce_01.mp3,ls_bounce_02.mp3</asset>
+		<asset id="bounce2">ls_bounce_01.mp3,ls_bounce_02.mp3</asset>
+		<asset id="bounce3">ls_bounce_01.mp3,ls_bounce_02.mp3</asset>
+		<asset id="bounce4">ls_bounce_01.mp3,ls_bounce_02.mp3</asset>
+		<asset id="baseGround">ls_dirt_01.mp3,ls_dirt_02.mp3</asset>
+	</sound>
+</sounds></file>
+
+</merged>

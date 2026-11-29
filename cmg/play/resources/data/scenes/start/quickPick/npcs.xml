@@ -1,0 +1,121 @@
+<npcs>
+	<npc id="Pumpkin Smash" card="3850">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xF4B99F</skinColor>
+			<hairColor>0xFFC255</hairColor>
+			<mouth>pshedevil</mouth>
+			<hair>store_pumpkin_smash</hair>
+			<pants>store_pumpkin_smash</pants>
+			<shirt>store_pumpkin_smash</shirt>
+			<overshirt>store_pumpkin_smash</overshirt>
+			<eyesState>open</eyesState>
+		</skin>
+	</npc>
+	
+	<npc id="Coolin Dude" card="3695">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0x745231</skinColor>
+			<hairColor>0x664200</hairColor>
+			<mouth>1</mouth>
+			<marks>store_aug_b2</marks>
+			<facial>store_aug_b2</facial>
+			<pants>kicker_halfpipe</pants>
+			<shirt>1</shirt>
+			<overshirt>store_aug_b2</overshirt>
+			<eyesState>squint</eyesState>
+		</skin>
+	</npc>
+	
+	<npc id="Snug Vibes" card="3851">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xFFAE92</skinColor>
+			<hairColor>0x513220</hairColor>
+			<marks>ppromqueen1</marks>
+			<mouth>15</mouth>
+			<facial>store_snug_vibes</facial>
+			<hair>store_snug_vibes</hair>
+			<pants>store_snug_vibes</pants>
+			<shirt>store_snug_vibes</shirt>
+			<eyesState>squint</eyesState>
+		</skin>
+	</npc>
+	
+	<npc id="Floral Spring" card="3760">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0x8C5D3C</skinColor>
+			<hairColor>0x330F09</hairColor>
+			<mouth>ppunkgirl1</mouth>
+			<facial>store_floral_spring_dress</facial>
+			<hair>store_floral_spring_dress</hair>
+			<shirt>store_floral_spring_dress</shirt>
+			<pants>hazmat1</pants>
+			<item>store_white_purse</item>
+			<eyesState>open</eyesState>
+		</skin>
+	</npc>
+	
+	<npc id="Summer Vibes" card="3696">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xF7C792</skinColor>
+			<hairColor>0x190909</hairColor>
+			<mouth>sponsor_selenag</mouth>
+			<marks>bl_promqueenc3</marks>
+			<hair>store_aug_g1</hair>
+			<shirt>store_aug_g1</shirt>
+			<pants>store_aug_g1</pants>
+			<eyesState>open</eyesState>
+		</skin>
+	</npc>
+	
+	<npc id="Lightning Knight" card="3304">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xEAA16E</skinColor>
+			<hairColor>0xFFC255</hairColor>
+			<mouth>2</mouth>
+			<facial>lightningknight</facial>
+			<hair>1</hair>
+			<shirt>lightningknight</shirt>
+			<pants>lightningknight</pants>
+			<pack>lightningknight</pack>
+			<item>lightningknightsword</item>
+			<eyeState>open</eyeState>
+		</skin>
+	</npc>
+	
+	<npc id="Water Fight" card="3814">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFCC66</skinColor>
+			<hairColor>0x26170D</hairColor>
+			<mouth>wwprospector</mouth>
+			<shirt>store_water_fight</shirt>
+			<hair>store_water_fight</hair>
+			<facial>store_water_fight</facial>
+			<item>store_water_fight</item>
+			<pants>store_water_fight</pants>
+			<eyeState>squint</eyeState>
+		</skin>
+	</npc>
+	
+	<npc id="Cool Blade" card="3880">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xCC8758</skinColor>
+			<hairColor>0xFFF09D</hairColor>
+			<mouth>gardener</mouth>
+			<facial>store_fashion_ninja</facial>
+			<marks>store_fashion_ninja</marks>	
+			<pants>sears4</pants>
+			<hair>store_fashion_ninja</hair>
+			<overshirt>store_fashion_ninja</overshirt>
+			<item>store_fashion_ninja</item>
+			<eyesState>squint</eyesState>
+		</skin>
+	</npc>
+</npcs>

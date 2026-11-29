@@ -1,0 +1,328 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+			<hit color="0xffff00" id="ceiling">
+				<component type="ceiling"/>
+			</hit>
+			<hit color="0xC2D6D6" id="stone" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xF4DFA3" id="metal" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x333333" id="floor" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit id="baseGround" platform="true">
+				<component type="platform"/>
+			</hit>
+				<hit color="0x993399" id="bounce" platform="true">
+		<component type="bounce">
+					<velocity>
+						<x>0</x>
+						<y>-900</y>
+					</velocity>
+				</component>
+			</hit>
+		</hits>
+	</file>
+	<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement>Locked, there is a buzzer, but I don't know anyone here.</statement>
+				<statement event="clue_found" link="afk">Room 7.</statement>
+				<statement id="afk" link="missing">I guess she's out following some other lead.</statement>
+				<statement id="missing">I should try collecting more prints in the mean time.</statement>
+				<statement event="collected_all_prints">Room 7.</statement>
+				<statement event="detective_ran">Gotta go after Gram.</statement>
+				<statement triggeredByEvent="cant_use_leaf_blower">I don't think this is of any use here.</statement>
+			</character>
+			<character id="baker">
+				<conversation>
+					<exchange>
+						<question>What kind of bread do you have?</question>
+						<answer link="try">Gray.</answer>
+					</exchange>
+				</conversation>
+				<conversation id="try">
+					<exchange>
+						<question>I guess I'll try one...gray...bread please.</question>
+						<answer link="rock" triggerEvent="triggerEvent" triggerEventArgs="setPart-item-goofball_blandbread">Here.</answer>
+					</exchange>
+				</conversation>
+				<conversation id="rock">
+					<exchange>
+						<question>This looks hard as a rock.</question>
+						<answer triggerEvent="triggerEvent" triggerEventArgs="cut_off">Supposed to be. Carbs are bad for you.</answer>
+					</exchange>
+				</conversation>
+				<conversation event="cut_off">
+					<exchange>
+						<question>Guess I'll give the bread a second try.</question>
+						<answer link="what">I'm cutting you off.</answer>
+					</exchange>
+				</conversation>
+				<conversation id="what">
+					<exchange>
+						<question>What gives!</question>
+						<answer triggerEvent="triggerEvent" triggerEventArgs="give_up">Go find some gray vegetables to balance out your diet.</answer>
+					</exchange>
+				</conversation>
+				<statement event="give_up" triggerEvent="triggerEvent" triggerEventArgs="setPart-item-tea">Just take the bread and leave. You're a lost cause, bread fiend.</statement>
+			</character>
+		</dialogs>
+	</file>
+	<file path="/npcs.xml">
+		<npcs>
+			<npc id="baker" variant="movieclip">
+				<movieClip>scenes/goofball/dullsville/baker_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>2220</x> <!-- from left edge of ad unit -->
+					<y>1045</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="gram" event="detective_ran">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0x909090</skinColor>
+					<hairColor>0xfffbd7</hairColor>
+					<eyeState>casual</eyeState>
+					<mouth>1</mouth>
+					<facial>goofball_gramston_head</facial>
+					<hair>goofball_blandston</hair>
+					<pants>goofball_blandston</pants>
+					<shirt>goofball_blandston</shirt>
+					<overshirt>goofball_blandston</overshirt>
+				</skin>
+				<position>
+					<x>1050</x>
+					<y>1050</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+			<npc id="mayor_follower" event="caught_mayor">
+				<skin>
+					<gender>male</gender>
+						<skinColor>0x909090</skinColor>
+						<hairColor>0xfffbd7</hairColor>
+						<eyeState>squint</eyeState>
+						<mouth>sponsoredith</mouth>
+						<facial>goofball_mayor_head</facial>
+						<hair>goofball_mayor_bland</hair>
+						<pants>goofball_mayor_bland</pants>
+						<shirt>goofball_mayor_bland</shirt>
+						<overshirt>goofball_roped_mayor</overshirt>
+					</skin>
+				<position>
+					<x>1500</x>
+					<y>1000</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+			<npc id="mayor_follower" event="detective_ran">
+				<skin>
+						<skinColor>0x909090</skinColor>
+						<hairColor>0xfffbd7</hairColor>
+						<eyeState>squint</eyeState>
+						<mouth>sponsoredith</mouth>
+						<facial>goofball_mayor_bland</facial>
+						<hair>goofball_mayor_bland</hair>
+						<pants>goofball_mayor_bland</pants>
+						<shirt>goofball_mayor_bland</shirt>
+						<overshirt>goofball_roped_mayor</overshirt>
+				</skin>
+				<position>
+					<x>1500</x>
+					<y>1000</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+		</npcs>
+	</file>
+	<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">washington_dc_timey_low.mp3</asset>
+			</sound>
+
+		<!--	<sound type="ambient">
+				<asset loop="true">rain_light_loop.mp3</asset>
+			</sound>-->
+			<sound action="doorOpened" type="effects">
+				<asset id="doorThrone">door_hatch_01.mp3</asset>
+			</sound>
+			
+			<sound action="climb" type="effects">
+				<asset allowOverlap="false" id="climb1">rope_strain_02.mp3</asset>
+				<asset allowOverlap="false" id="climb2">rope_strain_02.mp3</asset>
+			</sound>
+			<!-- trying to figure out a way to assign audio to a specific entity -->
+			<sound action="start" type="effects">
+				<asset id="drain" loop="true" modifiers="effects,position">water_flow_01_loop.mp3</asset>
+			</sound>
+
+			<sound action="start" type="ambient">
+				<asset id="river" loop="true" modifiers="ambient,position" baseVolume="3.0">lapping_water_loop.mp3</asset>
+				<asset id="pigAnim" loop="true" modifiers="ambient,position" baseVolume="2.0">AMB_ConstructionWork.mp3</asset>
+			</sound>
+			
+			<sound type="effects">
+				<asset triggeredByEvent="train" baseVolume=".1">train_passing_01.mp3</asset>
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="mud">ls_mud_01.mp3, ls_mud_02.mp3</asset>
+				<asset id="baseGround">ls_concrete_2_01.mp3, ls_concrete_2_02.mp3</asset>
+				<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+				<asset id="stone">ls_concrete_2_01.mp3, ls_concrete_2_02.mp3</asset>
+				<asset id="metal">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+				<asset id="muck">ls_squishy_muck_01.mp3, ls_squishy_muck_02.mp3</asset>
+				<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+				<asset id="concrete">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+				<asset id="gravel">ls_gravel_01.mp3, ls_gravel_02.mp3</asset>
+				<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+				<asset id="root">ls_hard_plastic_01.mp3, ls_hard_plastic_02.mp3</asset>
+				<asset id="tower">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+				<asset id="basket">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+
+			</sound>
+			
+			<sound action="step" type="effects">
+				<asset id="mud">fs_mud_01.mp3, fs_mud_02.mp3, fs_mud_03.mp3, fs_mud_04.mp3</asset>
+				<asset id="baseGround">fs_concrete_2_01.mp3, fs_concrete_2_02.mp3, fs_concrete_2_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="stone">fs_concrete_2_01.mp3, fs_concrete_2_02.mp3, fs_concrete_2_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="metal">fs_general_metal_01.mp3, fs_general_metal_02.mp3, fs_general_metal_03.mp3, fs_general_metal_04.mp3</asset>
+				<asset id="muck">fs_squishy_muck_01.mp3, fs_squishy_muck_02.mp3, fs_squishy_muck_03.mp3, fs_squishy_muck_04.mp3</asset>
+				<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+				<asset id="concrete">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="gravel">fs_gravel_01.mp3, fs_gravel_02.mp3, fs_gravel_03.mp3, fs_gravel_04.mp3</asset>
+				<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+				<asset id="root">fs_hard_plastic_01.mp3, fs_hard_plastic_02.mp3, fs_hard_plastic_03.mp3, fs_hard_plastic_04.mp3</asset>
+				<asset id="tower">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+				<asset id="basket">fs_carpet_01.mp3, fs_carpet_02.mp3, fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>3000</right>
+				<bottom>1155</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>0</left>
+				<top>0</top>
+				<right>3000</right>
+				<bottom>1100</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,vendor_cart.xml</data>
+			<assets>bundle.zip</assets>
+			<layers>
+				<layer hit="true" extraAnimLayer="true">
+					<asset>interactive2.zip</asset>
+				</layer>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer>
+					<asset>foreground.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<defaultPosition>
+					<x>2808</x>
+					<y>1055</y>
+				</defaultPosition>
+				<defaultDirection>left</defaultDirection>
+			</player>
+		</scene>
+	</file>
+	<file path="/doors.xml">
+		<doors>
+			<door id="door_mainstreet">
+				<scene>game.scenes.goofball.adstreet.Adstreet</scene>
+				<x>145</x>
+				<y>980</y>
+				<direction>right</direction>
+				<label>
+					<text>Go Right</text>
+					<type>exitRight</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+				<connectingSceneDoors>
+					<door id="door2">
+						<scene>game.scenes.goofball.dullsville.Dullsville</scene>
+						<x>2800</x>
+						<y>1100</y>
+						<direction>left</direction>
+					</door>
+					<door id="door1">
+						<scene>game.scenes.goofball.mainStreet.MainStreet</scene>
+						<x>145</x>
+						<y>1144</y>
+						<direction>right</direction>
+					</door>
+				</connectingSceneDoors>
+			</door>
+			<!-- would like to associate art with this door so that they appear at the same time-->
+			<door id="door_underground" event="detective_ran">
+				<scene>game.scenes.goofball.subway.Subway</scene>
+				<x>400</x>
+				<y>100</y>
+				<label>
+					<text>Enter</text>
+					<type>exitDown</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+			<door id="door_sane_assylum">
+				<scene>game.scenes.goofball.saneAssylum.SaneAssylum</scene>
+				<x>1015</x>
+				<y>1845</y>
+				<label>
+					<text>Enter</text>
+					<type>exit3D</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

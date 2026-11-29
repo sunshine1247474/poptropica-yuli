@@ -1,0 +1,335 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>pole</id>
+		<asset>pole.zip</asset>
+		<x>1550</x>
+		<y>387</y>
+		<label>
+			<type>click</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit id="horse" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x993366" id="inSlide" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xCC0099" id="slideTop" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x6633ff" id="swing" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFFCC66" id="stairs" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x993300" id="ground" platform="true">
+		<component type="platform"/>	
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>	
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+    <character id="player">
+		<statement id="boy">There must be a way to get that boy out of there...</statement>
+		<statement id="bear">Great -- now Total is stuck in there!</statement>
+		<statement id="total_stuck">How am I supposed to shake a polar bear out of a slide?</statement>
+		<statement linkEntityId="rollo" id="quiz" link="round1">I heard there was a pop quiz scheduled for tomorrow.</statement>
+		<statement id="wait">Uh, hold on, I think I got that last part wrong.</statement>
+		<statement id="clogged">I better clear out the slide first or I could get stuck too.</statement>
+		
+		<statement linkEntityId="molly" id="help" link="brave">Is there anything I can help with?</statement>
+		<statement linkEntityId="molly" id="vote" link="cat">Thanks for the vote of confidence. What do you need help with?</statement>
+		<statement linkEntityId="molly" id="buy" link="coins">Why can't you just buy something from the machine?</statement>
+		<statement linkEntityId="molly" id="take" link="shoes">I'll take the money and figure something out.</statement>
+		<statement id="find_shoes" triggerEventArgs="unlock" triggerEvent="triggerEvent">Shoes? Timmy might have a pair stashed at his headquarters</statement>
+	<!-- <statement id="round1" link="round2" linkEntityId="rollo">It gets even worse!</statement> -->
+	<!-- <statement id="round1_2" link="round2" linkEntityId="rollo">Oh. Well, what until you hear what's next.</statement><statement id="round1_3" link="round2" linkEntityId="rollo">Really? You might not be so happy to hear about the format.</statement> -->
+		
+	<!--<statement id="round2" link="round3" linkEntityId="rollo">Yeah, and wait until you find out about the time limit!</statement> <statement id="round2_2" link="round3" linkEntityId="rollo">Maybe not with a strict time limit.</statement><statement id="round2_3" link="round3" linkEntityId="rollo">Hard to write an essay within the time limit.</statement> -->
+		<statement linkEntityId="rollo" id="round1" link="round2">Yeah, and wait until you find out about the time limit!</statement>
+		<statement linkEntityId="rollo" id="round2" link="round3">There's one more twist you won't believe.</statement>
+	 <!--<statement id="round3">One last thing...</statement>  link="round4" linkEntityId="rollo"  -->
+		
+		<statement linkEntityId="rollo" id="mistaken" triggerEventArgs="such_relief" link="oh" triggerEvent="triggerEvent">Oh, sorry, I was thinking of next week.</statement>
+		
+		<statement linkEntityId="molly" id="buy_these" link="deal">Can I interest you in a fine pair of gently used shoes?</statement>
+		<statement id="this_yours">I believe this is the feline you were looking for?</statement>
+		<statement linkEntityId="molly" id="found_them" link="slouch">Timmy's pants are in the back of that truck!</statement>
+		<statement id="no_time" triggerEventArgs="on_tower" triggerEvent="triggerEvent">It's up to me to investigate, then.</statement>
+    </character>
+    
+    <character id="rollo">
+    	<statement id="school">I haven't been down the slide yet, there is always a line at recess.</statement>
+			<statement linkEntityId="player" id="help" link="boy">Help! I'm stuck!</statement>
+			<statement id="thanks">Thanks! I hate cramped places.</statement>
+			<statement id="garbanzo">Please. Some silly getup won't frighten me. The only thing I'm scared of is a bad grade!</statement>
+			
+			<statement id="round1" link="convo1">A pop quiz? Oh no! Do you know what subject?</statement>
+			<conversation id="convo1">
+				<exchange>
+					<question>Geography.</question>
+					<answer triggerEventArgs="over" triggerEvent="triggerEvent">No problem. Geography is my best subject.</answer>
+				</exchange>
+				<exchange>
+					<question triggerEventArgs="higher" triggerEvent="triggerEvent">English.</question>
+					<answer linkEntityId="player" link="round1">That's my worst subject!</answer>
+				</exchange>
+				<exchange>
+					<question>Math.</question>
+					<answer triggerEventArgs="over" triggerEvent="triggerEvent">Math? Could be worse.</answer>
+				</exchange>
+			</conversation>
+		
+			<!-- ><statement id="round2" link="convo2">What is the format of the test?</statement><conversation id="convo2"><exchange><question>Multiple Choice.</question><answer triggerEvent="triggerEvent" triggerEventArgs="over">Hmm. Not too hard to fake your way through one of those.</answer></exchange><exchange><question>Essay.</question><answer triggerEvent="triggerEvent" triggerEventArgs="over">That's perfect. Essays are my forte!</answer></exchange><exchange><question triggerEvent="triggerEvent" triggerEventArgs="higher">Short Answer.</question><answer link="round2" linkEntityId="player">Oh no! Nothing's tougher than a test of pure knowledge.</answer></exchange></conversation> -->
+			
+			<statement id="round2" link="convo2">Why, what's with the time limit?</statement>
+			<conversation id="convo2">
+				<exchange>
+					<question>It takes half an hour.</question>
+					<answer triggerEventArgs="over" triggerEvent="triggerEvent">I don't see a problem there.</answer>
+				</exchange>
+				<exchange>
+					<question>It's an hour-long test!</question>
+					<answer triggerEventArgs="over" triggerEvent="triggerEvent">I love long tests. More time to think!</answer>
+				</exchange>
+				<exchange>
+					<question triggerEventArgs="higher" triggerEvent="triggerEvent">It's only ten minutes long.</question>
+					<answer linkEntityId="player" link="round2">Ten minutes? What if I don't answer all the questions in time?</answer>
+				</exchange>
+			</conversation>
+			
+  		<!-- <statement id="round4" link="convo4">What kind of twist could there possibly be?</statement><conversation id="convo4"><exchange><question triggerEvent="triggerEvent" triggerEventArgs="higher">The test is to be given orally.</question><answer link="round4" linkEntityId="player">You mean I have to stand up in front of the class?</answer></exchange><exchange><question>The test is to be done in groups.</question><answer triggerEvent="triggerEvent" triggerEventArgs="over">Depending on the group, that could be okay.</answer></exchange><exchange><question>The test is to be done in silence.</question><answer triggerEvent="triggerEvent" triggerEventArgs="over">Perfect. Just me and my thoughts.</answer></exchange></conversation> -->
+			
+			<statement id="round3" link="convo3">What else could there possibly be?</statement>
+			<conversation id="convo3">
+				<exchange>
+					<question triggerEventArgs="higher" triggerEvent="triggerEvent">This test will go on your permanent record!</question>
+					<answer triggerEventArgs="end_test" triggerEvent="triggerEvent">Oh nooooo!</answer>
+				</exchange>
+				<exchange>
+					<question>This quiz makes up 10% of your grade.</question>
+					<answer triggerEventArgs="over" triggerEvent="triggerEvent">10% is a lot… but not that much.</answer>
+				</exchange>
+				<exchange>
+					<question>This quiz is strictly pass/fail.</question>
+					<answer triggerEventArgs="over" triggerEvent="triggerEvent">Whew! That's a relief.</answer>
+				</exchange>
+			</conversation>
+			
+			<statement linkEntityId="player" id="must_study" link="mistaken">Arghhh! I need to study!</statement>
+			<statement id="oh">Oh. What a relief!</statement>
+			<statement id="relief">I'm going to be ready for that quiz!</statement>
+			<statement id="distracted">I didn't know polar bears had such good coordination. Maybe he could teach me a few steps.</statement>
+    </character>
+    
+    <character id="molly">
+		<statement linkEntityId="player" id="where" link="help">Where's Timmy? Where, oh where? I need Timmy's help!</statement>
+		<statement linkEntityId="player" id="brave" link="vote">You don't look as brave as Timmy, or half as good-looking, but beggars can't be choosers.</statement>
+		<statement linkEntityId="player" id="cat" link="buy">It's my cat, Senor Burrito! She's stuck in the vending machine at the bowling alley!</statement>
+		<statement linkEntityId="player" id="coins" triggerEventArgs="mollys_onto_you, true" link="take" triggerEvent="triggerEvent">It only takes coins, and I only have bills!</statement>
+		<statement linkEntityId="player" id="shoes" link="find_shoes">Does that usually work for you? I'll buy something -- shoes, maybe -- but I'm not giving away my allowance.</statement>
+		
+		<statement id="spend_cash">I'll buy something -- shoes, maybe -- but I'm not giving away my allowance.</statement>
+		<statement id="deal" triggerEventArgs="trade_shoes" triggerEvent="triggerEvent">You've got a deal!</statement>
+		
+		<statement id="wheres_the_cat">Well, you have the money. Where is Senor Burrito?</statement>
+		<statement id="the_best">I was wrong about you! Next time, I'm coming to you first.</statement>
+		<statement id="likes_you">Mr. Burrito and I will never forget what you did for us.</statement>
+		
+		<statement linkEntityId="player" id="slouch" link="no_time">I'd say ask Timmy, but I think he's still on the tower.</statement>
+		<statement id="tower">Timmy will lose all his clients if he doesn't stop playing around on that tower.</statement>
+		<statement id="tired">So much has happened, I need a shopping spree to calm my nerves.</statement>
+		<statement id="distracted">Oh goodness, is the circus in town? I love circus acts!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="rollo" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/rollo.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+		<!-- <x>955</x> -->
+			<x>720</x>
+			<y>690</y>
+		</position>
+		<direction>left</direction>
+	</npc>
+	
+	<npc event="got_detective_log_page_5" id="molly" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/molly.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>-100</x><!-- 630</x> -->
+			<y>690</y>
+		</position>
+		<direction>left</direction>
+	</npc>
+	
+	<npc id="total" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/total.zip</movieClip>
+		<position>
+			<x>-100</x>
+			<y>695</y>
+		</position>
+		<direction>right</direction>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">timmy_failure_main_theme.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset loop="true">sunny_clear_day_02_loop.mp3</asset>
+	</sound>
+
+	<sound action="trigger" type="effects">
+		<asset id="cat">cat_purring_01_loop.mp3</asset>
+		<asset id="horse">creaky_metal_02.mp3</asset>
+	</sound>
+	<sound action="trigger_out" type="effects">
+		<asset id="cat">cat_purring_01_loop.mp3</asset>
+		<asset id="horse">creaky_metal_01.mp3</asset>
+	</sound>
+	
+	<sound action="panic1" type="effects">
+		<asset modifiers="position" id="rollo" loop="true">whack_03.mp3</asset>
+	</sound>
+	<sound action="panic2" type="effects">
+		<asset modifiers="position" id="rollo" loop="true">whack_02.mp3</asset>
+	</sound>
+	<sound action="panic3" type="effects">
+		<asset modifiers="position" id="rollo" loop="true">whack_01.mp3</asset>
+	</sound>
+	
+	<sound action="drive" type="effects">
+		<asset modifiers="position" id="garbageTruck">tractor_01_loop.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="horse">ls_hard_plastic_01.mp3, ls_hard_plastic_02.mp3</asset>
+		<asset id="inSlide">ls_hollow_plastic_01.mp3, ls_hollow_plastic_02.mp3</asset>
+		<asset id="slideTop">ls_hollow_plastic_01.mp3, ls_hollow_plastic_02.mp3</asset>
+		<asset id="swing">ls_thin_metal_01.mp3, ls_thin_metal_02.mp3</asset>
+		<asset id="stairs">ls_metal_shelf_01.mp3, ls_metal_shelf_02.mp3</asset>
+		<asset id="ground">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="horse">fs_hard_plastic_01.mp3, fs_hard_plastic_02.mp3, fs_hard_plastic_03.mp3, fs_hard_plastic_04.mp3</asset>
+		<asset id="inSlide">fs_hollow_plastic_01.mp3, fs_hollow_plastic_02.mp3, fs_hollow_plastic_01.mp3, fs_hollow_plastic_02.mp3</asset>
+		<asset id="slideTop">fs_hollow_plastic_01.mp3, fs_hollow_plastic_02.mp3, fs_hollow_plastic_01.mp3, fs_hollow_plastic_02.mp3</asset>
+		<asset id="swing">fs_thin_metal_01.mp3, fs_thin_metal_02.mp3, fs_thin_metal_03.mp3, fs_thin_metal_04.mp3</asset>
+		<asset id="stairs">fs_metal_shelf_01.mp3, fs_metal_shelf_02.mp3, fs_metal_shelf_03.mp3, fs_metal_shelf_04.mp3</asset>
+		<asset id="ground">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2400</right>
+		<bottom>740</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>0</top>
+		<right>2500</right>
+		<bottom>695</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,items.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/timmy/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<!-- <x>2200</x> --><x>600</x>
+			<y>685</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorTimmyStreet">
+		<scene>game.scenes.timmy.adStreet3.AdStreet3</scene>
+		<x>1274</x>
+		<y>1040</y>
+		<label>
+			<text>Go Left</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>80</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<direction>left</direction>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.timmy.timmysStreet.TimmysStreet</scene>
+				<x>4000</x>
+				<y>940</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.timmy.school.School</scene>
+				<x>150</x>
+				<y>695</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	
+	<door id="doorMainStreet">
+		<scene>game.scenes.timmy.adMixed2.AdMixed2</scene>
+		<x>70</x>
+		<y>1040</y>
+		<label>
+			<text>Go Right</text>
+			<type>exitRight</type>
+			<offset>
+				<x>-80</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<direction>right</direction>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.timmy.school.School</scene>
+				<x>2200</x>
+				<y>690</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.timmy.mainStreet.MainStreet</scene>
+				<x>180</x>
+				<y>1560</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+</doors></file>
+
+</merged>

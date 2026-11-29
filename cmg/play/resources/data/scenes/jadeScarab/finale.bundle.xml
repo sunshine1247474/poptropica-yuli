@@ -1,0 +1,75 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit id="baseGround" platform="true">
+				<component type="platform"/>
+			</hit>
+		</hits>
+	</file>
+	<file path="/sounds.xml">
+		<sounds>
+	<sound type="music">
+		<asset>arabian_twang2.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset loop="true" baseVolume=".3">cave_temple.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<asset triggeredByEvent="dig1">dirt_break_05.mp3</asset>
+		<asset triggeredByEvent="dig2">stone_break_04.mp3</asset>
+		<asset triggeredByEvent="dig3">stone_break_01.mp3</asset>
+		<asset triggeredByEvent="pop">pop_01.mp3</asset>
+		<asset triggeredByEvent="diddy">important_item.mp3</asset>
+		<asset triggeredByEvent="jump">whoosh_09.mp3</asset>
+		<asset triggeredByEvent="land">ls_sand_01.mp3</asset>
+		<asset triggeredByEvent="bonk">getHit.mp3</asset>
+		<asset triggeredByEvent="eyes">laser_transform_music.mp3</asset>
+		<asset triggeredByEvent="glow">thunder_big_clap_01.mp3</asset>
+		<asset triggeredByEvent="blast">lightning_strike_02.mp3</asset>
+		<asset triggeredByEvent="scarab_smack">arrow_hit_rock_01.mp3</asset>
+		<asset triggeredByEvent="glow2">laser_transform2.mp3</asset>
+		<asset triggeredByEvent="jingle">arabian_twang1.mp3</asset>
+		<asset triggeredByEvent="leap">whoosh_08.mp3</asset>
+		<asset triggeredByEvent="cat_land">fs_fine_sand_01</asset>
+		<asset triggeredByEvent="leap2">whoosh_06.mp3</asset>
+	</sound>
+</sounds>
+	</file>
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>-100</left>
+				<top>-100</top>
+				<right>2150</right>
+				<bottom>985</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>-100</left>
+				<top>-100</top>
+				<right>2008</right>
+				<bottom>929</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,vendor_cart.xml</data>
+			<assets>bundle.zip</assets>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<defaultPosition>
+					<x>-50</x>
+					<y>-25</y>
+				</defaultPosition>
+				<defaultDirection>left</defaultDirection>
+				<scale>.6</scale>
+			</player>
+		</scene>
+	</file>
+
+</merged>

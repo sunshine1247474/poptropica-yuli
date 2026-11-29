@@ -1,0 +1,572 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>matchbook</id>
+		<asset>matchbook.zip</asset>
+		<x>1712</x>
+		<y>500</y>
+		<label>
+			<text>Examine</text>
+			<type>click</type>
+		</label>
+	</item>
+	<item>
+		<id>broken_device</id>
+		<asset>broken_device.zip</asset>
+		<x>1634</x>
+		<y>460</y>
+		<label>
+			<text>Examine</text>
+			<type>click</type>
+		</label>
+	</item>
+</items></file>
+	<file path="/hits.xml">
+		<hits>
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+			<hit color="0xffff00" id="ceiling">
+				<component type="ceiling"/>
+			</hit>
+			<hit color="0x333333" id="floor" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x66FFCC" id="wet" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x993300" id="gravel" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x006633" id="grass" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x330000" id="wood" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xC0D4D4" id="stone" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xF4DFA3" id="metal" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xFF2BE5" id="carpet" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit id="baseGround" platform="true">
+				<component type="platform"/>
+			</hit>
+		</hits>
+	</file>
+	<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<!--<statement id="anyone">Hmm so the doctor could be anyone on the island, not just a "bland" person.</statement>-->
+				<statement triggeredByEvent="gotItem_broken_device" link="show">This thing is broken, but a book of matches from The Crazy Club sounds like a lead.</statement>
+				<statement id="show">I should show this to Detective Gram.</statement>
+				<statement triggeredByEvent="cant_use_leaf_blower">I don't think this is of any use here.</statement>
+			</character>
+			<character id="mayor">
+				<conversation>
+					<exchange>
+						<question>What happened?</question>
+						<answer triggerEvent="triggerEvent" triggerEventArgs="showHat">They came into city hall and turned everything bland with that gizmo! Look for yourself!</answer>
+					</exchange>
+					<exchange>
+						<question>Who did this?</question>
+						<answer>Dr. Blandston! The Doc's been turning our beloved, goofy island into a boring, overly dramatic, wasteland devoid of color and whimsy!</answer>
+					</exchange>
+					<exchange>
+						<question>Are you doing anything about it?</question>
+						<answer>Detective Gram is on the case! She may be awfully drab as well but...she's a detective!</answer>
+					</exchange>
+				</conversation>
+				<conversation event="clue_found">
+					<exchange>
+						<question>I need to get your thumb print, Mr. Mayor.</question>
+						<answer triggerEvent="triggerEvent" triggerEventArgs="print_mayor,true">Oh? I see... Lucky for you– I'm all thumbs!</answer>
+					</exchange>
+				</conversation>
+				<conversation event="print_mayor"><!-- could and probably should be something entirely different -->
+					<exchange>
+						<question>What happened?</question>
+						<answer triggerEvent="triggerEvent" triggerEventArgs="showHat">They came into city hall and turned everything bland with that gizmo! Look for yourself!</answer>
+					</exchange>
+					<exchange>
+						<question>Who did this?</question>
+						<answer>Dr. Blandston! The Doc's been turning our beloved, goofy island into a boring, overly dramatic, wasteland devoid of color and whimsy!</answer>
+					</exchange>
+					<exchange>
+						<question>Are you doing anything about it?</question>
+						<answer>Detective Gram is on the case! She may be awfully drab as well but...she's a detective!</answer>
+					</exchange>
+				</conversation>
+			</character>
+			<character id="detective">
+				<statement lockInput="true" link="accuse">Where were you the night of, well, a half hour ago?</statement>
+				<conversation lockInput="true" id="accuse">
+					<exchange>
+						<question lockInput="true" link="answer" linkEntityId="detective">Uh, not here. Are you accusing me of...do I look bland to you!?</question>
+					</exchange>
+				</conversation>
+				<statement lockInput="true" id="answer" link="obvious">Do you really want me to answer that?</statement>
+				<statement lockInput="true" id="obvious"  link="search">You're obviously not from this island, I could use your help.</statement>
+				<statement lockInput="true" id="search" triggerEventArgs="search_for_clues" triggerEvent="triggerEvent">Search this building for clues and come back to me once you've found something.</statement>
+				<conversation event="search_for_clues">
+					<exchange>
+						<question>What is going on, exactly?</question>
+						<answer link="prefer">A perp going by the name of "Dr. Blandston" has been transforming the Island into a dreary place.</answer>
+					</exchange>
+					<exchange>
+						<question>What should I look for?</question>
+						<answer>Clues and information. We are looking for anything that could lead to the doctor's identity.</answer>
+					</exchange>
+					<exchange>
+						<question>How long has this been happening?</question>
+						<answer>Seems like I've been on this case forever.</answer>
+					</exchange>
+				</conversation>
+				<statement id="prefer">I may prefer it, to be honest, but it's got a lot of folks scared.</statement>
+				<statement lockInput="true" event="gotItem_broken_device" link="cc">Well, well Kid! Looks like there's a detective in you after all.</statement>
+				<statement lockInput="true" id="cc" link="split">The Crazy Club. Ya know if half the people on this island weren't already crazy, that'd be the first place I would look.</statement>
+				<statement lockInput="true" id="split" link="buzz" triggerEvent="giveItem" triggerEventArgs="case_files">From here on out we should split up. I need you to collect 4 remaining thumb prints for my case file.</statement>
+				<statement lockInput="true" id="buzz" triggerEvent="triggerEvent" triggerEventArgs="clue_found,true">Start with the mayor and the guy upstairs, then visit me at the Dreary Building in Dullsville. Room 7, I'll buzz you in at the door.</statement>
+			</character>
+			<character id="guard">
+				<conversation>
+					<exchange>
+						<question>Did you see the doctor?</question>
+						<answer>Yeah, they zapped the color right outta the building!</answer>
+					</exchange>
+					<exchange>
+						<question>Can you describe them?</question>
+						<answer>How can you describe someone so boring? They looked like anybody.</answer>
+					</exchange>
+				</conversation>
+			</character>
+			<character id="bland1">
+				<statement link="bucky">I hope this investigation ends soon.</statement>
+				<statement id="bucky">There's a new Bucky Lucas biography streaming.</statement>
+			</character>
+			<character id="goofy1">
+				<statement>He's just so...boring now...</statement>
+			</character>
+			<character id="goofy2">
+				<statement>There there, we'll get you back to your weirdo self soon!</statement>
+			</character>
+			<character id="clerk">
+				<conversation>
+					<exchange>
+						<question>Did you see anything that could help the investigation?</question>
+						<answer link="a">I once saw this movie...what was it called? It started with something...</answer>
+					</exchange>
+				</conversation>
+				<statement id="a" link="b">I think it started with the word "crime"...</statement>
+				<statement id="b" link="c">Yeah, crime. Or was it "investigation"?</statement>
+				<statement id="c" link="d">Anyway, it was about a criminal that stole art from a museum. Really famous art too.</statement>
+				<statement id="d" link="e">They stole a piece by Lichtenstoon, if I'm not mistaken, and I seldom am these days.</statement>
+				<statement id="e" link="f">Really interesting Pop-Artist, that Lichtenstoon. He was born near Pelican Rock, you know.</statement>
+				<statement id="f" link="g">Pelican Rock is home to another famous painter too, by the way. Van Nostrand.</statement>
+				<statement id="g" link="h">Van Nostrand's locked up there, but not the thief in the movie.</statement>
+				<statement id="h" link="i">Anyway, where was I? Oh yes, Lichtenstoon. He painted "The flying girl".</statement>
+				<statement id="i" link="j">I saw the painting once in real life when I was in second grade. Or maybe it was third grade.</statement>
+				<statement id="j" link="k">We went on a field trip to another island to go to the art museum there.</statement>
+				<statement id="k" link="l">Timmy Jenkins put gum in Speedy Runner's hair while we were on the bus.</statement>
+				<statement id="l" link="m">Old Patty, the bus driver, who had worked for the school district for about 10 years, she got real upset.</statement>
+				<statement id="m" link="n">Pulled the whole bus over and gave Timmy a real talking to.</statement>
+				<statement id="n" link="o">I remember because the gum was spearmint flavor and I don't like spearmint.</statement>
+				<statement id="o" link="p">That and the bouncing of the bus made me feel like I would throw up, but I didn't.</statement>
+				<statement id="p" link="q">We saw "the flying girl" at the museum and, ya know what, I didn't like it.</statement>
+				<statement id="q" link="r">I disliked it so much I did throw up.</statement>
+				<statement id="r" link="s">But really I did it for the attention, I was a real goofy kid, not like I am now.</statement>
+				<statement id="s" link="t">So, like I've been saying, this movie was pretty good.</statement>
+				<statement id="t" link="u">You should watch it. I think it will be very helpful for you to learn how to be a real detective.</statement>
+				<statement id="u" link="v">I mean, Gram seems to know what she's doing, but I think she's pretty new at it.</statement>
+				<statement id="v" link="w">You should probably talk to her about it. She's probably seen the movie.</statement>
+				<statement id="w" link="x">I bet she has, detectives really like crime movies.</statement>
+				<statement id="x" link="y">At least I think they would, I've never really asked.</statement>
+				<statement id="y" link="z" triggerEvent="triggerEvent" triggerEventArgs="z">Maybe you two could watch it together.</statement>
+				<statement event="z">I hope that helped.</statement>
+			</character>
+			<character id="planner">
+				<conversation>
+					<exchange>
+						<question>I'm looking for information on Dr. Blandston.</question>
+						<answer>Not much to say. They came in and now everything is in order. Makes my job a lot easier.</answer>
+					</exchange>
+					<exchange>
+						<question>You like being...bland?</question>
+						<answer link="yesterday">Oh yes. I'm a city planner and now everything makes sense.</answer>
+					</exchange>
+				</conversation>
+				<statement id="yesterday">Yesterday we were making room for an underwater taco restaurant. Now it's going to be an above water library.</statement>
+				<conversation event="clue_found">
+					<exchange>
+						<question>Sir, I'll need your thumb print for the investigation.</question>
+						<answer link="however">Very sensible. I'd suspect me too. I very much look forward to the whole island being orderly.</answer>
+					</exchange>
+				</conversation>
+				<statement id="however" link="when">However, before I comply I want to make sure you have this island's best interest in mind.</statement>
+				<statement id="when" triggerEvent="triggerEvent" triggerEventArgs="question1,true" link="question1">If you are going to help this island, you should know even the simplest facts about it.</statement>
+				<statement event="question1" link="answer1">When was it founded?</statement>
+				<conversation id="answer1">
+					<exchange>
+						<question forceOnScreen="true">1976.</question>
+						<answer>That is when we were discovered, not founded.</answer>
+					</exchange>
+					<exchange>
+						<question forceOnScreen="true">Trick question, just this year.</question>
+						<answer>Just because you only discovered it this year, doesn't mean we didn't exist before then.</answer>
+					</exchange>
+					<exchange>
+						<question forceOnScreen="true">1600's.</question>
+						<answer triggerEvent="triggerEvent" triggerEventArgs="question2,true" link="question2">Very close, 1647. The island wasn't always goofy, but its inhabitants have largely forgotten that fact.</answer>
+					</exchange>
+				</conversation>
+				<statement event="question2" link="answer2">Who founded it?</statement>
+				<conversation id="answer2">
+					<exchange>
+						<question forceOnScreen="true">The mayor.</question>
+						<answer>We may be weird here, but even we don't live that long.</answer>
+					</exchange>
+					<exchange>
+						<question forceOnScreen="true">Emperor Thirsty Flame.</question>
+						<answer triggerEvent="triggerEvent" triggerEventArgs="question3,true" link="question3">Yes, they united the island, but the native peoples date as far back as 1000 years before them.</answer>
+					</exchange>
+					<exchange>
+						<question forceOnScreen="true">Xavier.</question>
+						<answer>Incorrect. The island pre-dates our modern concept of adventurers.</answer>
+					</exchange>
+				</conversation>
+				<statement event="question3" link="answer3">Final question, who "discovered" the island?</statement>
+				<conversation id="answer3">
+					<exchange>
+						<question forceOnScreen="true">Xavier</question>
+						<answer link="final">Yes, i'm glad you have taken the time to learn more about our colorful island's history.</answer>
+					</exchange>
+					<exchange>
+						<question forceOnScreen="true">Amelia</question>
+						<answer>I've no idea who that is.</answer>
+					</exchange>
+					<exchange>
+						<question forceOnScreen="true">I did, duh.</question>
+						<answer>Are you sure you aren't from around here? That's a very goofy answer.</answer>
+					</exchange>
+				</conversation>
+				<statement id="final" triggerEvent="triggerEvent" triggerEventArgs="print_planner,true">You've proven enough of an interest in the island to investigate. Here you go.</statement>
+				<conversation event="print_planner">
+					<exchange>
+						<question>I'm looking for information on Dr. Blandston.</question>
+						<answer>Not much to say. They came in and now everything is in order. Makes my job a lot easier.</answer>
+					</exchange>
+					<exchange>
+						<question>You like being...bland?</question>
+						<answer link="yesterday">Oh yes. I'm a city planner and now everything makes sense.</answer>
+					</exchange>
+				</conversation>
+			</character>
+			<character id="director">
+				<conversation>
+					<exchange>
+						<question>Please tell me you have something, anything, useful to the investigation.</question>
+						<answer link="a">Me? Investigation, you say?</answer>
+					</exchange>
+				</conversation>
+				<statement id="a" link="b">I don't know anything about that. I'm a modest, ordinary tree. Nothing to see here!</statement>
+				<statement id="b" link="c">Tell me something, have you ever felt like somebody else? Have you ever come back from a daze and weren't sure where the time went?</statement>
+				<statement id="c" link="d">Where were you then? If you were there wouldn't you recall?</statement>
+				<statement id="d" link="e" triggerEvent="triggerEvent" triggerEventArgs="e">If you weren't there in your daze, who was?</statement>
+				<statement event="e">Who were you then?</statement>
+			</character>
+			<character id="worker">
+				<conversation>
+					<exchange>
+						<question>Can you tell me about what happened?</question>
+						<answer>The Doctor stood in the mayor's office when they activated the device. I think they dropped something.</answer>
+					</exchange>
+				</conversation>
+			</character>
+		</dialogs>
+	</file>
+	<file path="/npcs.xml">
+		<npcs>
+			<npc id="mayor_follower" event="caught_mayor">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0x909090</skinColor>
+					<hairColor>0xfffbd7</hairColor>
+					<eyeState>squint</eyeState>
+					<mouth>sponsoredith</mouth>
+					<facial>goofball_mayor_head</facial>
+					<hair>goofball_mayor_bland</hair>
+					<pants>goofball_mayor_bland</pants>
+					<shirt>goofball_mayor_bland</shirt>
+					<overshirt>goofball_roped_mayor</overshirt>
+				</skin>
+				<position>
+					<x>1500</x>
+					<y>1000</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+			<npc id="mayor_follower" event="detective_ran">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0x909090</skinColor>
+					<hairColor>0xfffbd7</hairColor>
+					<eyeState>squint</eyeState>
+					<mouth>sponsoredith</mouth>
+					<facial>goofball_mayor_bland</facial>
+					<hair>goofball_mayor_bland</hair>
+					<pants>goofball_mayor_bland</pants>
+					<shirt>goofball_mayor_bland</shirt>
+					<overshirt>goofball_roped_mayor</overshirt>
+				</skin>
+				<position>
+					<x>1500</x>
+					<y>1000</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+			<npc id="mayor">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0xdeae6d</skinColor>
+					<hairColor>0xfffbd7</hairColor>
+					<eyeState>squint</eyeState>
+					<mouth>sponsoredith</mouth>
+					<facial>goofball_mayor_goofy</facial>
+					<hair>goofball_mayor_goofy</hair>
+					<pants>goofball_mayor_goofy</pants>
+					<shirt>goofball_mayor_goofy</shirt>
+				</skin>
+				<direction>left</direction>
+				<position>
+					<x>1834</x> <!-- from left edge of ad unit -->
+					<y>1331</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="detective">
+				<skin>
+					<gender>female</gender>
+					<skinColor>0xf2f2f2</skinColor>
+					<hairColor>0xf5c455</hairColor>
+					<eyeState>casual</eyeState>
+					<mouth>detective_gram</mouth>
+					<facial>goofball_gram_bland</facial>
+					<hair>goofball_gram_bland</hair>
+					<pants>goofball_gram_bland</pants>
+					<overpants>empty</overpants>
+					<overshirt>goofball_gram_bland</overshirt>
+				</skin>
+				<position>
+					<x>1537</x> <!-- from left edge of ad unit -->
+					<y>1331</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+			<npc id="guard" variant="movieclip">
+				<movieClip>scenes/goofball/cityHall/security_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>535</x> <!-- from left edge of ad unit -->
+					<y>1349</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="bland1" variant="movieclip">
+				<movieClip>scenes/goofball/cityHall/bland1_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>left</direction>
+				<position>
+					<x>303</x> <!-- from left edge of ad unit -->
+					<y>914</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="goofy1" variant="movieclip">
+				<movieClip>scenes/goofball/cityHall/goofy1_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>258</x> <!-- from left edge of ad unit -->
+					<y>914</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="goofy2" variant="movieclip">
+				<movieClip>scenes/goofball/cityHall/goofy2_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>left</direction>
+				<position>
+					<x>365</x> <!-- from left edge of ad unit -->
+					<y>914</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="clerk" variant="movieclip">
+				<movieClip>scenes/goofball/cityHall/secretaryBland_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>left</direction>
+				<position>
+					<x>3202</x> <!-- from left edge of ad unit -->
+					<y>914</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="planner" variant="movieclip">
+				<movieClip>scenes/goofball/cityHall/planner_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>left</direction>
+				<position>
+					<x>2998</x> <!-- from left edge of ad unit -->
+					<y>500</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="director" variant="movieclip">
+				<movieClip>scenes/goofball/cityHall/parksGoofy_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>535</x> <!-- from left edge of ad unit -->
+					<y>487</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+			<npc id="worker" variant="movieclip">
+				<movieClip>scenes/goofball/cityHall/parksBland_npc.zip</movieClip> <!-- *** Path to NPC zip in quest folder -->
+				<talkMouth>mouth</talkMouth>
+				<direction>right</direction>
+				<position>
+					<x>356</x> <!-- from left edge of ad unit -->
+					<y>483</y> <!-- add 5 pixels to custom Y value -->
+				</position>
+				<faceSpeaker>false</faceSpeaker>
+			</npc>
+		</npcs>
+	</file>
+	<file path="/sounds.xml">
+		<sounds>
+			<!-- handled in code dynamically
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">realms_grass.mp3</asset>
+			</sound>
+			-->
+			<sound action="doorOpened" type="effects">
+				<asset id="doorThrone">door_hatch_01.mp3</asset>
+			</sound>
+			
+			<sound type="effects">
+				<asset triggeredByEvent="bird_out">ls_spring_02.mp3</asset>
+				<asset triggeredByEvent="bird_in">ls_spring_03.mp3</asset>
+				<asset triggeredByEvent="birdChirp">bird_chirp_single_01.mp3</asset>
+				<asset triggeredByEvent="ding2" baseVolume="0.5">churchBell.mp3</asset>
+				<asset triggeredByEvent="ding3" baseVolume="0.2">churchBell.mp3</asset>
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="mud">ls_mud_01.mp3, ls_mud_02.mp3</asset>
+				<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+				<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+				<asset id="stone">ls_concrete_2_01.mp3, ls_concrete_2_02.mp3</asset>
+				<asset id="metal">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+				<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+				<asset id="concrete">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+				<asset id="gravel">ls_gravel_01.mp3, ls_gravel_02.mp3</asset>
+				<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+				<asset id="root">ls_hard_plastic_01.mp3, ls_hard_plastic_02.mp3</asset>
+				<asset id="carpet">ls_carpet_01.mp3, ls_carpet_02.mp3</asset>
+				<asset id="wet">wet_flop_impact_04.mp3, wet_flop_impact_05.mp3</asset>
+
+			</sound>
+			
+			<sound action="step" type="effects">
+				<asset id="mud">fs_mud_01.mp3, fs_mud_02.mp3, fs_mud_03.mp3, fs_mud_04.mp3</asset>
+				<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="stone">fs_concrete_2_01.mp3, fs_concrete_2_02.mp3, fs_concrete_2_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="metal">fs_general_metal_01.mp3, fs_general_metal_02.mp3, fs_general_metal_03.mp3, fs_general_metal_04.mp3</asset>
+				<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+				<asset id="concrete">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="gravel">fs_gravel_01.mp3, fs_gravel_02.mp3, fs_gravel_03.mp3, fs_gravel_04.mp3</asset>
+				<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+				<asset id="root">fs_hard_plastic_01.mp3, fs_hard_plastic_02.mp3, fs_hard_plastic_03.mp3, fs_hard_plastic_04.mp3</asset>
+				<asset id="carpet">fs_carpet_01.mp3, fs_carpet_02.mp3, fs_carpet_03.mp3, fs_carpet_04.mp3</asset>
+				<asset id="wet">wet_flop_impact_01.mp3, wet_flop_impact_02.mp3, wet_flop_impact_03.mp3, wet_flop_impact_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>3372</right>
+				<bottom>1429</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>37</left>
+				<top>37</top>
+				<right>3335</right>
+				<bottom>1340</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,vendor_cart.xml</data>
+			<assets>bundle.zip</assets>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer>
+					<asset>foreground.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<defaultPosition>
+					<x>1687</x>
+					<y>1340</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+	<file path="/doors.xml">
+		<doors>
+			<door id="door_mainstreet">
+				<scene>game.scenes.goofball.mainStreet.MainStreet</scene>
+				<x>1200</x>
+				<y>944</y>
+				<label>
+					<text>Exit</text>
+					<type>exit3D</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

@@ -1,0 +1,210 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="platform" color="0x333333" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="wall" color="0xff6600">
+		<component type="wall"/>
+	</hit>
+	<hit id="ceiling" color="0xffcc00">
+		<component type="ceiling"/>
+	</hit>
+	<hit id="climb" color="0xffff00">
+		<component type="climb"/>
+	</hit>
+	<hit id="trees" color="0x00FF66" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="grass" color="0x006633" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="dirt" color="0x993300" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="stone" color="0xC2D6D6" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="metal" color="0xF4DFA3" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="clay" color="0xFF3366" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="ceramics" color="0x99CCCC" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="sand" color="0xFFA84A" platform="true">
+		<component type="platform"/>
+	</hit>
+		<hit color="0x660000" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+<hit id="ice" color="0xA8CFFF" platform="true">
+		<component type="platform">
+			<friction>
+				<x>1.1</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+	<hit color="0xff0000" id="bounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1000</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit id="water" color="0x0000ff">
+		<!-- This causes a splash on the surface in a defined color range. -->
+		<component type="water">
+			<splashColor1>0x41B6E1</splashColor1>
+			<splashColor2>0x4DCBDE</splashColor2>
+			<density>1</density>
+			<viscosity>.96</viscosity>
+		</component>
+	</hit>
+</hits></file>
+	
+<file path="/dialog.xml"><dialogs>
+	<character id="player">
+		<statement id="statue">Can't go back just yet.</statement>
+		<statement id="hey">Hey you!</statement>
+		<statement id="guess">Guess they can't hear me.</statement>
+		<statement id="why">Hey, why did you take that statue?</statement>
+		<statement triggeredByEvent="fullscreen_end">Why steal your own statue?</statement>
+	</character>
+</dialogs></file>
+	
+<file path="/npcs.xml"><npcs>
+	
+</npcs></file>
+	
+<file path="/sounds.xml"><sounds>
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" baseVolume="1" loop="true">sunny_clear_day_02_loop.mp3</asset>
+	</sound>
+	<sound type="effects" action="impact">
+		<asset id="water">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+		<asset id="platform">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="mp1">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+		<asset id="mp2">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+		<asset id="water">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+		<asset id="trees">ls_leaves_01.mp3, ls_leaves_02.mp3</asset>
+		<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+		<asset id="dirt">ls_dirt_01.mp3, ls_dirt_02.mp3</asset>
+		<asset id="stone">ls_concrete_2_01.mp3, ls_concrete_2_02.mp3</asset>
+		<asset id="metal">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+		<asset id="clay">ls_clay_tile_01.mp3, ls_clay_tile_02.mp3</asset>
+		<asset id="ceramics">ls_linoleum_01.mp3, ls_linoleum_02.mp3</asset>
+		<asset id="sand">ls_sand_01.mp3, ls_sand_02.mp3</asset>
+		<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+		<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+
+	</sound>
+	<sound type="effects" action="step">
+		<asset id="water">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3, fs_swim_water_01.mp3, fs_swim_water_02.mp3, fs_swim_water_03.mp3</asset>
+		<asset id="platform">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="mp1">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+		<asset id="mp2">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+		<asset id="water">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3, fs_swim_water_01.mp3, fs_swim_water_02.mp3, fs_swim_water_03.mp3</asset>
+		<asset id="trees">fs_leaves_01.mp3, fs_leaves_02.mp3, fs_leaves_03.mp3, fs_leaves_04.mp3</asset>
+		<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+		<asset id="dirt">fs_dirt_01.mp3, fs_dirt_02.mp3, fs_dirt_03.mp3, fs_dirt_04.mp3</asset>
+		<asset id="stone">fs_concrete_2_01.mp3, fs_concrete_2_02.mp3, fs_concrete_2_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="metal">fs_general_metal_01.mp3, fs_general_metal_02.mp3, fs_general_metal_03.mp3, fs_general_metal_04.mp3</asset>
+		<asset id="clay">fs_clay_tile_01.mp3, fs_clay_tile_02.mp3, fs_clay_tile_03.mp3, fs_clay_tile_04.mp3</asset>
+		<asset id="ceramics">fs_linoleum_01.mp3, fs_linoleum_02.mp3, fs_linoleum_03.mp3, fs_linoleum_04.mp3</asset>
+		<asset id="sand">fs_sand_01.mp3, fs_sand_02.mp3, fs_sand_03.mp3, fs_sand_04.mp3</asset>
+		<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+	</sound>
+	
+	<sound action="climb" type="effects">
+		<asset allowOverlap="false" id="climb">ls_rope_01.mp3, ls_rope_02.mp3</asset>
+	</sound>
+	<sound action="climbDown" type="effects">
+		<asset allowOverlap="false" id="climb">slide_down_rope_01.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset triggeredByEvent="pull_off">whoosh_09.mp3</asset>
+		<asset triggeredByEvent="twinkle">sparkle_01.mp3</asset>
+<!--		<asset triggeredByEvent="fade">transition_02 .mp3</asset>-->		
+		<asset triggeredByEvent="my_statue" baseVolume="0.4">ls_bounce_03.mp3</asset>
+		<asset triggeredByEvent="pose" baseVolume="0.7">puddle_slip_01.mp3</asset>
+		<asset triggeredByEvent="sits">whoosh_09.mp3</asset>
+		<asset triggeredByEvent="robot_takeoff">robot_takeoff.mp3</asset>
+	</sound>
+	<sound type="music">
+		<asset triggeredByEvent="play_fullscreen" baseVolume="0.2">megaFightingBots_Win96.mp3</asset>
+		<!--<asset triggeredByEvent="burst" baseVolume="0.4">important_item.mp3</asset>-->
+		<asset triggeredByEvent="music_change">PoptropicaHQ.mp3</asset>
+	</sound>
+</sounds></file>
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1598</right>
+		<bottom>1182</bottom>
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>1598</right>
+		<bottom>1182</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<condition type="blockMerge">true</condition>
+			<asset>foreground.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive2.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>162</x>
+			<y>935</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorTown">
+		<scene>game.scenes.hub.homeHub.HomeHub</scene>
+		<x>3078</x>
+		<y>830</y>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

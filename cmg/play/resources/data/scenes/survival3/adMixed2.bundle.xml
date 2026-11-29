@@ -1,0 +1,102 @@
+<merged>
+
+<file path="/custom.xml"><ad>
+	<offset>
+		<x>960</x>
+		<y>1013</y>
+	</offset>
+</ad></file>
+
+<file path="/hits.xml"><hits>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x990000" id="grass" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" loop="true">Survival_3_Main_Theme.mp3</asset>
+	</sound>
+
+	<sound action="step" type="effects">
+		<asset id="grass">fs_grass_01.mp3,fs_grass_02.mp3,fs_grass_03.mp3,fs_grass_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>mainstreet</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1920</right>
+		<bottom>1080</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>0</top>
+		<right>2020</right>
+		<bottom>1030</bottom>
+	</bounds>
+	<assets>bundle.zip</assets>
+	<data>doors.xml,hits.xml,npcs.xml,custom.xml,sounds.xml</data>
+	<layers>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>960</x>
+			<y>1030</y>
+		</defaultPosition>
+	</player>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorLeft">
+		<scene>game.scenes.survival3.valleyLeft.ValleyLeft</scene>
+		<x>2500</x>
+		<y>2210</y>
+		<direction>left</direction>
+		<label>
+			<text>GO LEFT</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>150</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+	<door id="doorRight">
+		<scene>game.scenes.survival3.riverBed.RiverBed</scene>
+		<x>110</x>
+		<y>1000</y>
+		<direction>right</direction>
+		<label>
+			<text>GO RIGHT</text>
+			<type>exitRight</type>
+			<offset>
+				<x>-150</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

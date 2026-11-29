@@ -1,0 +1,302 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+			<hit color="0xffff00" id="ceiling">
+				<component type="ceiling"/>
+			</hit>
+			<hit id="baseGround" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x00FF00" id="stone" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x6633FF" id="coins" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x6600FF" id="gold" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x00FFFF" id="metal" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x3399FF" id="metal2" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x009900" id="conduit1" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x660000" id="conduit2" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x0099CC" id="conduit3" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x6633CC" id="conduit4" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xFF66CC" id="conduit5" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xCCFFCC" id="conduit6" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xff0000" id="bounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-600</y>
+			</velocity>
+		</component>
+	</hit>
+		</hits>
+	</file>
+	<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement id="insult1">I'm not sure we can get your dad out of here.</statement>
+				<statement id="insult2">Real jobs teach character.</statement>
+				<statement id="insult3">Fairy Tale is hardly an island; I beat it in 5 minutes.</statement>
+				<statement id="insult4">Cinder is my favorite character on the whole island.</statement>
+				<statement id="insult5">You'll have to pay taxes this year.</statement>
+				<statement id="insult6">I can basically make my clubhouse into a castle.</statement>
+				<statement id="insult7">I bet, with the credits I get for this, I can buy one outfit in the store.</statement>
+				<statement id="insult8">Royalty is an outdated construct.</statement>
+				<statement id="insult9">Mythology is my favorite island.</statement>
+				<statement id="insult10">I should just wait for them to bring back old islands.</statement>
+				<statement id="insult11">Ya know, it took me about a week to break out of Pelican Rock.</statement>
+				<statement id="insult12">Where's Amelia when you need her?</statement>
+				<statement id="insult13">With all the gold down here, couldn't you pay a locksmith?</statement>
+				<statement id="insult14">I bet he's just Rumpel in disguise again.</statement>
+				<statement id="insult15">Maybe that dragon can break down the door. He'd be ok... probably.</statement>
+				<statement id="insult16">The floor is getting pretty slippery around here...</statement>
+				<statement id="insult17">How much of this gold is mine at the end of all this?</statement>
+				<statement id="insult18">I don't suppose you have super strength and can just pry the door open?</statement>
+				<statement id="insult19">I get to see the rest of the castle right?</statement>
+				<statement id="insult20">What if you're Rumpelstiltskin in disguise...</statement>
+				<statement id="well" link="why" linkEntityId="prince">Well that's one mystery solved</statement>
+				<statement id="geez" triggerEvent="triggerEvent" triggerEventArgs="complete_rumples_quest,true,hub">Aww geez.</statement>
+			</character>
+			<character id="prince">
+				<statement id="callout1">Pa-pa!</statement>
+				<statement id="callout2">Pa-pa, where are you?</statement>
+				<statement id="callout3">We're coming Pa-pa!</statement>
+				<statement id="cry" link="foundKing" linkEntityId="king">Oh Pa-pa! I thought I'd never see you again!</statement>
+				<statement id="dragon">Our dragon's up ahead. We should leave his gold alone or he'll wake up...mad!</statement>
+				<statement id="dad" link="son" linkEntityId="king">Pa-pa!</statement>
+				<statement id="why" link="news" linkEntityId="king">But Pa-pa, why don't you look happy!</statement>
+			</character>
+			<character id="king">
+				<statement>You found me!</statement>
+				<statement event="foundKing" link="crybaby">That's it! Keep making him cry on those panels!</statement>
+				<statement id="crybaby">Let his fragile, crybaby disposition chariot me to freedom!</statement>
+				<statement id="son" link="well" linkEntityId="player">Son!</statement>
+				<statement id="news" link="queen">As Rumpelstiltskin locked me away, he gave me grave news.</statement>
+				<statement id="queen" link="mom">The Queen..</statement>
+				<statement id="mom" link="back">...Your mother...</statement>
+				<statement id="back" triggerEvent="triggerEvent" triggerEventArgs="endSequence">...is on her way back to the castle.</statement>
+			</character>
+		</dialogs>
+	</file>
+	<file path="/npcs.xml">
+		<npcs>
+			<npc id="prince">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0xdeae6d</skinColor>
+					<hairColor>0xfffbd7</hairColor>
+					<eyeState>squint</eyeState>
+					<mouth>sponsor_kk_bully01</mouth>
+					<hair>ev_fairytale_prince</hair>
+					<pants>ev_fairytale_prince</pants>
+					<shirt>ev_fairytale_prince</shirt>
+					<overshirt>ev_fairytale_prince</overshirt>
+				</skin>
+				<position>
+					<x>150</x>
+					<y>200</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+			<npc id="king">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0xbe7851</skinColor>
+					<hairColor>0xdbdbdb</hairColor>
+					<eyeState>open</eyeState>
+					<mouth>limited_wwgambler</mouth>
+					<facial>ev_fairytale_king</facial>
+					<hair>ev_fairytale_king</hair>
+					<pants>ev_fairytale_king</pants>
+					<shirt>ev_fairytale_king</shirt>
+					<overshirt>ev_fairytale_king</overshirt>
+					<pack>ev_fairytale_king</pack>
+				</skin>
+				<position>
+					<x>1050</x>
+					<y>2675</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>right</direction>
+			</npc>
+		</npcs>
+	</file>
+	<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true" baseVolume="0.7">haunted_house.mp3</asset>
+			</sound>
+
+			<sound type="ambient">
+				<asset loop="true">eerie_wind.mp3</asset>
+			</sound>
+			<sound action="doorOpened" type="effects">
+				<asset id="doorThrone">door_hatch_01.mp3</asset>
+			</sound>
+			
+			<sound action="climb" type="effects">
+				<asset allowOverlap="false" id="climb1">rope_strain_02.mp3</asset>
+				<asset allowOverlap="false" id="climb2">rope_strain_02.mp3</asset>
+			</sound>
+			<!-- trying to figure out a way to assign audio to a specific entity -->
+			<sound action="start" type="effects">
+				<asset id="anim_torch1" loop="true" modifiers="effects,position" baseVolume="2">fire_01_L.mp3</asset>
+				<asset id="anim_torch2" loop="true" modifiers="effects,position" baseVolume="2">fire_01_L.mp3</asset>
+				<asset id="anim_torch3" loop="true" modifiers="effects,position" baseVolume="2">fire_01_L.mp3</asset>
+				<asset id="anim_dragon" loop="true" modifiers="effects,position" baseVolume="2">dragon_snore_1.mp3</asset>
+
+
+			</sound>
+
+			<sound action="start" type="ambient">
+			</sound>
+			
+			<sound type="effects">
+				<asset triggeredByEvent="pop" baseVolume="2.3">rumple_giggle1.mp3</asset>
+				<asset triggeredByEvent="pop2" baseVolume="0.8">rumple_laugh1.mp3</asset>
+				<asset triggeredByEvent="pop3" baseVolume="0.8">rumple_laugh2.mp3</asset>
+				<asset triggeredByEvent="lever" baseVolume=".9">myth_pull_lever_01.mp3</asset>
+				<asset triggeredByEvent="lever2" baseVolume=".9">myth_pull_lever_01.mp3</asset>
+				<asset triggeredByEvent="fence_open" baseVolume="0.9">openDoor_creakyGrill.mp3</asset>
+				<asset triggeredByEvent="fence_close" baseVolume="0.9">fridge_door_close_01.mp3</asset>
+				<asset triggeredByEvent="open_sound">metal_impact_09.mp3</asset>
+				<asset triggeredByEvent="opening_sound">sliding_door_open_01.mp3</asset>
+				<asset triggeredByEvent="closing_sound">sliding_door_open_01.mp3</asset>
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="conduit1">ls_metal_shelf_01.mp3, ls_metal_shelf_02.mp3</asset>
+				<asset id="conduit2">ls_metal_shelf_01.mp3, ls_metal_shelf_02.mp3</asset>
+				<asset id="conduit3">ls_metal_shelf_01.mp3, ls_metal_shelf_02.mp3</asset>
+				<asset id="conduit4">ls_metal_shelf_01.mp3, ls_metal_shelf_02.mp3</asset>
+				<asset id="conduit5">ls_metal_shelf_01.mp3, ls_metal_shelf_02.mp3</asset>
+				<asset id="conduit6">ls_metal_shelf_01.mp3, ls_metal_shelf_02.mp3</asset>
+				<asset id="metal2">ls_metal_shelf_01.mp3, ls_metal_shelf_02.mp3</asset>
+				<asset id="baseGround">ls_mud_01.mp3, ls_mud_02.mp3</asset>
+				<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+				<asset id="stone">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+				<asset id="muck">ls_squishy_muck_01.mp3, ls_squishy_muck_02.mp3</asset>
+				<asset id="wood">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+				<asset id="concrete">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+				<asset id="gravel">ls_gravel_01.mp3, ls_gravel_02.mp3</asset>
+				<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+				<asset id="root">ls_hard_plastic_01.mp3, ls_hard_plastic_02.mp3</asset>
+				<asset id="tower">ls_concrete_verb_01.mp3, ls_concrete_verb_02.mp3</asset>
+				<asset id="coins">gold_impact.mp3</asset>
+				<asset id="gold">gold_impact.mp3</asset>
+				<asset id="bounce">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+			</sound>
+			
+			<sound action="step" type="effects">
+				<asset id="conduit1">fs_metal_shelf_01.mp3, fs_metal_shelf_02.mp3, fs_metal_shelf_03.mp3, fs_metal_shelf_04.mp3</asset>
+				<asset id="conduit2">fs_metal_shelf_01.mp3, fs_metal_shelf_02.mp3, fs_metal_shelf_03.mp3, fs_metal_shelf_04.mp3</asset>
+				<asset id="conduit3">fs_metal_shelf_01.mp3, fs_metal_shelf_02.mp3, fs_metal_shelf_03.mp3, fs_metal_shelf_04.mp3</asset>
+				<asset id="conduit4">fs_metal_shelf_01.mp3, fs_metal_shelf_02.mp3, fs_metal_shelf_03.mp3, fs_metal_shelf_04.mp3</asset>
+				<asset id="conduit5">fs_metal_shelf_01.mp3, fs_metal_shelf_02.mp3, fs_metal_shelf_03.mp3, fs_metal_shelf_04.mp3</asset>
+				<asset id="conduit6">fs_metal_shelf_01.mp3, fs_metal_shelf_02.mp3, fs_metal_shelf_03.mp3, fs_metal_shelf_04.mp3</asset>
+				<asset id="metal2">fs_metal_shelf_01.mp3, fs_metal_shelf_02.mp3, fs_metal_shelf_03.mp3, fs_metal_shelf_04.mp3</asset>
+				<asset id="baseGround">fs_mud_01.mp3, fs_mud_02.mp3, fs_mud_03.mp3, fs_mud_04.mp3</asset>
+				<asset id="stone">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+				<asset id="muck">fs_squishy_muck_01.mp3, fs_squishy_muck_02.mp3, fs_squishy_muck_03.mp3, fs_squishy_muck_04.mp3</asset>
+				<asset id="wood">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+				<asset id="concrete">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="gravel">fs_gravel_01.mp3, fs_gravel_02.mp3, fs_gravel_03.mp3, fs_gravel_04.mp3</asset>
+				<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+				<asset id="root">fs_hard_plastic_01.mp3, fs_hard_plastic_02.mp3, fs_hard_plastic_03.mp3, fs_hard_plastic_04.mp3</asset>
+				<asset id="tower">fs_concrete_verb_01.mp3, fs_concrete_verb_02.mp3, fs_concrete_verb_03.mp3, fs_concrete_verb_04.mp3</asset>
+				<asset id="coins">metal_shake_01.mp3, ls_chains_01.mp3, metal_chains_01.mp3</asset>
+				<asset id="gold">metal_shake_01.mp3, ls_chains_01.mp3, metal_chains_01.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>2030</right>
+				<bottom>2754</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>70</left>
+				<top>70</top>
+				<right>1960</right>
+				<bottom>2754</bottom>
+			</bounds>
+			<saveLocation>false</saveLocation>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+			<assets>bundle.zip</assets>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive2.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<defaultPosition>
+					<x>260</x>
+					<y>276</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+	<file path="/doors.xml">
+		<doors>
+			<door id="door_castle">
+				<scene>game.scenes.fairytale.castle.Castle</scene>
+				<x>1487</x>
+				<y>2184</y>
+				<label>
+					<text>Enter</text>
+					<type>exit3D</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

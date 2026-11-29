@@ -1,0 +1,196 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>wetKindling</id>
+		<asset>wetKindling.zip</asset>
+		<x>1740</x>
+		<y>2020</y>
+		<label>
+			<text>Examine</text>
+			<type>exitDown</type>
+		</label>
+	</item>
+
+	<item>
+		<id>handbookPage5</id>
+		<asset>handbookPage.zip</asset>
+		<x>1550.15</x>
+		<y>260</y>
+		<label>
+			<text>Examine</text>
+			<type>exitDown</type>
+		</label>
+	</item>
+
+	<item triggeredByEvent="test_quest_step1_started" triggerEvent="got_cargo,true,hub">
+		<id>ameliaCargo</id>
+		<type>hub</type>
+		<asset>amelia_cargo.zip</asset>
+		<x>1001</x>
+		<y>946</y>
+		<label>
+			<text>Examine</text>
+			<type>exitDown</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="snow" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x999900" id="branch" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	
+	<hit color="0xFF0000" id="bounce0" platform="true">
+		<component type="bounce">
+	      <velocity>
+	        <x>0</x>
+	        <y>-1100</y>
+	      </velocity>
+		</component>
+	</hit>
+	<hit color="0xDD0000" id="bounce1" platform="true">
+		<component type="bounce">
+	      <velocity>
+	        <x>0</x>
+	        <y>-1100</y>
+	      </velocity>
+		</component>
+	</hit>
+	<hit color="0xCC0000" id="bounce2" platform="true">
+		<component type="bounce">
+	      <velocity>
+	        <x>0</x>
+	        <y>-1100</y>
+	      </velocity>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" loop="true">Survival_1_Main_Theme.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">cold_winds.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="snow">ls_snow_01.mp3,ls_snow_02.mp3</asset>
+		<asset id="baseGround">ls_snow_01.mp3,ls_snow_02.mp3</asset>
+		<asset id="branch">ls_crisp_snow_01.mp3,ls_crisp_snow_02.mp3</asset>
+		
+		<asset id="bounce0">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+		<asset id="bounce1">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+		<asset id="bounce2">ls_bounce_01.mp3, ls_bounce_02.mp3, ls_bounce_03.mp3</asset>
+		
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="snow">fs_snow_01.mp3,fs_snow_02.mp3,fs_snow_03.mp3,fs_snow_04.mp3</asset>
+		<asset id="baseGround">fs_snow_01.mp3,fs_snow_02.mp3,fs_snow_03.mp3,fs_snow_04.mp3</asset>
+		<asset id="branch">fs_crisp_snow_01.mp3,fs_crisp_snow_02.mp3,fs_crisp_snow_03.mp3,fs_crisp_snow_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+	<file path="/dialog.xml"><dialogs>
+		<character id="player">
+			<statement triggeredByEvent="got_cargo" link="anyways">Either Amelia is having a big unicorn sale or, man, does she really like unicorns.</statement>
+			<statement id="anyways">Either way, I should bring it back to Amelia's place.</statement>
+		</character>
+	</dialogs></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2400</right>
+		<bottom>2185</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>-800</top>
+		<right>2500</right>
+		<bottom>2160</bottom>
+	</bounds>
+	<data>items.xml,doors.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths>scenes/survival1/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1000</x>
+			<y>920</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorHillSide">
+		<scene>game.scenes.survival1.adStreet3.AdStreet3</scene>
+		<x>50</x>
+		<y>1045</y>
+		<label>
+			<text>GO RIGHT</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.survival1.knollside.Knollside</scene>
+				<x>2350</x>
+				<y>1750</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.survival1.hillside.Hillside</scene>		
+					<x>180</x>
+					<y>55</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	
+	<door id="doorWoods">
+		<scene>game.scenes.survival1.woods.Woods</scene>
+		<x>6860</x>
+		<y>1790</y>
+		<label>
+			<text>GO LEFT</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

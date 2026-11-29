@@ -1,0 +1,16 @@
+<island>
+	<name>Jade Scarab Island</name>
+	<island>jadeScarab</island>
+	<gameVersion>AS3</gameVersion>
+	<islandFolder>scenes/map/map/islands/jadeScarab/</islandFolder>
+	<numEpisodes>0</numEpisodes>
+	<showProgress>true</showProgress>
+	<mobileVersion>3.1.24</mobileVersion>
+	<pages>
+		<page class="game.scenes.map.map.groups.IslandPage">
+			<properties>
+				<pageFolder>island/</pageFolder>
+			</properties>
+		</page>
+	</pages>
+</island>

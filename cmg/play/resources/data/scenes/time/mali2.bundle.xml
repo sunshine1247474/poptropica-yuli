@@ -1,0 +1,222 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x006600" id="dirt" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00ff00" id="shelf" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="char1">
+		<statement event="gotItem_declaration" triggerEventArgs="maliDocs_openPuzzle" triggerEvent="triggerEvent">You have the document you wanted, but you can piece the painting together again if you'd like.</statement>
+		<statement triggerEventArgs="maliDocs_openPuzzle" triggerEvent="triggerEvent">Greetings. Would you like to see the documents I'm currently trading?</statement>
+    	<statement id="docTalk6">You're getting good at that!</statement>
+    	<statement id="docTalk7" triggerEventArgs="declaration, char1" triggerEvent="giveItem">A promise is a promise. The document is yours.</statement>
+    </character>
+	<character id="char2">
+		<statement>My pet snakes are on the loose outside. Watch out!</statement>
+    </character>
+	<character id="char3">
+		<statement>Hello stranger. Welcome to Timbuktu.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/docsPopup/dialog.xml"><dialogs>
+	<character id="merc">
+    	<statement forceOnScreen="true" id="docTalk1" link="docTalk2">You seem most interested in this foreign document.</statement>
+    	<statement forceOnScreen="true" id="docTalk2" link="docTalk3">But I see you have no money...</statement>
+    	<statement forceOnScreen="true" id="docTalk3" link="docTalk4">However, if you can help me I will give you the document you seek.</statement>
+    	<statement forceOnScreen="true" id="docTalk4" triggerEventArgs="maliDocs_start" triggerEvent="triggerEvent">Can you piece this painting together for me?</statement>
+    	<statement event="puzzleComplete" forceOnScreen="true" link="end">It's a portrait of the great king Mansa Musa!</statement>
+    	<statement forceOnScreen="true" id="end" triggerEventArgs="maliDocs_exitPuzzle" triggerEvent="triggerEvent">This is wonderful!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/docsPopup/npcs.xml"><npcs>
+	<npc id="merc" variant="head">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xA57834</skinColor>
+			<hairColor>0x3F2F1D</hairColor>
+			<mouth>leo</mouth>
+			<marks>beardshort1</marks>
+			<hair>turbinguy</hair>
+			<eyeState>casual</eyeState>
+		</skin>
+		<position>
+			<x>70</x>
+			<y>500</y>
+		</position>
+		<scale>0.5</scale>
+		<direction>right</direction>	
+	</npc>
+</npcs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xA57834</skinColor>
+			<hairColor>0x3F2F1D</hairColor>
+			<mouth>leo</mouth>
+			<marks>beardshort1</marks>
+			<hair>turbinguy</hair>
+			<shirt>maliguy2</shirt>
+			<pants>1</pants>
+			<item>scroll</item>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1140</x>
+			<y>512</y>
+		</position>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+	<npc id="char2">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xA57834</skinColor>
+			<hairColor>0x3F2F1D</hairColor>
+			<mouth>5</mouth>
+			<marks>3</marks>
+			<hair>turbinguy</hair>
+			<shirt>maliguy1</shirt>
+			<pants>1</pants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>577</x>
+			<y>939</y>
+		</position>
+		<direction>left</direction>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char3">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xA57834</skinColor>
+			<hairColor>0x3F2F1D</hairColor>
+			<mouth>18</mouth>
+			<hair>turbinlady</hair>
+			<shirt>malilady1</shirt>
+			<pants>1</pants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1424</x>
+			<y>939</y>
+		</position>
+		<direction>left</direction>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Mali_Empire.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">desert_02.mp3</asset>
+	</sound>
+	<sound action="doorOpened" type="effects">
+		<asset>door_heavy_open_creak_01.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="baseGround">fs_dirt_01.mp3, fs_dirt_02.mp3, fs_dirt_03.mp3, fs_dirt_04.mp3</asset>
+		<asset id="dirt">fs_dirt_01.mp3, fs_dirt_02.mp3, fs_dirt_03.mp3, fs_dirt_04.mp3</asset>
+		<asset id="shelf">fs_wood_plank_01.mp3,fs_wood_plank_02.mp3,fs_wood_plank_03.mp3,fs_wood_plank_04.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="baseGround">ls_dirt_01.mp3, ls_dirt_02.mp3</asset>
+		<asset id="dirt">ls_dirt_01.mp3, ls_dirt_02.mp3</asset>
+		<asset id="shelf">ls_wood_plank_01.mp3,ls_wood_plank_02.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset allowOverlap="false" exclusiveType="true" triggeredByEvent="pickup_piece_sound">pickup_piece_01.mp3</asset>
+		<asset allowOverlap="false" exclusiveType="true" triggeredByEvent="drop_piece_sound">drop_piece_01.mp3</asset>
+		<asset allowOverlap="false" exclusiveType="true" triggeredByEvent="piece_connected_sound">piece_connected_01.mp3</asset>
+		<asset allowOverlap="false" exclusiveType="true" triggeredByEvent="maliDocs_complete">puzzle_complete_01.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1800</right>
+		<bottom>955</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-90</left>
+		<top>0</top>
+		<right>1795</right>
+		<bottom>939</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+			<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>909</x>
+			<y>881</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.time.mali.Mali</scene>
+		<x>3276</x>
+		<y>1734</y>
+		<label>
+			<text>EXIT</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

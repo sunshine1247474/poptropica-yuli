@@ -1,0 +1,437 @@
+<merged>
+
+<file path="/items.xml">
+		<items>
+			<item>
+				<id>pomegranates</id>
+				<asset>pomegranates.zip</asset>
+				<x>1300</x>
+				<y>470</y>
+				<color></color>
+				<label>
+					<text>Use</text>
+					<type>click</type>
+				</label>
+			</item>
+		</items>
+	</file>
+
+<file path="/hits.xml">
+		<hits>
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+
+			<hit id="mp1">
+				<component type="movingPlatform">
+					<velocity>120</velocity>
+					<points>
+						<point>
+							<x>1474</x>
+							<y>1620</y>
+						</point>
+						<point>
+							<x>1474</x>
+							<y>800</y>
+						</point>
+					</points>
+				</component>
+			</hit>
+
+			<hit id="mp2">
+				<component type="movingPlatform">
+					<velocity>120</velocity>
+					<points>
+						<point>
+							<x>2846</x>
+							<y>1620</y>
+						</point>
+						<point>
+							<x>2846</x>
+							<y>800</y>
+						</point>
+					</points>
+				</component>
+			</hit>
+
+			<hit color="0x00FF66" id="trees" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x006633" id="grass" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x993300" id="dirt" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xC2D6D6" id="stone" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xF4DFA3" id="metal" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xFF3366" id="clay" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0x99CCCC" id="ceramics" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xFFA84A" id="sand" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit id="pipesInteraction">
+				<component type="zone">		
+				</component>
+			</hit>
+
+			<hit color="0x0000ff" id="water">
+				<!-- This causes a splash on the surface in a defined color range. -->
+				<component type="water">
+					<splashColor1>0x41B6E1</splashColor1>
+					<splashColor2>0x4DCBDE</splashColor2>
+					<density>1</density>
+					<viscosity>.96</viscosity>
+				</component>
+			</hit>
+		</hits>
+	</file>
+
+<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement id="not_god" linkEntityId="youngWoman" link="go_back">Well, actually no.</statement>
+				<statement id="jobDone">It definitely is a surprise.</statement>
+				<statement id="doorLocked">This door won't open. I'd better put something on the altar.</statement>
+				<statement id="examineAltar">This alter needs an offering. I wonder if I have something to place here.</statement>
+				<statement id="wrongItem">That's not the right offering.</statement>
+				<statement>Looks like this is the altar.</statement>
+				<statement>This door won't open. I'd better put something on the altar.</statement>
+				<statement id="deepDive" linkEntityId="triton" link="swimmer">I'm a good swimmer.</statement>
+				<statement id="intoduceTrion" linkEntityId="triton" link="rad">That's rad.</statement>
+			</character>
+			<!-- FRUIT GAL -->
+			<character id="youngWoman">
+				<statement linkEntityId="player" link="not_god">Welcome to the temples of the Gods. Are you a God?</statement>
+				<statement id="go_back">I didn't think so. You're too short. Better head to the Tree of Immortality.</statement>
+				<statement event="gotItem_goldenApple">Greetings. Have a free pipe.</statement>
+				<statement event="gotItem_medalMythology">Nice work saving the day.</statement>
+				<statement event="gotItem_goldenApple" triggerEvent="giveItem" triggerEventArgs="reedPipe">Greetings. Have a free pipe.</statement>
+			</character>
+			<!-- SERVANT -->
+			<character id="youngGuy">
+				<statement triggerEventArgs="talked_with_servent" triggerEvent="completeEvent">If you help me clean off this graffiti I'll give you a fun surprise.</statement>
+				<statement id="cleaned_all_graffiti" triggerEventArgs="starfish" triggerEvent="giveItem" link="jobDone" linkEntityId="player">Thanks for your help! Here is your fun surprise.</statement>
+				<statement event="hasItem_starfish">Thanks for your help! May Hades look favorably upon you.</statement>
+				<statement event="poseidon_temple_open">Thanks for your help! May Hades look favorably upon you.</statement>
+				<statement event="gotItem_medalMythology">Everytime I see a thunderstorm I'll remember your victory in the sky.</statement>
+			</character>
+			<!-- OLD CIVILIAN -->
+			<character id="oldGuy">
+				<statement link="zeusDidIt" triggerEventArgs="talked_with_oldGuy" triggerEvent="completeEvent">Just look at this graffiti. I heard that Zeus did it. You'd think a God would have better handwriting.</statement>
+				<statement id="zeusDidIt">I hope you brought an offering.</statement>
+				<statement event="gotItem_giantPearl">May the gods be with you.</statement>
+				<statement event="gotItem_medalMythology">Thank you for your good deeds.</statement>
+			</character>
+			<!-- PURPLE SATYR -->
+			<character id="satyr">
+				<statement>There's not much to do here unless you happen to have a golden apple on you.</statement>
+				<statement triggeredByEvent="off_limits">There's not much to do here unless you happen to have a golden apple on you.</statement>
+				<statement event="zeus_appears_tree" triggerEventArgs="talked_with_purpleSatyr" triggerEvent="completeEvent">To enter the temples of Hades and Poseidon you will need to place an offering on their altars. Godspeed.</statement>
+				<statement event="gotItem_medalMythology">I can't believe you battled a god.</statement>
+			</character>
+			<!-- MUSE -->
+			<character id="statue6">
+				<statement id="give_pipeTune" triggerEventArgs="pipeTune" triggerEvent="giveItem">You are worthy of my guidance. Play this song for a three headed dog and it will fall asleep.</statement>
+			</character>
+			<!-- TRITON -->
+			<character id="triton">
+				<conversation>
+					<exchange>
+						<question>I like your board.</question>
+						<answer linkEntityId="player" link="deepDive" triggerEventArgs="talked_with_triton" triggerEvent="completeEvent">Enter this door for a deep dive, little dude.</answer>
+					</exchange>
+				</conversation>
+				<statement id="swimmer" linkEntityId="player" link="intoduceTrion">Sweeeeet. I'm Triton. My old man is the king of this place.</statement>
+				<statement id="rad" linkEntityId="player">Totally.</statement>
+				<statement event="gotItem_giantPearl">You made it out alive. Sweet.</statement>
+			</character>
+		</dialogs>
+	</file>
+
+<file path="/npcs.xml">
+		<npcs>
+			<npc id="youngWoman" questMarker="talked_with_brownSatyr,talked_with_fruitGal">
+				<skin>
+					<gender>female</gender>
+					<skinColor>0xd2aa72</skinColor>
+					<hairColor>0x443828</hairColor>
+					<mouth>mythpes1</mouth>
+					<marks>mythpes1</marks>
+					<hair>mythpes1</hair>
+					<shirt>mythpes1</shirt>
+					<pants>mythpes1</pants>
+					<overpants>mythpes1</overpants>
+					<eyeState>squint</eyeState>
+				</skin>
+				<position>
+					<x>508</x>
+					<y>781</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>left</direction>
+			</npc>
+
+			<npc id="youngGuy" questMarker="talked_with_purpleSatyr,talked_with_servent">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0xfee0d8</skinColor>
+					<hairColor>0x000000</hairColor>
+					<mouth>14</mouth>
+					<marks>scuffMarks</marks>
+					<hair>mythPes7</hair>
+					<shirt>mythPes7</shirt>
+					<pants>mythPes7</pants>
+					<item>mythBucket</item>
+					<overpants>mythPes7</overpants>
+					<eyeState>squint</eyeState>
+				</skin>
+				<position>
+					<x>2711.5</x>
+					<y>1765</y>
+				</position>
+				<range>
+					<x>200</x>
+					<y>0</y>
+				</range>
+				<direction>left</direction>
+			</npc>
+
+			<npc id="oldGuy" questMarker="talked_with_triton,talked_with_oldGuy">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0xfde6b6</skinColor>
+					<hairColor>0xCCCCCC</hairColor>
+					<mouth>fisherman</mouth>
+					<marks>fisherman2</marks>
+					<hair>mythPes5</hair>
+					<shirt>mythPes5</shirt>
+					<pants>mythPes5</pants>
+					<overpants>mythPes5</overpants>
+					<eyeState>squint</eyeState>
+				</skin>
+				<position>
+					<x>4200</x>
+					<y>790</y>
+				</position>
+				<range>
+					<x>50</x>
+					<y>0</y>
+				</range>
+				<direction>left</direction>
+			</npc>
+
+			<npc id="satyr" questMarker="talked_with_fruitGal,talked_with_purpleSatyr">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0xF7CD6F</skinColor>
+					<hairColor>0x7D66AE</hairColor>
+					<mouth>astroGuard1</mouth>
+					<marks>satyr</marks>
+					<hair>satyr</hair>
+					<shirt>bare</shirt>
+					<pants>satyr</pants>
+					<pack>satyr</pack>
+					<item>satyr</item>
+					<eyeState>open</eyeState>
+				</skin>
+				<position>
+					<x>860</x>
+					<y>840</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>left</direction>
+			</npc>
+
+			<npc id="triton" questMarker="talked_with_servent,talked_with_triton">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0xB8EDE8</skinColor>
+					<hairColor>0x216778</hairColor>
+					<eyes>eyes</eyes>
+					<mouth>teethGrin1</mouth>
+					<marks>sponsorTinkerbell</marks>
+					<facial>triton</facial>
+					<hair>realityTeen</hair>
+					<shirt>bare</shirt>
+					<pants>triton</pants>
+					<item>triton</item>
+					<overshirt>triton</overshirt>
+					<overpants>triton</overpants>
+					<eyeState>squint</eyeState>
+				</skin>
+				<faceSpeaker>false</faceSpeaker>
+				<position>
+					<x>4000</x>
+					<y>718</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<direction>left</direction>
+				<scale>.5</scale>
+			</npc>
+
+		</npcs>
+	</file>
+
+<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">mythology_main_theme.mp3</asset>
+			</sound>
+
+			<sound type="ambient">
+				<asset loop="true">sunny_clear_day_2.mp3</asset>
+			</sound>
+
+			<sound action="doorOpened" type="effects">
+				<asset id="doorApollo">enter_temple_01.mp3</asset>
+				<asset id="doorHades">enter_temple_01.mp3</asset>
+				<asset id="doorPoseidon">enter_temple_01.mp3</asset>
+			</sound>
+
+			<sound action="random" type="effects">
+				<asset modifiers="position" id="fountain1" loop="true">water_fountain_large_01_loop.mp3</asset>
+				<asset modifiers="position" id="fountain2" loop="true">water_fountain_large_01_loop.mp3</asset>
+				<asset modifiers="position" id="lava1" loop="true">myth_mud_geyser_loop_01.mp3</asset>
+				<asset modifiers="position" id="lava2" loop="true">myth_mud_geyser_loop_01.mp3</asset>
+			</sound>
+
+			<sound action="impact" type="effects">
+				<asset id="mp1">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+				<asset id="mp2">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+				<asset id="water">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+				<asset id="trees">ls_leaves_01.mp3, ls_leaves_02.mp3</asset>
+				<asset id="grass">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+				<asset id="dirt">ls_dirt_01.mp3, ls_dirt_02.mp3</asset>
+				<asset id="stone">ls_concrete_2_01.mp3, ls_concrete_2_02.mp3</asset>
+				<asset id="metal">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+				<asset id="clay">ls_clay_tile_01.mp3, ls_clay_tile_02.mp3</asset>
+				<asset id="ceramics">ls_linoleum_01.mp3, ls_linoleum_02.mp3</asset>
+				<asset id="sand">ls_sand_01.mp3, ls_sand_02.mp3</asset>
+			</sound>
+			<sound action="step" type="effects">
+				<asset id="mp1">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+				<asset id="mp2">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+				<asset id="water">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3, fs_swim_water_01.mp3, fs_swim_water_02.mp3, fs_swim_water_03.mp3</asset>
+				<asset id="trees">fs_leaves_01.mp3, fs_leaves_02.mp3, fs_leaves_03.mp3, fs_leaves_04.mp3</asset>
+				<asset id="grass">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+				<asset id="dirt">fs_dirt_01.mp3, fs_dirt_02.mp3, fs_dirt_03.mp3, fs_dirt_04.mp3</asset>
+				<asset id="stone">fs_concrete_2_01.mp3, fs_concrete_2_02.mp3, fs_concrete_2_03.mp3, fs_concrete_04.mp3</asset>
+				<asset id="metal">fs_general_metal_01.mp3, fs_general_metal_02.mp3, fs_general_metal_03.mp3, fs_general_metal_04.mp3</asset>
+				<asset id="clay">fs_clay_tile_01.mp3, fs_clay_tile_02.mp3, fs_clay_tile_03.mp3, fs_clay_tile_04.mp3</asset>
+				<asset id="ceramics">fs_linoleum_01.mp3, fs_linoleum_02.mp3, fs_linoleum_03.mp3, fs_linoleum_04.mp3</asset>
+				<asset id="sand">fs_sand_01.mp3, fs_sand_02.mp3, fs_sand_03.mp3, fs_sand_04.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+
+<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>4766</right>
+				<bottom>1788</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>10</left>
+				<top>0</top>
+				<right>4746</right>
+				<bottom>1770</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+			<assets>bundle.zip,backdrop.zip</assets>
+			<absoluteFilePaths prependTypePath="true">scenes/myth/shared/sounds.xml, scenes/myth/shared/dialog.xml, scenes/myth/shared/npcs.xml</absoluteFilePaths>
+			<layers>
+				<layer>
+					<asset>backdrop.zip</asset>
+				</layer>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer>
+					<asset>foreground.zip</asset>
+				</layer>
+			</layers>
+			<player>
+				<defaultPosition>
+					<x>135</x>
+					<y>870</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+
+<file path="/doors.xml">
+		<doors>
+			<door id="doorAdSpace">
+				<scene>game.scenes.myth.mainStreet.MainStreet</scene>
+				<x>7100</x>
+				<y>1400</y>
+				<direction>left</direction>
+				<label>
+					<text>Go Left</text>
+					<type>exitLeft</type>
+					<offset>
+						<x>150</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+
+			<door id="doorHades">
+				<scene>game.scenes.myth.cerberus.Cerberus</scene>
+				<x>420</x>
+				<y>-3500</y>
+				<label>
+					<text>Enter</text>
+					<type>exit3D</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+
+			<door id="doorPoseidon">
+				<scene>game.scenes.myth.poseidonWater.PoseidonWater</scene>
+				<x>100</x>
+				<y>100</y>
+				<label>
+					<text>Enter</text>
+					<type>exit3D</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

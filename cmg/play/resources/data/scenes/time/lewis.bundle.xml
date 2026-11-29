@@ -1,0 +1,337 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00ff00" id="grass" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFFFF00" id="sand" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x003300" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x6600CC" id="rope" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="beaverHit">
+		<component type="zone">		
+		</component>
+	</hit>
+
+	<hit color="0xff0000" id="bounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-900</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0x0000ff" id="water">
+		<component type="water">
+			<splashColor1>0x6BC3D9</splashColor1>
+			<splashColor2>0xE1E8FF</splashColor2>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+    <character id="player">
+    	<statement id="fireHot">Ouch! That's hot!</statement>
+    </character>
+	<character id="lewis">
+		<conversation>
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am Captain Meriwether Lewis!</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing out here?</question>
+				<answer>We're on an expedition to the west, but we've lost our Peace Medal!</answer>
+			</exchange>
+			<exchange>
+				<question>Why are you stopped here?</question>
+				<answer>We dare not continue into Indian territory without a Peace Medal.</answer>
+			</exchange>
+		</conversation>
+		<conversation event="hasItem_silverMedal">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am Captain Meriwether Lewis!</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing out here?</question>
+				<answer>We're on an expedition to the west,but we've lost our Peace Medal!</answer>
+			</exchange>
+			<exchange>
+				<question style="haveitem">I found the Peace Medal!</question>
+				<answer triggerEventArgs="silverMedal, lewis" triggerEvent="takeItem">Excellent! You must have keen eyes!</answer>
+			</exchange>
+		</conversation>
+		
+		<conversation event="returned_silverMedal">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am Captain Meriwether Lewis!</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing out here?</question>
+				<answer>We're on an expedition to the west,but we've lost our Peace Medal!</answer>
+			</exchange>
+			<exchange>
+				<question>Is there anything else you need?</question>
+				<answer>No, Thank you! We'll offer this medal as a gift to the Nez Perce Indians.</answer>
+			</exchange>
+		</conversation>
+    </character>
+	<character id="clark">
+		<conversation>
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am William Clark.</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing out here?</question>
+				<answer>We're exploring the Missouri river on its course to the west.</answer>
+			</exchange>
+			<exchange>
+				<question>Why are you stopped here?</question>
+				<answer>Our Peace Medal has disappeared. We want to offer it as a gift to the Indians.</answer>
+			</exchange>
+		</conversation>
+		<conversation event="hasItem_silverMedal">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am William Clark.</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing out here?</question>
+				<answer>We're exploring the Missouri river on its course to the west.</answer>
+			</exchange>
+			<exchange>
+				<question>I found the Peace Medal!</question>
+				<answer>You have the Peace Medal? Please take it to Lewis!</answer>
+			</exchange>
+		</conversation>
+		<conversation event="returned_silverMedal">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am William Clark.</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing out here?</question>
+				<answer>We're exploring the Missouri river on its course to the west.</answer>
+			</exchange>
+			<exchange>
+				<question>Is there anything else you need?</question>
+				<answer>No, Thank you! We'll offer this medal as a gift to the Nez Perce Indians.</answer>
+			</exchange>
+		</conversation>
+    </character>
+    <character id="char3">
+    	<statement>I'm Toussaint Charbonneau, an interpreter and a cook.</statement>
+    </character>
+    <character id="char4">
+    	<statement>I'm Sacagawea, Charbonneau's wife and an interpreter for the expedition.</statement>
+    </character>
+        <character id="char5">
+    	<statement>I'm York. Let Clark know if you see a silver medal lying around.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="lewis">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0x996600</hairColor>
+			<mouth>2</mouth>
+			<facial>lewis</facial>
+			<hair>lewis</hair>
+			<shirt>lewis</shirt>
+			<pants>lewis</pants>
+			<item>lewisrifle</item>
+			<overpants>lewis</overpants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>527</x>
+			<y>1140</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+	<npc id="clark">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0x996600</hairColor>
+			<mouth>14</mouth>
+			<hair>clark</hair>
+			<shirt>clark</shirt>
+			<pants>lewis</pants>
+			<item>clarktelescope</item>
+			<overpants>clark</overpants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>808</x>
+			<y>1140</y>
+		</position>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+	<npc id="char3">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0x333333</hairColor>
+			<mouth>rat</mouth>
+			<marks>beardshort3</marks>
+			<hair>toussaint</hair>
+			<shirt>toussaint</shirt>
+			<pants>lewis</pants>
+			<item>lewisrifle</item>
+			<overpants>sacagawea</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1184</x>
+			<y>1140</y>
+		</position>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+	<npc id="char4">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xC28354</skinColor>
+			<hairColor>0x333333</hairColor>
+			<mouth>19</mouth>
+			<hair>sacagawea</hair>
+			<shirt>sacagawea</shirt>
+			<pants>sacagawea</pants>
+			<pack>sacagawea</pack>
+			<overpants>sacagawea</overpants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1480</x>
+			<y>1140</y>
+		</position>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+		<npc id="char5">
+		<animations loop="true">
+			<animation>game.data.animation.entity.character.Sit</animation>
+		</animations>
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xA57834</skinColor>
+			<hairColor>0x333333</hairColor>
+			<mouth>14</mouth>
+			<hair>york</hair>
+			<shirt>york</shirt>
+			<pants>lewis</pants>
+			<pack>york</pack>
+			<item>lewisrifle</item>
+			<overpants>york</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>2540</x>
+			<y>1169</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+		<faceSpeaker>false</faceSpeaker>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Lewis_and_Clark_Expedition.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">nighttime_crickets.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="grass">fs_grass_01.mp3,fs_grass_02.mp3,fs_grass_03.mp3,fs_grass_04.mp3</asset>
+		<asset id="sand">fs_sand_01.mp3,fs_sand_02.mp3,fs_sand_03.mp3,fs_sand_04.mp3</asset>
+		<asset id="wood">fs_tree_01.mp3,fs_tree_02.mp3,fs_tree_03.mp3,fs_tree_04.mp3</asset>
+		<asset id="water">fs_water_01.mp3, fs_water_02.mp3, fs_water_03.mp3, fs_water_04.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="grass">ls_grass_01.mp3,ls_grass_02.mp3</asset>
+		<asset id="sand">ls_sand_01.mp3,ls_sand_02.mp3</asset>
+		<asset id="wood">ls_tree_01.mp3,ls_tree_02.mp3</asset>
+		<asset id="water">ls_water_splash_01.mp3,ls_water_splash_02.mp3</asset>
+		<asset id="bounce">ls_tent_bounce_01.mp3</asset>
+		<asset id="rope">ls_rope_02.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<asset id="beaver" triggeredByEvent="rodent_pop">pop_02.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>10</left>
+		<top>0</top>
+		<right>3150</right>
+		<bottom>1186</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>3150</right>
+		<bottom>1500</bottom>
+	</bounds>
+	<data>dialog.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+			<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>119</x>
+			<y>1140</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+</merged>

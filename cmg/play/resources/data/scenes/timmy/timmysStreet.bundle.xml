@@ -1,0 +1,369 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xFFCC66" id="roof" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFF3366" id="ground" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x669966" id="lightPole" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x993333" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xcc9966" id="broke_window" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xcc3366" id="car" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x666666" id="chimney" platform="true">
+		<component type="platform"/>		
+	</hit>
+	<hit id="trashBounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1200</y>
+			</velocity>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="timmy">
+		<statement linkEntityId="corrina" id="nefarious" link="trying_to_help">At last, I have proof of your misdeeds, you nefarious huckster!</statement>
+		<statement linkEntityId="corrina" id="magistrate" link="good_luck">Save it for the magistrate. You'll be in shackles for the rest of your natural life!</statement>
+	
+		<statement id="got_her" link="advanced_tech">Joke's on her. Garbage stink is the ideal olfactory camouflage.</statement>
+		<statement linkEntityId="player" id="advanced_tech" link="wait">That kind of advanced detective technique is why I was able to solve this case in the first place, totally unassisted.</statement>
+		<statement linkEntityId="player" id="case_notes" link="remember_different">Of course I did! I'm the greatest detective alive. My case notes prove it.</statement>
+    
+    	<statement id="got_pants">My pants! My wonderful, flattering pants!</statement>
+    	<statement id="innocent">Don't give me the innocent act. I know what you've done.</statement>
+    	<statement id="clearly">Clearly, you stole my pants and planted them in order to get credit for solving the case!</statement>
+    	<statement id="huckster">At last, I have proof of your misdeeds, you nefarious huckster!</statement>
+    	<statement id="magistrate2">Save it for the magistrate. You'll be in shackles for the rest of your natural life!</statement>
+    	
+    	<statement id="got_her2">Joke's on her. Garbage stink is the ideal olfactory camouflage.</statement>
+   		<statement id="medal">If that's what it takes to get you to leave, so be it. May we never meet again.</statement>
+   		
+   		<statement id="got_medal">I'm still the best detective in town!</statement>
+		
+		<statement id="mishap" link="unleash">Well, this is no good. We need a plan B.</statement>
+		<statement linkEntityId="player" id="unleash" link="yes">I was hoping it wouldn't come to this, but it's time to unleash...</statement>
+		<statement id="silence" triggerEventArgs="dramatic_pause" triggerEvent="triggerEvent">Silence! Let me have this dramatic pause.</statement>
+		
+		<statement linkEntityId="player" id="totalmobile" link="the_what">...the Totalmobile!</statement>
+		<statement id="dire" link="gather">It's for dire emergencies only, but it's hard to imagine a more critical moment than this.</statement>
+		<statement id="gather" triggerEventArgs="get_page_9" triggerEvent="triggerEvent">These are the instructions. Gather the necessary equipment and come back to me.</statement>
+		
+		<!--  have all the total mobile pieces -->
+		<statement linkEntityId="player" id="one_problem" link="what_now">Only one problem.</statement>
+		<statement linkEntityId="player" id="she" link="effort">She who must not be named! She's after the trash truck, too!</statement>
+		<statement id="lets_go">Quite the contrary! We have to get there first! Let's go!</statement>
+		
+		<statement id="gather_equipment">Once you gather the necessary equipment, come back to me.</statement>
+		<statement id="distracted">Oh, he's dancing again I see. Total is such a ham.</statement>
+    </character>
+    
+    <character id="corrina">
+    	<statement linkEntityId="timmy" id="trying_to_help" link="magistrate">What are you talking about? I was trying to help you!</statement>
+    	<statement id="good_luck" triggerEventArgs="exit_corrina" triggerEvent="triggerEvent">I don't have time for this. Good luck washing off the garbage stink.</statement>
+       
+        <statement id="drama">There probably was a way to get them back without all the drama.</statement>
+    	<statement id="excuse">Excuse me?</statement>
+    	<statement id="help">What are you talking about? I was trying to help you!</statement>
+    	<statement id="good_luck2">I don't have time for this. Good luck washing off the garbage stink.</statement>
+    </character>
+    
+    <character id="crocus">
+    	<statement id="what_the">What in the blazes?! Why is that hoodlum Crispin's car in my living room?</statement>
+    	<randomSet id="random">
+	    	<statement>Youth is wasted on you little whippersnappers.</statement>
+	    	<statement>Get away from my lawn.</statement>
+	    	<statement>Can't an old man get some peace and quiet in his own house?</statement>
+    	</randomSet>
+    	<statement id="distracted">A dancing polar bear, now I have seen everything.</statement>
+    </character>
+    
+    <character id="player">
+    	<statement linkEntityId="timmy" id="wait" link="case_notes">Wait just one minute. You didn't solve this case by yourself.</statement>
+    	<statement id="remember_different" triggerEventArgs="intro_complete, true" triggerEvent="triggerEvent">That's not how I remember it. Not how I remember it at all...</statement>
+    	<statement id="lost_them">Dang, lost them. What's that?</statement>
+    	<statement id="not_again">Let's not go through all this again. Just give me the darn medallion.</statement>  
+    	<statement id="must_see_timmy">My ride is cooked! Now what?</statement>
+    	
+    	<statement id="ready">The Totalmobile is ready. We just need to put it together.</statement>
+		<statement id="what_now">What now?</statement>
+		<statement id="effort">Oh, so maybe we don't even have to go through all this effort.</statement>
+		<statement id="too_tight">I can't get in through here, there is something in the way.</statement>
+		
+		<!-- New dialog for moving timmy into timmys street -->
+		<statement linkEntityId="timmy" id="mishap" link="unleash">Slight mishap with the car. We need a plan B.</statement>
+		<statement linkEntityId="timmy" id="yes" link="silence">...yes?</statement>
+		
+		<statement linkEntityId="timmy" id="the_what" link="dire">The what now?</statement>
+		
+		<statement linkEntityId="timmy" id="ready" link="one_problem">The Totalmobile is ready. We just need to put it together.</statement>
+		<statement linkEntityId="timmy" id="what_now" link="she">What now?</statement>
+		<statement linkEntityId="timmy" id="effort" link="lets_go">Oh, so maybe we don't even have to go through all this effort.</statement>
+    </character>
+    
+    <character id="molly">
+    	<statement>Senor Burrito is just the prettiest, cutest, fuzzy-wuzziest.</statement>
+    	<statement id="likes_you">Aw, Senior Burrito likes you. That's how I know a good person when I see one.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc event="before_timmy_left_main" id="timmy" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/timmy.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>640</x>
+			<y>970</y>
+		</position>
+		<direction>right</direction>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+	
+	<npc event="before_timmy_left_main" id="corrina" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/corrina.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>730</x>
+			<y>970</y>
+		</position>
+		<direction>left</direction>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+	
+	<npc event="outro" id="timmy" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/timmy.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>640</x>
+			<y>970</y>
+		</position>
+		<direction>right</direction>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+	
+	<npc event="outro" id="corrina" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/corrina.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>730</x>
+			<y>970</y>
+		</position>
+		<direction>left</direction>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+	
+	<npc event="crashed_car" id="timmy" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/timmy.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>2410</x>
+			<y>970</y>
+		</position>
+		<direction>left</direction>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+		
+	<npc event="crashed_car" id="corrina" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/corrina.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>730</x>
+			<y>1270</y>
+		</position>
+		<direction>left</direction>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+	
+	<npc event="crashed_car" id="crocus" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/crocus.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>2910</x>
+			<y>923</y>
+		</position>
+		<direction>right</direction>
+		<ignoreDepth>true</ignoreDepth>
+		<scale>.9</scale>
+	</npc>
+	
+	<npc id="total" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/total.zip</movieClip>
+		<position>
+			<x>700</x>
+			<y>950</y>
+		</position>
+		<direction>right</direction>
+	</npc>
+	
+	
+	<npc event="before_rollo_freed" id="molly" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/molly.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>1740</x><!-- 630</x> -->
+			<y>970</y>
+		</position>
+		<direction>left</direction>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">timmy_failure_main_theme.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset loop="true">sunny_clear_day_02_loop.mp3</asset>
+	</sound>
+	
+	<sound action="doorOpened" type="effects">
+		<asset id="doorTimmysHouse">door_knob_turn_open_01.mp3</asset>
+	</sound>
+	
+	<sound action="trigger" type="effects">
+		<asset id="stink" loop="true">insect_flies_01_loop.mp3</asset>
+		<asset modifiers="position" id="trashInteraction" loop="true">insect_flies_01_loop.mp3</asset>
+		<asset id="cat">cat_purring_01_loop.mp3</asset>
+	</sound>
+	
+	<sound action="drive" type="effects">
+		<asset modifiers="position" id="garbageTruck">tractor_01_loop.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="trashBounce">rubber_stretch_01.mp3</asset>
+		<asset id="roof">ls_gravel_01.mp3, ls_gravel_02.mp3</asset>
+		<asset id="lightPole">ls_general_metal_01.mp3, ls_general_metal_02.mp3</asset>
+		<asset id="broke_window">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="wood">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="car">ls_thin_metal_01.mp3, ls_thin_metal_02.mp3</asset>
+		<asset id="chimney">ls_cobble_01.mp3, ls_cobble_02.mp3</asset>
+		<asset id="ground">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="baseGround">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="roof">fs_gravel_01.mp3, fs_gravel_02.mp3, fs_gravel_03.mp3, fs_gravel_04.mp3</asset>
+		<asset id="lightPole">fs_general_metal_01.mp3, fs_general_metal_01.mp3, fs_general_metal_03.mp3, fs_general_metal_04.mp3</asset>
+		<asset id="broke_window">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="wood">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="car">fs_thin_metal_01.mp3, fs_thin_metal_02.mp3, fs_thin_metal_03.mp3, fs_thin_metal_04.mp3</asset>
+		<asset id="chimney">fs_cobble_01.mp3, fs_cobble_02.mp3, fs_cobble_03.mp3, fs_cobble_04.mp3</asset>
+		<asset id="ground">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+		<asset id="baseGround">fs_concrete_01.mp3, fs_concrete_02.mp3, fs_concrete_03.mp3, fs_concrete_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>4150</right>
+		<bottom>1030</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>0</top>
+		<right>4250</right>
+		<bottom>973</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/timmy/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>550</x>
+			<y>973</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="doorMansion">
+		<scene>game.scenes.timmy.mansion.Mansion</scene>
+		<x>2650</x>
+		<y>1052</y>
+		<label>
+			<text>Go Left</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>40</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<direction>left</direction>
+	</door>
+	
+	<door id="doorTimmysHouse">
+		<scene>game.scenes.timmy.timmysHouse.TimmysHouse</scene>
+		<x>1020</x>
+		<y>809.4</y>
+		<label>
+			<text>Enter</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<direction>right</direction>
+	</door>
+	
+	<door id="doorSchool">
+		<scene>game.scenes.timmy.adStreet3.AdStreet3</scene>
+		<x>150</x>
+		<y>1040</y>
+		<label>
+			<text>Go Right</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<direction>right</direction>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.timmy.timmysStreet.TimmysStreet</scene>
+				<x>4000</x>
+				<y>940</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.timmy.school.School</scene>
+				<x>150</x>
+				<y>695</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+</doors></file>
+
+</merged>

@@ -1,0 +1,90 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit id="baseGround" platform="true">
+				<component type="platform"/>
+			</hit>
+		</hits>
+	</file>
+	<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement>Gotta go after Gram.</statement>
+				<statement triggeredByEvent="cant_use_leaf_blower">I don't think this is of any use here.</statement>
+			</character>
+			<character id="falconer">
+				<statement id="landMark1">Our fair town.</statement>
+				<statement id="landMark2">The Great Pyramid of Khafre! That limestone at the top used to cover the whole thing.</statement>
+				<statement id="landMark3">The Queens' Pyramids. Hard to say for whom they were built. Probably Queens...</statement>
+				<statement id="landMark4">The smallest of the 3 Great Pyramids of Giza, the Pyramid of Menkaure is still sacred.</statement>
+				<statement lockInput="true" triggerEvent="loadScene" triggerEventArgs="game.scenes.jadeScarab.lostDigger.LostDigger" id="landMark5">That's it, the lost shipment with the other digger!</statement>
+				<statement id="landMark6">It's a truck!... Nah it's just a truck shaped rock.</statement>
+				<statement id="landMark7">A mirage in the desert, I'm sure.</statement>
+				<statement id="landMark8">Hmm strange, but not what we're looking for.</statement>
+			</character>
+		</dialogs>
+	</file>
+	<file path="/npcs.xml">
+		<npcs>
+			<npc id="falconer" variant="head">
+				<skin>
+					<gender>male</gender>
+					<skinColor>0xAD765E</skinColor>
+					<hairColor>0x452C2B</hairColor>
+					<mouth>fisherman</mouth>
+					<hair>falconer</hair>
+					<marks>falconer</marks>
+					<eyeState>squint</eyeState>
+				</skin>
+				<scale>.45</scale>
+				<direction>right</direction>
+			</npc>
+		</npcs>
+	</file>
+	<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true" baseVolume=".3">realms_crystal.mp3</asset>
+			</sound>
+			<sound type="ambient">
+				<asset loop="true" baseVolume=".2">medium_winds_01.mp3</asset>
+			</sound>
+			<sound type="effects">
+				<asset triggeredByEvent="flap1" baseVolume="2">wing_flap.mp3,wing_flap2.mp3,wing_flap3.mp3</asset>
+				<asset triggeredByEvent="flap2" baseVolume="2">wing_flap.mp3,wing_flap2.mp3,wing_flap3.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+	<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>6336</right>
+				<bottom>6172</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>0</left>
+				<top>0</top>
+				<right>6635</right>
+				<bottom>6172</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,vendor_cart.xml</data>
+			<assets>bundle.zip</assets>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer>
+					<asset>foreground.zip</asset>
+				</layer>
+			</layers>
+		</scene>
+	</file>
+
+</merged>

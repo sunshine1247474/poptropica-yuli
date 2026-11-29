@@ -1,0 +1,285 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="dirt" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x003300" id="wood" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x0099cc" id="tree" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x336600" id="roof" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit id="snakeHit1">
+		<component type="hazard">
+			<visible>snake1</visible>
+			<knockBackVelocity>
+				<x>3500</x>
+				<y>600</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+	<hit id="snakeHit2">
+		<component type="hazard">
+			<visible>snake2</visible>
+			<knockBackVelocity>
+				<x>3500</x>
+				<y>600</y>
+			</knockBackVelocity>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="dirtmonger">
+		<conversation>
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I'm just a poor trader.</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing up here?</question>
+				<answer>I came to Timbuktu to trade, but I can't find the salt rocks I brought!</answer>
+			</exchange>
+			<exchange>
+				<question>What would you do with salt rocks?</question>
+				<answer>Salt is valuable here. Losing that bag is a big loss for my family!</answer>
+			</exchange>
+		</conversation>
+		<statement event="returned_saltRocks">Thank you! You've saved my family's fortune!</statement>
+		<conversation event="hasItem_saltRocks">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I'm just a poor trader.</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing up here?</question>
+				<answer>I came to Timbuktu to trade, but I can't find the salt rocks I brought!</answer>
+			</exchange>
+			<exchange>
+				<question style="haveitem">I found your salt rocks!</question>
+				<answer triggerEventArgs="saltRocks, dirtmonger" triggerEvent="takeItem">Thank you! I was afraid my fortune had been lost!</answer>
+			</exchange>
+		</conversation>
+    </character>
+    <character id="char2">
+		<statement>You're not from around here, are you? Welcome to the Mali Empire!</statement>
+    </character>
+    <character id="char3">
+		<statement>If you're looking for the document merchant, he's inside the inn.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="dirtmonger">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xA57834</skinColor>
+			<hairColor>0x3F2F1D</hairColor>
+			<mouth>van</mouth>
+			<hair>turbinguy</hair>
+			<shirt>maliguy1</shirt>
+			<pants>1</pants>
+			<eyeState>open</eyeState>
+			<item>empty</item>
+		</skin>
+		<position>
+			<x>915</x>
+			<y>865</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+	<npc id="char2">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xA57834</skinColor>
+			<hairColor>0x3F2F1D</hairColor>
+			<mouth>18</mouth>
+			<hair>turbinlady</hair>
+			<shirt>malilady1</shirt>
+			<pants>1</pants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1380</x>
+			<y>1736</y>
+		</position>
+		<range>
+			<x>200</x>
+			<y>0</y>
+		</range>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+	<npc id="char3">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xa57834</skinColor>
+			<hairColor>0x3f2f1d</hairColor>
+			<mouth>18</mouth>
+			<hair>turbinlady</hair>
+			<shirt>malilady2</shirt>
+			<pants>1</pants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>2950</x>
+			<y>1736</y>
+		</position>
+		<range>
+			<x>200</x>
+			<y>0</y>
+		</range>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+	<npc id="char4">
+		<skin>
+			<hair>turbinguy</hair>
+		</skin>
+		<position>
+			<x>3459</x>
+			<y>1708</y>
+		</position>
+		<range>
+			<x>4</x>
+			<y>0</y>
+		</range>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+	<npc id="char5">
+		<skin>
+			<hair>turbinguy</hair>
+		</skin>
+		<position>
+			<x>3095</x>
+			<y>1703</y>
+		</position>
+		<range>
+			<x>4</x>
+			<y>0</y>
+		</range>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+		<npc id="char6">
+		<skin>
+			<hair>turbinguy</hair>
+		</skin>
+		<position>
+			<x>1684</x>
+			<y>1300</y>
+		</position>
+		<range>
+			<x>15</x>
+			<y>0</y>
+		</range>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+		<npc id="char7">
+		<skin>
+			<hair>turbinguy</hair>y
+		</skin>
+		<position>
+			<x>947</x>
+			<y>1068</y>
+		</position>
+		<range>
+			<x>10</x>
+			<y>0</y>
+		</range>
+		<ignoreDepth>true</ignoreDepth>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Mali_Empire.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset fade="true" exclusiveType="true" loop="true">desert_02.mp3</asset>
+	</sound>
+	<sound action="doorOpened" type="effects">
+		<asset>door_heavy_open_creak_01.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="dirt">ls_dirt_01.mp3, ls_dirt_02.mp3</asset>
+		<asset id="tree">ls_leaves_01.mp3,ls_leaves_02.mp3</asset>
+		<asset id="wood">ls_wood_plank_01.mp3,ls_wood_plank_02.mp3</asset>
+		<asset id="roof">ls_dirt_01.mp3, ls_dirt_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="dirt">fs_dirt_01.mp3, fs_dirt_02.mp3, fs_dirt_03.mp3, fs_dirt_04.mp3</asset>
+		<asset id="tree">fs_leaves_01.mp3,fs_leaves_02.mp3,fs_leaves_03.mp3</asset>
+		<asset id="wood">fs_wood_plank_01.mp3,fs_wood_plank_02.mp3,fs_wood_plank_03.mp3,fs_wood_plank_04.mp3</asset>
+		<asset id="roof">fs_dirt_01.mp3, fs_dirt_02.mp3, fs_dirt_03.mp3, fs_dirt_04.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<asset allowOverlap="true" triggeredByEvent="snake_bite">snake_bite_01.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>3800</right>
+		<bottom>1835</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>0</top>
+		<right>3796</right>
+		<bottom>1776</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>90</x>
+			<y>1770</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.time.mali2.Mali2</scene>
+		<x>909</x>
+		<y>948</y>
+		<label>
+			<text>ENTER</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

@@ -1,0 +1,311 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+		<hit color="0x996600" id="metalRoof" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x66FFFF" id="metalSign" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xFF33FF" id="wire" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff0000" id="bounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-1200</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0x990000" id="bounce2" platform="true">
+		<component type="platform"/>
+		<!--<component type="bounce"><velocity><x>0</x><y>-800</y></velocity></component>-->
+	</hit>
+	
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="char1">
+		<statement id="cured">Yay! I'm cute again.</statement>
+    </character>
+    <character id="char3">
+		<statement id="cured">This was a conspiracy! I knew it!</statement>
+    </character>
+    <character id="char7">
+		<statement id="cured">I'm back!</statement>
+    </character>
+    <character id="anita">
+		<statement id="next">Good job, but there is no time to lose, we need to go to the next part of town!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="anita">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xfde7b6</skinColor>
+			<hairColor>0x0</hairColor>
+			<mouth>ppromqueen1</mouth>
+			<facial>zomberry_anita</facial>
+			<hair>zomberry_anita</hair>
+			<shirt>zomberry_tacohoodie</shirt>
+			<pants>zomberry_anita</pants>
+			<overpants>zom_hoverboard</overpants>
+		</skin>
+		<position>
+			<x>605</x>
+			<y>0</y>
+		</position>
+	</npc>
+	<!--
+	<npc id="char1">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xfee0d8</skinColor>
+			<hairColor>0xf9aa18</hairColor>
+			<mouth>pcowgirl1</mouth>
+			<hair>is_gym</hair>
+			<shirt>is_gym</shirt>
+			<pants>hero1</pants>
+			<overshirt>is_gym</overshirt>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1500</x>
+			<y>1385</y>
+		</position>
+		<range>
+			<x>150</x>
+			<y>0</y>
+		</range>
+		<direction>right</direction>
+	</npc>
+	<npc event="zombified_char1" id="char1">
+		<skin>
+			<skinColor>0x63679f</skinColor>
+			<hairColor>0x443a87</hairColor>
+			<mouth>z_zombie</mouth>
+			<marks>z_zombie</marks>
+			<eyes>zombie</eyes>
+		</skin>
+	</npc>
+	<npc event="cured_char1" id="char1">
+		<skin>
+			<skinColor>0xfee0d8</skinColor>
+			<hairColor>0xf9aa18</hairColor>
+			<mouth>pcowgirl1</mouth>
+			<marks>empty</marks>
+			<eyes>eyes</eyes>
+		</skin>
+	</npc>
+	<npc id="char3">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xfee0d8</skinColor>
+			<hairColor>0xae3315</hairColor>
+			<mouth>farmerboy</mouth>
+			<facial>sherpa</facial>
+			<hair>gtinfoil</hair>
+			<shirt>gtinfoil</shirt>
+			<pants>policeman</pants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1850</x>
+			<y>1040</y>
+		</position>
+		<range>
+			<x>150</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	<npc event="zombified_char3" id="char3">
+		<skin>
+			<skinColor>0x63679f</skinColor>
+			<hairColor>0x443a87</hairColor>
+			<mouth>z_zombie</mouth>
+			<marks>z_zombie</marks>
+			<eyes>zombie</eyes>
+		</skin>
+	</npc>
+	<npc event="cured_char3" id="char3">
+		<skin>
+			<skinColor>0xfee0d8</skinColor>
+			<hairColor>0xae3315</hairColor>
+			<mouth>farmerboy</mouth>
+			<marks>empty</marks>
+			<eyes>eyes</eyes>
+		</skin>
+	</npc>
+	<npc id="char4">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xd2aa72</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>fortunehunter2</mouth>
+			<hair>mime2</hair>
+			<shirt>distressedmom</shirt>
+			<pants>14</pants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>3050</x>
+			<y>1040</y>
+		</position>
+		<range>
+			<x>150</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	<npc event="zombified_char4" id="char4">
+		<skin>
+			<skinColor>0x63679f</skinColor>
+			<hairColor>0x443a87</hairColor>
+			<mouth>z_zombie</mouth>
+			<marks>z_zombie</marks>
+			<eyes>zombie</eyes>
+		</skin>
+	</npc>
+	<npc event="cured_char4" id="char4">
+		<skin>
+			<skinColor>0xd2aa72</skinColor>
+			<hairColor>0x453929</hairColor>
+			<mouth>fortunehunter2</mouth>
+			<marks>empty</marks>
+			<eyes>eyes</eyes>
+		</skin>
+	</npc>
+	<npc id="char7">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xffe271</skinColor>
+			<hairColor>0x4a2c17</hairColor>
+			<mouth>drhare</mouth>
+			<marks>empty</marks>
+			<facial>drhare</facial>
+			<hair>31</hair>
+			<shirt>drhare</shirt>
+			<pants>1</pants>
+			<pack>drhare</pack>
+			<overpants>drhare</overpants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>950</x>
+			<y>700</y>
+		</position>
+		<range>
+			<x>150</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	<npc event="zombified_char7" id="char7">
+		<skin>
+			<skinColor>0x63679f</skinColor>
+			<hairColor>0x443a87</hairColor>
+			<facial>drhare</facial>
+			<mouth>z_zombie</mouth>
+			<marks>z_zombie</marks>
+			<eyes>zombie</eyes>
+		</skin>
+	</npc>
+	<npc event="cured_char7" id="char7">
+		<skin>
+			<skinColor>0xffe271</skinColor>
+			<hairColor>0x4a2c17</hairColor>
+			<facial>drhare</facial>
+			<mouth>drhare</mouth>
+			<marks>empty</marks>
+			<eyes>eyes</eyes>
+		</skin>
+	</npc>
+	-->
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">dark_atmosphere.mp3</asset>
+	</sound>
+	<sound action="doorOpened" type="effects">
+		<asset>openDoor_pushBar.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="floor">ls_old_wood_plank_01.mp3, ls_old_wood_plank_02.mp3</asset>
+		<asset id="bounce">ls_spring_01.mp3</asset>
+		<asset id="bounce2">ls_spring_misc_furniture_01.mp3, ls_spring_misc_furniture_02.mp3, ls_spring_misc_furniture_03.mp3</asset>
+		<asset id="metalRoof">ls_metal_shelf_01.mp3, ls_metal_shelf_02.mp3</asset>
+		<asset id="metalSign">ls_heavy_metal_01.mp3, ls_heavy_metal_02.mp3</asset>
+		<asset allowOverlap="false" id="wire">rope_strain_01.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="floor">fs_old_wood_plank_01.mp3, fs_old_wood_plank_02.mp3, fs_old_wood_plank_03.mp3, fs_old_wood_plank_04.mp3</asset>
+		<asset id="metalRoof">fs_metal_shelf_01.mp3, fs_metal_shelf_02.mp3, fs_metal_shelf_03.mp3, fs_metal_shelf_04.mp3</asset>
+		<asset id="metalSign">fs_metal_01.mp3, fs_metal_02.mp3, fs_metal_03.mp3, fs_metal_04.mp3</asset>
+		<asset allowOverlap="false" id="wire">rope_strain_01.mp3</asset>
+	</sound>
+	<sound type="effects">
+		<asset triggeredByEvent="trash">garbage_bins_rattle_01.mp3</asset>
+		<asset triggeredByEvent="growl2">zom_02.mp3</asset>
+		<asset triggeredByEvent="doorOpen">door_knob_turn_open_01.mp3</asset>
+		<asset triggeredByEvent="growl1">zom_01.mp3</asset>
+		<asset triggeredByEvent="doorClose">door_light_open_creak_03.mp3</asset>
+		<asset triggeredByEvent="slam">wood_heavy_impact_01.mp3</asset>
+		<asset triggeredByEvent="growl3">zom_03.mp3</asset>
+		<asset triggeredByEvent="smack1">dirt_break_03.mp3</asset>
+		<asset triggeredByEvent="smack2">cloud_poof_01.mp3</asset>
+		<asset triggeredByEvent="shut">door_close_01.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>3670</right>
+		<bottom>1430</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>50</left>
+		<top>0</top>
+		<right>3620</right>
+		<bottom>1400</bottom>
+	</bounds>
+	<data>dialog.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>2275</x>
+			<y>1300</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+	<suppressFollower>true</suppressFollower>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+</merged>

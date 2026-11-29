@@ -1,0 +1,208 @@
+<merged>
+
+<file path="/hits.xml">
+		<hits>
+			<hit color="0x00ff00" id="floor" platform="true">
+				<component type="platform">
+					<stickToPlatforms>false</stickToPlatforms>
+				</component>
+			</hit>
+			<hit color="0x006600" id="rockBarrier" platform="true">
+				<component type="platform"/>
+			</hit>
+			<hit color="0xff6600" id="wall">
+				<component type="wall"/>
+			</hit>
+			<hit color="0xffcc00" id="ceiling">
+				<component type="ceiling"/>
+			</hit>
+   			<hit color="0x990099" id="radial">
+				<component type="radial">
+					<rebound>0.1</rebound>
+				</component>
+			</hit>
+	 		<hit id="clamHit">
+				<component type="hazard">
+					<visible>clam</visible>
+					<knockBackVelocity>
+						<x>2500</x>
+						<y>300</y>
+					</knockBackVelocity>
+				</component>
+			</hit>
+   			<hit color="0x0000ff" id="waterDive">
+				<component type="water">
+					<splashColor1>0x000000</splashColor1>
+					<splashColor2>0x000000</splashColor2>
+					<viscosity>.95</viscosity>
+					<density>0.76</density>
+					<sceneWide>true</sceneWide>
+				</component>
+			</hit>
+		</hits>
+	</file>
+
+	<file path="/dialog.xml">
+		<dialogs>
+			<character id="player">
+				<statement id="player_drown">I need air!!!</statement>
+				<statement id="thanks">Wow. Thanks!</statement>
+				<statement id="rocks_blocking">I don't have the strength to break through this barrier.</statement>
+			</character>
+			<!-- HERCULES -->
+			<character id="herc">
+				<statement id="open_path">Looks like you could use a hand... or rather, a foot.</statement>
+				<statement id="no_problem">No problem, kid. I'll wait here for you.</statement>
+				<statement>No problem, kid. I'll wait here for you.</statement>
+				<statement event="hasItem_poseidonTrident" triggerEventArgs="use_mirror" triggerEvent="triggerEvent">Where to next?</statement>
+			</character>
+		</dialogs>
+	</file>
+
+<file path="/npcs.xml">
+		<npcs>
+			<npc event="hercules_swimming" id="herc">
+				<animations loop="true">
+					<animation>game.data.animation.entity.character.Swim</animation>
+				</animations>
+				<skin>
+					<gender>male</gender>
+					<skinColor>0xE6BC7D</skinColor>
+					<hairColor>0x443828</hairColor>
+					<mouth>hercules</mouth>
+					<marks>hercules</marks>
+					<hair>hercules</hair>
+					<shirt>bare</shirt>
+					<pants>1</pants>
+					<overshirt>hercules</overshirt>
+					<overpants>hercules</overpants>
+					<eyeState>squint</eyeState>
+				</skin>
+				<position>
+					<x>1738</x>
+					<y>2081</y>
+				</position>
+				<range>
+					<x>0</x>
+					<y>0</y>
+				</range>
+				<scale>.5</scale>
+			</npc>
+		</npcs>
+	</file>
+
+<file path="/sounds.xml">
+		<sounds>
+			<sound type="music">
+				<asset fade="true" exclusiveType="true" loop="true">poseidon_realm.mp3</asset>
+			</sound>
+			<sound type="ambient">
+				<asset fade="true" exclusiveType="true" loop="true">under_water.mp3</asset>
+			</sound>
+			<sound action="step" type="effects">
+				<asset id="waterDive">fs_under_water_swirl_01.mp3,fs_under_water_swirl_02.mp3,fs_under_water_swirl_03.mp3,fs_under_water_swirl_04.mp3,fs_under_water_swirl_05.mp3</asset>
+			</sound>
+			<sound action="impact" type="effects">
+				<asset id="clamHit">whack_01.mp3</asset>
+			</sound>
+			<sound type="effects">
+				<asset triggeredByEvent="break_rock">rock_hit_02.mp3</asset>
+				<asset allowOverlap="false" triggeredByEvent="got_air_bubble">myth_air_bubble_01.mp3</asset>
+			</sound>
+			<sound action="open" type="effects">
+				<asset modifiers="position" id="oyster">myth_oyster_open_01.mp3</asset>
+			</sound>
+			<sound action="close" type="effects">
+				<asset modifiers="position" id="oyster">myth_oyster_shut_01.mp3</asset>
+			</sound>
+		</sounds>
+	</file>
+
+<file path="/scene.xml">
+		<scene>
+			<sceneType>default</sceneType>
+			<cameraLimits>
+				<left>0</left>
+				<top>0</top>
+				<right>2275</right>
+				<bottom>2787</bottom>
+			</cameraLimits>
+			<bounds>
+				<left>0</left>
+				<top>0</top>
+				<right>2275</right>
+				<bottom>2787</bottom>
+			</bounds>
+			<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+			<assets></assets>
+			<absoluteFilePaths prependTypePath="true">scenes/myth/shared/sounds.xml, scenes/myth/shared/dialog.xml</absoluteFilePaths>
+			<layers>
+				<layer>
+					<asset>background.zip</asset>
+				</layer>
+				<layer>
+					<asset>bitmap_hits.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>interactive.zip</asset>
+				</layer>
+				<layer hit="true">
+					<asset>oxygenMeter.zip</asset>
+					<rate>0</rate>
+				</layer>
+			</layers>
+			<player>
+				<defaultPosition>
+					<x>244</x>
+					<y>64</y>
+				</defaultPosition>
+				<defaultDirection>right</defaultDirection>
+			</player>
+		</scene>
+	</file>
+
+<file path="/doors.xml">
+		<doors>
+			<door id="doorBeach">
+				<scene>game.scenes.myth.grove.Grove</scene>
+				<x>3900</x>
+				<y>718</y>
+				<label>
+					<text>Go Up</text>
+					<type>exitUp</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+			<door id="doorHydra">
+				<scene>game.scenes.myth.hydra.Hydra</scene>
+				<x>1800</x>
+				<y>1103</y>
+				<label>
+					<text>Go Left</text>
+					<type>exitLeft</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+			<door id="doorThrone">
+				<scene>game.scenes.myth.poseidonThrone.PoseidonThrone</scene>
+				<x>149</x>
+				<y>675</y>
+				<label>
+					<text>Go Right</text>
+					<type>exitRight</type>
+					<offset>
+						<x>0</x>
+						<y>0</y>
+					</offset>
+				</label>
+			</door>
+		</doors>
+	</file>
+
+</merged>

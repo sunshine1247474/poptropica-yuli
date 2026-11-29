@@ -1,0 +1,16 @@
+<island>
+	<name>Survival 2</name>
+	<island>survival2</island>
+	<gameVersion>AS3</gameVersion>
+	<islandFolder>scenes/map/map/islands/survival2/</islandFolder>
+	<showProgress>true</showProgress>
+	<mobileVersion>3.1.29</mobileVersion>
+	<membersOnly>false</membersOnly>
+	<pages>
+		<page class="game.scenes.map.map.groups.IslandPage">
+			<properties>
+				<pageFolder>island/</pageFolder>
+			</properties>
+		</page>
+	</pages>
+</island>

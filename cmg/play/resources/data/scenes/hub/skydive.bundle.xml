@@ -1,0 +1,67 @@
+<merged>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">prepare_for_liftoff.mp3</asset>
+	</sound>
+	<sound type="ambient">
+		<asset fade="true" loop="true">light_wind_01_loop.mp3</asset>
+	</sound>
+	<sound action="chuteOpened" type="effects">
+		<asset id="player">whoosh_05.mp3</asset>
+	</sound>
+	<sound action="chuteDeployed" type="effects">
+		<asset id="player">wing_flap_small_01.mp3</asset>
+	</sound>
+	<sound action="crashed" type="effects">
+		<asset id="player">whack_03.mp3</asset>
+	</sound>
+	<sound action="landed" type="effects">
+		<asset id="player">Landing_gravelAndGrass.mp3</asset>
+	</sound>
+	<sound action="falseStart" type="effects">
+		<asset id="player">alarm_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>960</right>
+		<bottom>2145</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>960</right>
+		<bottom>2050</bottom>
+	</bounds>
+	<data>sounds.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>backdrop.zip</asset>
+		</layer>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>364</x>
+			<y>190</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+	<noCharacters>true</noCharacters>
+	<saveLocation>false</saveLocation>
+	<suppressAdPopup>true</suppressAdPopup>
+	<suppressAbility>true</suppressAbility>
+</scene></file>
+
+</merged>

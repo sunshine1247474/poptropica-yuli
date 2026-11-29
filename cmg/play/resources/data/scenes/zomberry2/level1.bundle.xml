@@ -1,0 +1,296 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x66FFFF" id="metalSign" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x996600" id="metalRoof" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x6633CC" id="barrel" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff0000" id="bounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-800</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+    <character id="char3">
+		<statement id="cured">How did I get up here?</statement>
+    </character>
+    <character id="char4">
+		<statement id="cured">I'm human again!</statement>
+    </character>
+    <character id="anita">
+    	<statement linkEntityId="player" id="hi" link="blues">Hi! I'm Anita. Thanks to those little girls selling blueberry smoothies, the whole city has turned into zombies.</statement>
+    	<statement id="splatter" link="care">Yep! Splatter every zombie you meet with pineapple-flavored slime balls. It's an antidote to turn them back to normal.</statement>
+    	<statement linkEntityId="player" id="care" link="gotit">Don't get too close to the zombies. If your fear meter gets too high you'll pass out.</statement>
+    	<statement id="shoot" link="luck">Tap the space bar to shoot and use the arrow to aim.</statement>
+    	<statement id="luck" triggerEventArgs="intro_complete, true" triggerEvent="triggerEvent">Best of luck. I'll see you at the end once you get 'em all.</statement>
+		<statement id="next">Good job, but there is no time to lose, we need to go to the next part of town!</statement>
+    </character>
+    <character id="player">
+    	<statement linkEntityId="anita" id="blues" link="splatter">Sounds like bad blueberries.</statement>
+		<statement linkEntityId="anita" id="gotit" link="shoot">Got it.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="anita">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xfde7b6</skinColor>
+			<hairColor>0x0</hairColor>
+			<mouth>ppromqueen1</mouth>
+			<facial>zomberry_anita</facial>
+			<hair>zomberry_anita</hair>
+			<shirt>zomberry_tacohoodie</shirt>
+			<pants>zomberry_anita</pants>
+			<overpants>zom_hoverboard</overpants>
+		</skin>
+		<position>
+			<x>605</x>
+			<y>0</y>
+		</position>
+	</npc>
+	<!--
+	<npc id="char1">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xd2aa71</skinColor>
+			<hairColor>0x402b22</hairColor>
+			<mouth>pleprechaun</mouth>
+			<marks>srstubb</marks>
+			<hair>mc_marnie</hair>
+			<shirt>ce_ranger</shirt>
+			<pants>wwgenericguy</pants>
+			<item>wrench</item>
+			<overshirt>mc_marnie</overshirt>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>580</x>
+			<y>500</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	<npc event="zombified_char1" id="char1">
+		<skin>
+			<skinColor>0x63679f</skinColor>
+			<hairColor>0x443a87</hairColor>
+			<mouth>z_zombie</mouth>
+			<marks>z_zombie</marks>
+			<eyes>zombie</eyes>
+		</skin>
+	</npc>
+	<npc event="cured_char1" id="char1">
+		<skin>
+			<skinColor>0xd2aa71</skinColor>
+			<hairColor>0x402b22</hairColor>
+			<mouth>pleprechaun</mouth>
+			<marks>srstubb</marks>
+			<eyes>eyes</eyes>
+		</skin>
+	</npc>
+	<npc id="char2">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xB77E48</skinColor>
+			<hairColor>0x4A2C17</hairColor>
+			<mouth>1</mouth>
+			<hair>prisoner1</hair>
+			<shirt>z_dancer1</shirt>
+			<pants>z_dancer1</pants>
+		</skin>
+		<position>
+			<x>678</x>
+			<y>1030</y>
+		</position>
+		<direction>left</direction>
+	</npc>
+	<npc event="zombified_char2" id="char2">
+		<skin>
+			<skinColor>0x63679f</skinColor>
+			<hairColor>0x443a87</hairColor>
+			<mouth>z_zombie</mouth>
+			<marks>z_zombie</marks>
+			<eyes>zombie</eyes>
+		</skin>
+	</npc>
+	<npc event="cured_char2" id="char2">
+		<skin>
+			<skinColor>0xB77E48</skinColor>
+			<hairColor>0x4A2C17</hairColor>
+			<mouth>1</mouth>
+			<marks>empty</marks>
+			<eyes>eyes</eyes>
+		</skin>
+	</npc>
+	<npc id="char3">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xca9875</skinColor>
+			<hairColor>0x7c5f66</hairColor>
+			<mouth>sponsor_je</mouth>
+			<marks>nw_sportsowner</marks>
+			<hair>nw_sportsowner</hair>
+			<shirt>nw_sportsowner</shirt>
+			<pants>2</pants>
+			<overshirt>nw_sportsowner</overshirt>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>3375</x>
+			<y>655</y>
+		</position>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	<npc event="zombified_char3" id="char3">
+		<skin>
+			<skinColor>0x63679f</skinColor>
+			<hairColor>0x443a87</hairColor>
+			<mouth>z_zombie</mouth>
+			<marks>z_zombie</marks>
+			<eyes>zombie</eyes>
+		</skin>
+	</npc>
+	<npc event="cured_char3" id="char3">
+		<skin>
+			<skinColor>0xca9875</skinColor>
+			<hairColor>0x7c5f66</hairColor>
+			<mouth>sponsor_je</mouth>
+			<marks>nw_sportsowner</marks>
+			<eyes>eyes</eyes>
+		</skin>
+	</npc>
+	<npc id="char4">
+		<skin>
+			<gender>female</gender>
+			<skinColor>0xca8c4f</skinColor>
+			<hairColor>0x55402d</hairColor>
+			<mouth>bigfoot</mouth>
+			<facial>policeman</facial>
+			<hair>38</hair>
+			<shirt>policeman</shirt>
+			<pants>policeman</pants>
+			<overpants>policeman</overpants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>2450</x>
+			<y>1030</y>
+		</position>
+		<range>
+			<x>150</x>
+			<y>0</y>
+		</range>
+		<direction>left</direction>
+	</npc>
+	<npc event="zombified_char4" id="char4">
+		<skin>
+			<skinColor>0x63679f</skinColor>
+			<hairColor>0x443a87</hairColor>
+			<mouth>z_zombie</mouth>
+			<marks>z_zombie</marks>
+			<eyes>zombie</eyes>
+		</skin>
+	</npc>
+	<npc event="cured_char4" id="char4">
+		<skin>
+			<skinColor>0xca8c4f</skinColor>
+			<hairColor>0x55402d</hairColor>
+			<mouth>bigfoot</mouth>
+			<marks>empty</marks>
+			<eyes>eyes</eyes>
+		</skin>
+	</npc>
+	-->
+	<!-- reduced numbers for difficulty curve<npc id="char5"><skin><gender>female</gender><skinColor>0xB77E48</skinColor><hairColor>0x4A2C17</hairColor><mouth>1</mouth><hair>prisoner1</hair><shirt>z_dancer1</shirt><pants>z_dancer1</pants></skin><position><x>2450</x><y>1030</y></position><range><x>0</x><y>0</y></range><direction>left</direction></npc><npc id="char5" event="zombified_char5"><skin><skinColor>0x63679f</skinColor><hairColor>0x443a87</hairColor><mouth>z_zombie</mouth><marks>z_zombie</marks><eyes>zombie</eyes></skin></npc><npc id="char5" event="cured_char5"><skin><skinColor>0xB77E48</skinColor><hairColor>0x4A2C17</hairColor><mouth>1</mouth><marks>empty</marks><eyes>eyes</eyes></skin></npc><npc id="char6"><skin><gender>female</gender><skinColor>0xB77E48</skinColor><hairColor>0x4A2C17</hairColor><mouth>1</mouth><hair>prisoner1</hair><shirt>z_dancer1</shirt><pants>z_dancer1</pants></skin><position><x>3350</x><y>1030</y></position><range><x>0</x><y>0</y></range><direction>left</direction></npc><npc id="char6" event="zombified_char6"><skin><skinColor>0x63679f</skinColor><hairColor>0x443a87</hairColor><mouth>z_zombie</mouth><marks>z_zombie</marks><eyes>zombie</eyes></skin></npc><npc id="char6" event="cured_char6"><skin><skinColor>0xB77E48</skinColor><hairColor>0x4A2C17</hairColor><mouth>1</mouth><marks>empty</marks><eyes>eyes</eyes></skin></npc><npc id="char7"><skin><gender>female</gender><skinColor>0xB77E48</skinColor><hairColor>0x4A2C17</hairColor><mouth>1</mouth><hair>prisoner1</hair><shirt>z_dancer1</shirt><pants>z_dancer1</pants></skin><position><x>3375</x><y>655</y></position><range><x>0</x><y>0</y></range><direction>left</direction></npc><npc id="char7" event="zombified_char7"><skin><skinColor>0x63679f</skinColor><hairColor>0x443a87</hairColor><mouth>z_zombie</mouth><marks>z_zombie</marks><eyes>zombie</eyes></skin></npc><npc id="char7" event="cured_char7"><skin><skinColor>0xB77E48</skinColor><hairColor>0x4A2C17</hairColor><mouth>1</mouth><marks>empty</marks><eyes>eyes</eyes></skin></npc><npc id="char8"><skin><gender>female</gender><skinColor>0xB77E48</skinColor><hairColor>0x4A2C17</hairColor><mouth>1</mouth><hair>prisoner1</hair><shirt>z_dancer1</shirt><pants>z_dancer1</pants></skin><position><x>2650</x><y>660</y></position><range><x>0</x><y>0</y></range><direction>left</direction></npc><npc id="char8" event="zombified_char8"><skin><skinColor>0x63679f</skinColor><hairColor>0x443a87</hairColor><mouth>z_zombie</mouth><marks>z_zombie</marks><eyes>zombie</eyes></skin></npc><npc id="char8" event="cured_char8"><skin><skinColor>0xB77E48</skinColor><hairColor>0x4A2C17</hairColor><mouth>1</mouth><marks>empty</marks><eyes>eyes</eyes></skin></npc><npc id="char9"><skin><gender>female</gender><skinColor>0xB77E48</skinColor><hairColor>0x4A2C17</hairColor><mouth>1</mouth><hair>prisoner1</hair><shirt>z_dancer1</shirt><pants>z_dancer1</pants></skin><position><x>2425</x><y>350</y></position><range><x>0</x><y>0</y></range><direction>left</direction></npc><npc id="char9" event="zombified_char9"><skin><skinColor>0x63679f</skinColor><hairColor>0x443a87</hairColor><mouth>z_zombie</mouth><marks>z_zombie</marks><eyes>zombie</eyes></skin></npc><npc id="char9" event="cured_char9"><skin><skinColor>0xB77E48</skinColor><hairColor>0x4A2C17</hairColor><mouth>1</mouth><marks>empty</marks><eyes>eyes</eyes></skin></npc> -->
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset loop="true">forest_night.mp3</asset>
+	</sound>
+	<sound action="doorOpened" type="effects">
+		<asset>openDoor_pushBar.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="floor">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+		<asset id="metalSign">ls_heavy_metal_01.mp3, ls_heavy_metal_02.mp3</asset>
+		<asset id="metalRoof">ls_metal_shelf_01.mp3, ls_metal_shelf_02.mp3</asset>
+		<asset id="bounce">ls_spring_01.mp3</asset>
+		<asset id="barrel">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="floor">fs_concrete_01.mp3, fs_concrete_02.mp3</asset>
+		<asset id="metalSign">fs_metal_01.mp3, fs_metal_02.mp3, fs_metal_03.mp3, fs_metal_04.mp3</asset>
+		<asset id="metalRoof">fs_metal_shelf_01.mp3, fs_metal_shelf_02.mp3, fs_metal_shelf_03.mp3, fs_metal_shelf_04.mp3</asset>
+		<asset id="barrel">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3, fs_wood_04.mp3</asset>
+
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>3450</right>
+		<bottom>1090</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>3500</right>
+		<bottom>1030</bottom>
+	</bounds>
+	<data>dialog.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>300</x>
+			<y>1030</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+	<suppressFollower>true</suppressFollower>
+	<saveLocation>false</saveLocation>
+</scene></file>
+
+</merged>

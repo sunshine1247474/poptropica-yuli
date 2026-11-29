@@ -1,0 +1,112 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="sign" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="char1">
+		<conversation>
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I'm you, but 50 years older.</answer>
+			</exchange>
+			<exchange>
+				<question>What is this place?</question>
+				<answer>This will be your future if history is not restored!</answer>
+			</exchange>
+			<exchange>
+				<question>Can you help me repair the past?</question>
+				<answer triggerEventArgs="timeDevice" triggerEvent="giveItem">Take this time travel device. Now hurry, our future depends on you!</answer>
+			</exchange>
+		</conversation>
+		<statement event="gotItem_timeDevice">Return to me when the past has been restored.</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<skin>
+			<hairColor>0xEEEEEE</hairColor>
+			<mouth>2</mouth>
+			<marks>wrinkles</marks>
+			<pack>sticks</pack>
+			<item>oldexplorer</item>
+			<overpants>stains</overpants>
+		</skin>
+		<position>
+			<x>265</x>
+			<y>670</y>
+		</position>
+		<direction>right</direction>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Dismal_Future.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset exclusiveType="true" loop="true" faded="true">ghost_town.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="sign">ls_metal_01.mp3, ls_metal_02.mp3</asset>
+		<asset id="baseGround">ls_dirt_01.mp3, ls_dirt_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="sign">fs_metal_01.mp3, fs_metal_02.mp3, fs_metal_03.mp3, fs_metal_04.mp3</asset>
+		<asset id="baseGround">fs_dirt_01.mp3, fs_dirt_02.mp3, fs_dirt_03.mp3, fs_dirt_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2000</right>
+		<bottom>720</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>0</top>
+		<right>2100</right>
+		<bottom>670</bottom>
+	</bounds>
+	<data>dialog.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1898</x>
+			<y>670</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+
+</merged>

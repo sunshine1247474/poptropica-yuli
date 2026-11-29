@@ -1,0 +1,182 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xA8CFFF" id="ice" platform="true">
+		<component type="platform">
+			<friction>
+				<x>1.1</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+	<hit color="0xff0000" id="bounce" platform="true">
+		<component type="bounce">
+			<velocity>
+				<x>0</x>
+				<y>-800</y>
+			</velocity>
+		</component>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit color="0xffff00" id="climb">
+		<component type="climb"/>
+	</hit>
+	<hit color="0x0000ff" id="water">
+		<component type="water">
+			<splashColor1>0xFF339900</splashColor1>
+			<splashColor2>0x33ccff33</splashColor2>
+		</component>
+		<component type="mover">
+			<acceleration>
+				<x>0</x>
+				<y>-12000</y>
+			</acceleration>
+			<friction>
+				<x>500</x>
+				<y>3200</y>
+			</friction>
+			<stickToPlatforms>false</stickToPlatforms>
+		</component>
+	</hit>
+	<hit color="0x00eeff" id="air">
+		<component type="mover">
+			<acceleration>
+				<x>0</x>
+				<y>-1600</y>
+			</acceleration>
+			<friction>
+				<x>6</x>
+				<y>0</y>
+			</friction>
+			<stickToPlatforms>false</stickToPlatforms>
+		</component>
+	</hit>
+</hits></file>
+
+<file path="/segmentPatterns.xml"><segments>
+	<segment>
+		<background>things1</background>
+		
+<!-- <obstacles>trash cans<obstacle><clip>can01</clip><type>can1</type><x>428</x><y>528</y></obstacle></obstacles> -->
+	</segment>
+	<segment>
+		<background>things2</background>
+		
+<!-- <obstacles>trash cans<obstacle><clip>can01</clip><type>can1</type><x>428</x><y>628</y></obstacle></obstacles> -->
+	</segment>
+</segments></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="timmy">
+		<statement id="getting_away">You won't beat me this time Corrina Corrina!</statement>
+		<statement id="getting_away2">They're getting Away! After them!</statement>
+		<statement id="faster">Nonsense! faster total!</statement>
+    </character>
+	<character id="player">
+		<statement id="watch_out">The truck is stopping, watch out!</statement>
+	</character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="timmy" variant="movieclip">
+		<movieClip>scenes/timmy/shared/npcs/timmy.zip</movieClip>
+		<talkMouth>mouth</talkMouth>
+		<position>
+			<x>0</x>
+			<y>0</y>
+		</position>
+		<direction>right</direction>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+ 		<asset loop="true">timmys_pants_chase.mp3</asset>
+	</sound>
+	<sound action="doorOpened" type="effects">
+		<asset>openDoor_pushBar.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="floor">ls_concrete_01.mp3, ls_concrete_02.mp3</asset>
+	</sound>
+	<sound action="step" type="effects">
+		<asset id="floor">fs_concrete_01.mp3, fs_concrete_02.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1900</right>
+		<bottom>1300</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>0</top>
+		<right>1900</right>
+		<bottom>1320</bottom>
+	</bounds>
+	<data>motionMaster.xml,segmentPatterns.xml, dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<layers>
+		<layer>
+			<asset>background1a.zip</asset><motionRate>1</motionRate>
+			<width>3740</width>
+			<subGroup>background</subGroup>		</layer>
+		<layer>
+			<asset>background1b.zip</asset><motionRate>1</motionRate>
+			<width>3740</width>
+			<subGroup>background</subGroup>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1000</x>
+			<y>920</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+	<suppressFollower>true</suppressFollower>
+	<suppressAbility>true</suppressAbility>
+</scene></file>
+
+<file path="/motionMaster.xml"><motionMaster>
+	<axis>x</axis>
+	<direction>-</direction>
+	<velocity>300</velocity> <!--  -200  -->
+	<minVelocity>100</minVelocity> 
+	<maxVelocity>600</maxVelocity> <!--  600  -->
+	<acceleration>50</acceleration>
+	<!-- <goalDistance>50000</goalDistance> -->
+</motionMaster></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.carrot.mainStreet.MainStreet</scene>
+		<x>500</x>
+		<y>500</y>
+		<label>
+			<text>Exit</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

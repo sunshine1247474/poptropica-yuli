@@ -1,0 +1,188 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>statuette</id>
+		<asset>statuette.zip</asset>
+		<x>871</x>
+		<y>812</y>
+		<label>
+			<text>Examine</text>
+			<type>click</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0xA8CFFF" id="ice" platform="true">
+		<component type="platform">
+			<friction>
+				<x>400</x>
+				<y>0</y>
+			</friction>
+		</component>
+	</hit>
+	<hit color="0xffff00" id="climb">
+		<component type="climb"/>
+	</hit>
+	<hit id="climb1">
+		<component type="climb"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="char1">
+		<statement>I can't believe I'm finally here at the peak of Everest! I couldn't have done it without your help.</statement>
+    </character>
+    <character id="char2">
+    	<statement>Wow! The view from here is amazing!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc event="returned_goggles" id="char1">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0xAAAAAA</hairColor>
+			<mouth>14</mouth>
+			<marks>hillary</marks>
+			<facial>hillary</facial>
+			<shirt>hillary</shirt>
+			<pants>hillary</pants>
+			<pack>hillary</pack>
+			<item>icepick</item>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1355</x>
+			<y>703</y>
+		</position>
+		<direction>right</direction>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc event="returned_goggles" id="char2">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xC28354</skinColor>
+			<hairColor>0xAAAAAA</hairColor>
+			<mouth>14</mouth>
+			<marks>sherpa</marks>
+			<facial>sherpa</facial>
+			<shirt>sherpa</shirt>
+			<pants>sherpa</pants>
+			<pack>sherpa</pack>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>1091</x>
+			<y>747</y>
+		</position>
+		<direction>right</direction>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Mt_Everest.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset exclusiveType="true" loop="true" faded="true">cold_winds.mp3</asset>
+	</sound>
+	
+	<sound action="events" type="effects">
+		<asset triggeredByEvent="icicle_fall">icicle_01.mp3</asset>
+		<asset triggeredByEvent="icicle_hit">icicle_fall_hit_01.mp3</asset>
+		<asset triggeredByEvent="sliding">ls_snow_slide_01.mp3, ls_snow_slide_02.mp3</asset>
+	</sound>
+	
+	<sound action="climb" type="effects">
+		<asset allowOverlap="false" id="climb1">rope_strain_02.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="ice">ls_snow_01.mp3, ls_snow_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="ice">fs_snow_01.mp3, fs_snow_02.mp3, fs_snow_03.mp3, fs_snow_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1698</right>
+		<bottom>2470</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>0</top>
+		<right>1798</right>
+		<bottom>2800</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,items.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>1366</x>
+			<y>2294</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="climbDoor">
+		<scene>game.scenes.time.everest2.Everest2</scene>
+		<x>2414</x>
+		<y>130</y>
+		<label>
+			<text>GO DOWN</text>
+			<type>exitDown</type>
+			<offset>
+				<x>0</x>
+				<y>-50</y>
+			</offset>
+		</label>
+	</door>
+	<door id="fallDoorLeft">
+		<scene>game.scenes.time.everest2.Everest2</scene>
+		<openOnHit>true</openOnHit>
+		<x>2414</x>
+		<y>130</y>
+	</door>
+	<door id="fallDoorRight">
+		<scene>game.scenes.time.everest2.Everest2</scene>
+		<openOnHit>true</openOnHit>
+		<x>2414</x>
+		<y>130</y>
+	</door>
+</doors></file>
+
+</merged>

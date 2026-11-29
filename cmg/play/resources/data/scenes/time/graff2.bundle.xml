@@ -1,0 +1,189 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	<hit color="0xffcc00" id="ceiling">
+		<component type="ceiling"/>
+	</hit>
+	<hit color="0x00ff00" id="floor" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x003300" id="woodFurniture" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00CC99" id="bedCloth" platform="true">
+		<component type="platform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="char1">
+		<conversation>
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am Thomas Jefferson!</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing?</question>
+				<answer>I just completed a draft of the Declaration of Independence, but it's disappeared!</answer>
+			</exchange>
+			<exchange>
+				<question>What can I do to help?</question>
+				<answer>I need that Declaration back! The future of this nation depends on it!</answer>
+			</exchange>
+		</conversation>
+		<conversation event="hasItem_declaration">
+			<exchange>
+				<question>Who are you?</question>
+				<answer>I am Thomas Jefferson!</answer>
+			</exchange>
+			<exchange>
+				<question>What are you doing?</question>
+				<answer>I just completed a draft of the Declaration of Independence, but it's disappeared!</answer>
+			</exchange>
+			<exchange>
+				<question style="haveitem">I have the Declaration!</question>
+				<answer triggerEventArgs="declaration, char1" triggerEvent="takeItem">Thank you! You've saved the future of this nation!</answer>
+			</exchange>
+		</conversation>
+		<statment event="returned_declaration">Thank you! You've saved the future of this nation!</statment>
+    </character>
+    <character id="char2">
+    	<statement>I'm John Adams. We're in trouble, because Jefferson has lost the declaration!</statement>
+    	<statement event="returned_declaration">It's a good thing you came along!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0x996600</hairColor>
+			<mouth>14</mouth>
+			<hair>jefferson</hair>
+			<shirt>jefferson</shirt>
+			<pants>jefferson</pants>
+			<eyeState>open</eyeState>
+			<item>empty</item>
+		</skin>
+		<position>
+			<x>1477</x>
+			<y>681</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>0</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char2">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0x996600</hairColor>
+			<mouth>17</mouth>
+			<hair>adams</hair>
+			<shirt>adams</shirt>
+			<pants>adams</pants>
+			<eyeState>squint</eyeState>
+			<item>empty</item>
+		</skin>
+		<position>
+			<x>530</x>
+			<y>917</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>400</x>
+			<y>0</y>
+		</range>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Declaration_of_Independence.mp3</asset>
+	</sound>
+	
+	<sound action="doorOpened" type="effects">
+		<asset>door_knob_turn_open_01.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="baseGround">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="floor">ls_wood_01.mp3, ls_wood_02.mp3</asset>
+		<asset id="woodFurniture">ls_wood_02.mp3</asset>
+		<asset id="bedCloth">ls_spring_misc_furniture_01.mp3, ls_spring_misc_furniture_02.mp3, ls_spring_misc_furniture_03.mp3 </asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="baseGround">fs_wood_01.mp3, fs_wood_02.mp3</asset>
+		<asset id="floor">fs_wood_01.mp3, fs_wood_02.mp3</asset>
+		<asset id="woodFurniture">fs_wood_01.mp3, fs_wood_02.mp3, fs_wood_03.mp3</asset>
+	</sound>
+	
+	<sound type="effects">
+		<asset loop="true" triggeredByEvent="buzzing_flies">insect_flies_01_L.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>1762</right>
+		<bottom>931</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>1762</right>
+		<bottom>918</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>128</x>
+			<y>878</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.time.graff.Graff</scene>
+		<x>3000</x>
+		<y>1552</y>
+		<label>
+			<text>EXIT</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>

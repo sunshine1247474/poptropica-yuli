@@ -1,0 +1,185 @@
+<merged>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x00ff00" id="grass" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xE7FFFC" id="snow" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xD8D7C1" id="rock" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xC1B7A2" id="tree" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0x6699CC" id="tipWing" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x9BBACA" id="wing" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit id="seesaw">
+		<component type="movingPlatform">
+			<visible>planeWing</visible>
+			<velocity>0</velocity>
+		</component>
+	</hit>
+	
+	<hit color="0xCFA897" id="fallenTree" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit color="0xff6600" id="wall">
+		<component type="wall"/>
+	</hit>
+	
+	<hit color="0x0000ff" id="water">
+		<component type="water">
+			<splashColor1>0x6BC3D9</splashColor1>
+			<splashColor2>0xE1E8FF</splashColor2>
+		</component>
+		<component type="mover">
+			<acceleration>
+				<x>-25000</x>
+			</acceleration>
+		</component>
+	</hit>	
+</hits></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" loop="true">Survival_3_Main_Theme.mp3</asset>
+	</sound>
+	<sound type="ambient">
+    	<asset loop="true">forest_ambiance_01_loop.mp3</asset>
+    </sound>
+	<sound action="step" type="effects">
+		<asset id="grass">fs_grass_01.mp3,fs_grass_02.mp3,fs_grass_03.mp3,fs_grass_04.mp3</asset>
+		<asset id="snow">fs_snow_01.mp3,fs_snow_02.mp3,fs_snow_03.mp3,fs_snow_04.mp3</asset>
+		<asset id="rock">fs_cobble_01.mp3,fs_cobble_02.mp3,fs_cobble_03.mp3,fs_cobble_04.mp3</asset>
+		<asset id="tree">fs_tree_01.mp3,fs_tree_02.mp3,fs_tree_03.mp3,fs_tree_04.mp3</asset>
+		<asset id="fallenTree">fs_tree_01.mp3,fs_tree_02.mp3,fs_tree_03.mp3,fs_tree_04.mp3</asset>
+		<asset id="wing">fs_machinery_01.mp3,fs_machinery_02.mp3,fs_machinery_03.mp3,fs_machinery_04.mp3</asset>
+		<asset id="tipWing">fs_machinery_01.mp3,fs_machinery_02.mp3,fs_machinery_03.mp3,fs_machinery_04.mp3</asset>
+		<asset id="seesaw">fs_machinery_01.mp3,fs_machinery_02.mp3,fs_machinery_03.mp3,fs_machinery_04.mp3</asset>
+		<asset id="water">fs_swim_water_01.mp3, fs_swim_water_02.mp3, fs_swim_water_03.mp3</asset>
+	</sound>
+	<sound action="impact" type="effects">
+		<asset id="grass">ls_grass_01.mp3,ls_grass_02.mp3</asset>
+		<asset id="snow">ls_snow_01.mp3,ls_snow_02.mp3</asset>
+		<asset id="rock">ls_cobble_01.mp3,ls_cobble_02.mp3</asset>
+		<asset id="tree">ls_tree_01.mp3,ls_tree_02.mp3</asset>
+		<asset id="fallenTree">ls_tree_01.mp3,ls_tree_02.mp3</asset>
+		<asset id="wing">ls_machinery_01.mp3,ls_machinery_02.mp3</asset>
+		<asset id="tipWing">ls_machinery_01.mp3,ls_machinery_02.mp3</asset>
+		<asset id="seesaw">ls_machinery_01.mp3,ls_machinery_02.mp3</asset>
+		<asset id="water">ls_water_splash_01.mp3, ls_water_splash_02.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>3550</right>
+		<bottom>1500</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>0</left>
+		<top>0</top>
+		<right>3550</right>
+		<bottom>1450</bottom>
+	</bounds>
+	<data>doors.xml,sounds.xml,hits.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths>scenes/survival3/shared/dialog.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer>
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+		<layer>
+			<asset>foreground.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>200</x>
+			<y>500</y>
+		</defaultPosition>
+		<defaultDirection>right</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.survival3.adMixed2.AdMixed2</scene>
+		<x>1870</x>
+		<y>1015</y>
+		<direction>left</direction>
+		<label>
+			<text>GO LEFT</text>
+			<type>exitLeft</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.survival3.valleyLeft.ValleyLeft</scene>
+				<x>2500</x>
+				<y>2210</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.survival3.riverBed.RiverBed</scene>
+				<x>110</x>
+				<y>1000</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+	<door id="door2">
+		<scene>game.scenes.survival3.adStreet3.AdStreet3</scene>
+		<x>50</x>
+		<y>1030</y>
+		<direction>right</direction>
+		<label>
+			<text>GO RIGHT</text>
+			<type>exitRight</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+		<connectingSceneDoors>
+			<door id="doorLeft">
+				<scene>game.scenes.survival3.riverBed.RiverBed</scene>
+				<x>3500</x>
+				<y>1000</y>
+				<direction>left</direction>
+			</door>
+			<door id="doorRight">
+				<scene>game.scenes.survival3.valleyRight.ValleyRight</scene>
+				<x>250</x>
+				<y>1820</y>
+				<direction>right</direction>
+			</door>
+		</connectingSceneDoors>
+	</door>
+</doors></file>
+
+</merged>

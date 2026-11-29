@@ -1,0 +1,215 @@
+<merged>
+
+<file path="/items.xml"><items>
+	<item>
+		<id>sunstone</id>
+		<asset>sunstone.zip</asset>
+		<x>957</x>
+		<y>521</y>
+		<label>
+			<text>Examine</text>
+			<type>click</type>
+		</label>
+	</item>
+</items></file>
+
+<file path="/hits.xml"><hits>
+	<hit color="0x990000" id="chimney" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x996600" id="tree" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x006633" id="leaves" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x666666" id="roof" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit color="0x00FF00" id="house" platform="true">
+		<component type="platform"/>
+	</hit>
+	<hit id="baseGround" platform="true">
+		<component type="platform"/>
+	</hit>
+	
+	<hit id="carSeat" platform="true">
+		<component type="movingPlatform"/>
+	</hit>
+	
+	<hit id="carTop" platform="true">
+		<component type="movingPlatform"/>
+	</hit>
+</hits></file>
+
+<file path="/dialog.xml"><dialogs>
+	<character id="char1">
+		<statement>Welcome to Edison's workshop.</statement>
+    </character>
+    <character id="char2">
+		<statement>If you're looking for Thomas Edison, he's inside.</statement>
+    </character>
+    <character id="char3">
+		<statement>You like that motor wagon? It was shipped here from Germany!</statement>
+    </character>
+</dialogs></file>
+
+<file path="/npcs.xml"><npcs>
+	<npc id="char1">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0x333333</hairColor>
+			<mouth>14</mouth>
+			<facial>edworker1</facial>
+			<hair>44</hair>
+			<shirt>edworker1</shirt>
+			<pants>bartholdi</pants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1751.5</x>
+			<y>1672</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char2">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0xA76A10</hairColor>
+			<mouth>rat</mouth>
+			<marks>mustache1</marks>
+			<facial>edworker2</facial>
+			<hair>44</hair>
+			<shirt>edworker2</shirt>
+			<pants>van</pants>
+			<eyeState>open</eyeState>
+		</skin>
+		<position>
+			<x>1096</x>
+			<y>1672</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>500</x>
+			<y>0</y>
+		</range>
+	</npc>
+	<npc id="char3">
+		<skin>
+			<gender>male</gender>
+			<skinColor>0xFFE271</skinColor>
+			<hairColor>0x999999</hairColor>
+			<mouth>leo</mouth>
+			<marks>mustache1</marks>
+			<facial>franklin</facial>
+			<hair>44</hair>
+			<shirt>edison</shirt>
+			<pants>bartholdi</pants>
+			<eyeState>squint</eyeState>
+		</skin>
+		<position>
+			<x>695</x>
+			<y>1672</y>
+		</position>
+		<ignoreDepth>true</ignoreDepth>
+		<range>
+			<x>100</x>
+			<y>0</y>
+		</range>
+	</npc>
+</npcs></file>
+
+<file path="/sounds.xml"><sounds>
+	<sound type="music">
+		<asset fade="true" exclusiveType="true" loop="true">Edisons_Workshop.mp3</asset>
+	</sound>
+	
+	<sound type="ambient">
+		<asset exclusiveType="true" loop="true" faded="true">sunny_clear_day.mp3</asset>
+	</sound>
+	
+	<sound action="doorOpened" type="effects">
+		<asset>door_light_open_creak_02.mp3</asset>
+	</sound>
+	
+	<sound action="impact" type="effects">
+		<asset id="roof">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="chimney">ls_brick_01.mp3, ls_brick_02.mp3</asset>
+		<asset id="tree">ls_tree_01.mp3, ls_tree_02.mp3</asset>
+		<asset id="house">ls_wood_plank_01.mp3, ls_wood_plank_02.mp3</asset>
+		<asset id="leaves">ls_grass_01.mp3, ls_grass_02.mp3</asset>
+		<asset id="carSeat">ls_spring_misc_furniture_01.mp3, ls_spring_misc_furniture_02.mp3, ls_spring_misc_furniture_03.mp3</asset>
+		<asset id="carTop">ls_spring_misc_furniture_01.mp3, ls_spring_misc_furniture_02.mp3, ls_spring_misc_furniture_03.mp3</asset>
+		<asset id="baseGround">ls_dirt_01.mp3, ls_dirt_02.mp3</asset>
+	</sound>
+	
+	<sound action="step" type="effects">
+		<asset id="roof">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="chimney">fs_brick_01.mp3, fs_brick_02.mp3, fs_brick_03.mp3, fs_brick_04.mp3</asset>
+		<asset id="tree">fs_tree_01.mp3, fs_tree_02.mp3, fs_tree_03.mp3, fs_tree_04.mp3</asset>
+		<asset id="house">fs_wood_plank_01.mp3, fs_wood_plank_02.mp3, fs_wood_plank_03.mp3, fs_wood_plank_04.mp3</asset>
+		<asset id="leaves">fs_grass_01.mp3, fs_grass_02.mp3, fs_grass_03.mp3, fs_grass_04.mp3</asset>
+		<asset id="baseGround">fs_dirt_01.mp3, fs_dirt_02.mp3, fs_dirt_03.mp3, fs_dirt_04.mp3</asset>
+	</sound>
+</sounds></file>
+
+<file path="/scene.xml"><scene>
+	<sceneType>default</sceneType>
+	<cameraLimits>
+		<left>0</left>
+		<top>0</top>
+		<right>2800</right>
+		<bottom>1710</bottom>	
+	</cameraLimits>
+	<bounds>
+		<left>-100</left>
+		<top>0</top>
+		<right>2900</right>
+		<bottom>1672</bottom>
+	</bounds>
+	<data>dialog.xml,doors.xml,npcs.xml,sounds.xml,hits.xml,items.xml</data>
+	<assets>bundle.zip</assets>
+	<absoluteFilePaths prependTypePath="true">scenes/time/shared/sounds.xml</absoluteFilePaths>
+	<layers>
+		<layer>
+			<asset>background.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>bitmap_hits.zip</asset>
+		</layer>
+		<layer hit="true">
+			<asset>interactive.zip</asset>
+		</layer>
+	</layers>
+	<player>
+		<defaultPosition>
+			<x>2600</x>
+			<y>1680</y>
+		</defaultPosition>
+		<defaultDirection>left</defaultDirection>
+	</player>
+</scene></file>
+
+<file path="/doors.xml"><doors>
+	<door id="door1">
+		<scene>game.scenes.time.edison2.Edison2</scene>
+		<x>1965</x>
+		<y>821</y>
+		<label>
+			<text>ENTER</text>
+			<type>exit3D</type>
+			<offset>
+				<x>0</x>
+				<y>0</y>
+			</offset>
+		</label>
+	</door>
+</doors></file>
+
+</merged>
