@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob: data:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Poptropica Yuli" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/poptropica-yuli/apple-touch-icon.png?v=30" />
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/poptropica-yuli/apple-touch-icon.png?v=30" />
+  <link rel="icon" type="image/png" sizes="180x180" href="/poptropica-yuli/apple-touch-icon.png?v=30" />
+  <link rel="manifest" href="/poptropica-yuli/manifest.json?v=30" />
+  <title>Poptropica Yuli VIP</title>
+  <script>window.__YULI_SHELL_V13 = true; window.__YULI_SHELL_V15 = true; window.__YULI_SHELL_V16 = true; window.__YULI_SHELL_V17 = true; window.__YULI_SHELL_V18 = true; window.__YULI_SHELL_V19 = true; window.__YULI_SHELL_V28 = true;</script>
+  <style>
+    :root {
+      --bg-stage: #0F172A;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-header: #F1F5F9;
+      --border-light: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --blue-primary: #2563EB;
+      --blue-soft: #EFF6FF;
+      --green-emerald: #10B981;
+      --green-soft: #ECFDF5;
+      --mint-bg: #DCFCE7;
+      --mint-border: #16A34A;
+      --mint-fg: #14532D;
+      --rose-bg: #FEE2E2;
+      --rose-border: #EF4444;
+      --rose-fg: #7F1D1D;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-stage);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      position: fixed;
+      inset: 0;
+    }
+    .viewport-shell {
+      position: fixed;
+      inset: 0;
+      padding-top: max(6px, env(safe-area-inset-top, 0px));
+      padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+      padding-left: max(8px, env(safe-area-inset-left, 0px));
+      padding-right: max(8px, env(safe-area-inset-right, 0px));
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 7px;
+      justify-items: center;
+      align-items: stretch;
+      background: var(--bg-stage);
+    }
+    .stage-area {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .stage-16-9 {
+      position: relative;
+      width: min(100%, calc((100vh - 72px) * 16 / 9));
+      width: min(100%, calc((100dvh - 72px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 16 / 9));
+      height: min(100%, calc((100vw - 16px) * 9 / 16));
+      background: #0F172A;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.5);
+      border: 1.5px solid rgba(37, 99, 235, 0.48);
+    }
+    @media (orientation: portrait) and (hover: none) and (pointer: coarse) {
+      .stage-16-9 {
+        width: 100%;
+        height: 100%;
+      }
+    }
+    iframe#game-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #0F172A;
+    }
+    .control-dock {
+      width: min(960px, 100%);
+      background: #F8FAFC;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+      z-index: 80;
+    }
+    .control-dock.pads-hidden {
+      width: auto;
+      justify-content: center;
+      padding: 5px 12px;
+    }
+    .control-dock.pads-hidden .pad-cluster,
+    .control-dock.pads-hidden .action-cluster {
+      display: none;
+    }
+    .pad-cluster, .action-cluster, .dock-center {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .touch-btn {
+      height: 42px;
+      min-width: 48px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--blue-primary);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    .touch-btn.jump-btn {
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      min-width: 74px;
+    }
+    .touch-btn:active { background: var(--blue-primary); color: #FFFFFF; }
+    .dock-pill {
+      height: 42px;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: manipulation;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .dock-pill:active { transform: scale(0.97); }
+    .menu-fab {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 1.5px solid var(--blue-primary);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+    }
+    .net-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-emerald);
+      display: inline-block;
+    }
+    .net-dot.offline { background: #F59E0B; }
+    .rescue-pill {
+      position: fixed;
+      top: max(12px, calc(env(safe-area-inset-top, 0px) + 10px));
+      left: max(14px, calc(env(safe-area-inset-left, 0px) + 12px));
+      z-index: 88;
+      background: var(--rose-bg);
+      color: var(--rose-fg);
+      border: 1.5px solid var(--rose-border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.4);
+      cursor: pointer;
+      display: none;
+      direction: rtl;
+    }
+    .rescue-pill.visible { display: block; }
+    .welcome-toast {
+      position: fixed;
+      top: max(12px, calc(env(safe-area-inset-top, 0px) + 10px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 90;
+      background: rgba(220, 252, 231, 0.96);
+      color: var(--mint-fg);
+      border: 1.5px solid var(--mint-border);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      direction: rtl;
+      white-space: nowrap;
+    }
+    .welcome-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 95;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(10px, env(safe-area-inset-top, 10px)) max(12px, env(safe-area-inset-right, 12px)) max(10px, env(safe-area-inset-bottom, 10px)) max(12px, env(safe-area-inset-left, 12px));
+    }
+    .modal-backdrop.open { display: flex; }
+    .guide-card {
+      width: min(760px, 100%);
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 52px rgba(15, 23, 42, 0.55);
+      direction: rtl;
+      text-align: start;
+    }
+    .guide-header {
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .guide-header-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .guide-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .vip-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      background: var(--mint-bg);
+      color: var(--mint-fg);
+      border: 1px solid var(--mint-border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .close-x {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .quick-toolbar {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      padding: 9px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .quick-pill {
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-main);
+      transition: transform 0.1s ease;
+    }
+    .quick-pill:active { transform: scale(0.97); }
+    .quick-pill.primary {
+      background: var(--blue-primary);
+      color: #FFFFFF;
+      border-color: var(--blue-primary);
+    }
+    .quick-pill.mint {
+      background: var(--mint-bg);
+      color: var(--mint-fg);
+      border-color: var(--mint-border);
+    }
+    .quick-pill.soft-blue {
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      border-color: #93C5FD;
+    }
+    .quick-pill.rose {
+      background: var(--rose-bg);
+      color: var(--rose-fg);
+      border-color: var(--rose-border);
+    }
+    .category-tabs {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 14px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      flex-shrink: 0;
+      scrollbar-width: none;
+    }
+    .category-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .cat-tab.active {
+      background: var(--blue-primary);
+      color: #FFFFFF;
+      border-color: var(--blue-primary);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+    }
+    .gallery-scroll-body {
+      padding: 14px;
+      overflow-y: auto;
+      background: var(--bg-subtle);
+      flex: 1;
+    }
+    .world-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 480px) {
+      .world-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+    }
+    .world-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      text-align: start;
+      padding: 0;
+      font-family: inherit;
+    }
+    .world-card:hover, .world-card:active {
+      transform: translateY(-2px);
+      border-color: var(--blue-primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.16);
+    }
+    .world-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #E2E8F0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .world-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .world-tag {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    }
+    .world-tag.snow {
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      border-color: #93C5FD;
+    }
+    .world-tag.vip {
+      background: var(--mint-bg);
+      color: var(--mint-fg);
+      border-color: var(--mint-border);
+    }
+    .world-card-body {
+      padding: 9px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .world-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+    .world-card-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .world-card-cta {
+      margin-top: 6px;
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      border: 1px solid #BFDBFE;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .world-card.highlight .world-card-cta {
+      background: var(--mint-bg);
+      color: var(--mint-fg);
+      border-color: var(--mint-border);
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-shell">
+    <div class="stage-area">
+      <div class="stage-16-9" id="stage-box">
+        <iframe
+          id="game-frame"
+          src="about:blank" data-game-src="/poptropica-yuli/cmg/play/coolmath.html?sa=1&v=30"
+          allow="web-share; clipboard-read; clipboard-write; autoplay; fullscreen; gamepad; accelerometer; gyroscope"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <div class="control-dock" id="touch-overlay">
+      <div class="pad-cluster">
+        <button class="touch-btn" id="pad-left" aria-label="Left">◀</button>
+        <button class="touch-btn" id="pad-right" aria-label="Right">▶</button>
+      </div>
+      <div class="dock-center">
+        <button class="dock-pill menu-fab" id="menu-fab" onclick="toggleGuide()"><span class="net-dot" id="net-dot"></span> ☰ תפריט ועולמות</button>
+        <button class="dock-pill" id="dock-dl-btn" style="background:#DCFCE7;color:#14532D;border:1.5px solid #16A34A;font-size:12px;padding:0 10px;" onclick="downloadGameToDevice(true)">📲 הורדה למכשיר</button>
+      </div>
+      <div class="action-cluster">
+        <button class="touch-btn jump-btn" id="pad-jump">קפיצה ⬆</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="welcome-toast" id="welcome-toast">✨ היי יולי, המשחק פועל מקומית במכשיר ללא צריכת ענן</div>
+  <button class="rescue-pill" id="rescue-pill" onclick="triggerUnstickRecovery()">🛟 נתקע? לחצי לחילוץ מיידי</button>
+
+  <div class="modal-backdrop" id="guide-modal" onclick="if(event.target===this)closeGuide()">
+    <div class="guide-card">
+      <div class="guide-header">
+        <div class="guide-header-titles">
+          <div class="guide-title">🌍 מפת העולמות, אי השלג והארון של יולי</div>
+          <span class="vip-badge" id="sync-status-badge">📲 מצב מכשיר מקומי | 0₪ צריכת ענן</span>
+        </div>
+        <button class="close-x" onclick="closeGuide()">✕ סגירה</button>
+      </div>
+
+      <div class="quick-toolbar">
+        <button class="quick-pill mint" id="btn-device-download" onclick="downloadGameToDevice(true)">📲 הורדה מלאה לאייפון (0₪ ענן)</button>
+        <button class="quick-pill primary" onclick="openVipWardrobe('costumizer')">👗 חדר הלבשה</button>
+        <button class="quick-pill soft-blue" onclick="openVipWardrobe('inventory')">🎒 תיק ציוד שלב</button>
+        <button class="quick-pill soft-blue" onclick="jumpToScene('game.scenes.hub.store.Store', 980, 525, 'store')">🛍️ חנות הבגדים</button>
+        <button class="quick-pill" onclick="toggleTouchPad()" id="btn-touch">🎮 חיצי תנועה</button>
+        <button class="quick-pill rose" onclick="triggerUnstickRecovery()">🛟 חילוץ מתקיעה</button>
+      </div>
+
+      <div class="category-tabs" id="category-tabs">
+        <button class="cat-tab active" data-cat="all" onclick="setWorldCategory('all')">🌟 הכל (29)</button>
+        <button class="cat-tab" data-cat="snow" onclick="setWorldCategory('snow')">❄️ אזורי אי השלג (6)</button>
+        <button class="cat-tab" data-cat="survival" onclick="setWorldCategory('survival')">🏕️ פרקי הישרדות (4)</button>
+        <button class="cat-tab" data-cat="worlds" onclick="setWorldCategory('worlds')">🌍 עולמות ואיים (16)</button>
+        <button class="cat-tab" data-cat="vip" onclick="setWorldCategory('vip')">🛍️ החנות והמועדון (3)</button>
+      </div>
+
+      <div class="gallery-scroll-body">
+        <div class="world-gallery-grid" id="world-gallery-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WORLD_DESTINATIONS = [
+      { id: "snow_woods", cat: "snow", tag: "אי השלג", tagClass: "snow", highlight: true, title: "המדורה ביער השלג", sub: "אזור המדורה החמה ומד החום של יולי", thumb: "/poptropica-yuli/thumbs/snow_woods.jpg", scene: "game.scenes.survival1.woods.Woods", x: 850, y: 1695 },
+      { id: "snow_crash", cat: "snow", tag: "אי השלג", tagClass: "snow", title: "אתר נחיתת האונס", sub: "צמרות העצים, הצפלין והמצנח", thumb: "/poptropica-yuli/thumbs/snow_crash.jpg", scene: "game.scenes.survival1.crashLanding.CrashLanding", x: 600, y: 900 },
+      { id: "snow_cliff", cat: "snow", tag: "אי השלג", tagClass: "snow", title: "מצוק הסלעים והרוח", sub: "הטיפוס אל הפסגה והכפפות החמות", thumb: "/poptropica-yuli/thumbs/snow_cliff.jpg", scene: "game.scenes.survival1.cliffside.Cliffside", x: 750, y: 1200 },
+      { id: "snow_hill", cat: "snow", tag: "אי השלג", tagClass: "snow", title: "גבעת העצים הקפואה", sub: "שביל השלג, בולי העץ והזרדים", thumb: "/poptropica-yuli/thumbs/snow_hill.jpg", scene: "game.scenes.survival1.hillside.Hillside", x: 600, y: 1200 },
+      { id: "snow_knoll", cat: "snow", tag: "אי השלג", tagClass: "snow", title: "תל השלג והענפים", sub: "קן הציפורים ואבן הצור להדלקת האש", thumb: "/poptropica-yuli/thumbs/snow_knoll.jpg", scene: "game.scenes.survival1.knollside.Knollside", x: 600, y: 1000 },
+      { id: "snow_cave", cat: "snow", tag: "אי השלג", tagClass: "snow", title: "מערת הדוב החשוכה", sub: "המערה הסודית בקצה יער השלג", thumb: "/poptropica-yuli/thumbs/snow_cave.jpg", scene: "game.scenes.survival1.cave.Cave", x: 2100, y: 730 },
+
+      { id: "hub_store", cat: "vip", tag: "VIP פתוח", tagClass: "vip", highlight: true, title: "חנות הבגדים והתחפושות", sub: "כל התלבושות, האביזרים וחיות המחמד", thumb: "/poptropica-yuli/thumbs/hub_store.jpg", scene: "game.scenes.hub.store.Store", x: 980, y: 525 },
+      { id: "clubhouse_main", cat: "vip", tag: "VIP פתוח", tagClass: "vip", title: "המועדון והחדר של יולי", sub: "הבית הפרטי לעיצוב ואירוח", thumb: "/poptropica-yuli/thumbs/clubhouse_main.jpg", scene: "game.scenes.clubhouse.clubhouse.Clubhouse", x: 795, y: 1003 },
+      { id: "hub_home", cat: "vip", tag: "האי המרכזי", tagClass: "vip", title: "האי המרכזי ואולם הארקייד", sub: "מרכז המשחקים, החנות והבלונים", thumb: "/poptropica-yuli/thumbs/isl_hub.jpg", scene: "game.scenes.hub.homeHub.HomeHub", x: 900, y: 500 },
+
+      { id: "surv_ep1", cat: "survival", tag: "פרק 1", tagClass: "snow", title: "הישרדות 1: נחיתה בשלג", sub: "המסע להדלקת המדורה ביער הקפוא", thumb: "/poptropica-yuli/thumbs/isl_survival1.jpg", scene: "game.scenes.survival1.woods.Woods", x: 850, y: 1695 },
+      { id: "surv_ep2", cat: "survival", tag: "פרק 2", tagClass: "snow", title: "הישרדות 2: דיג בקרח", sub: "האגם הקפוא, חכת הדיג וסכר הבונים", thumb: "/poptropica-yuli/thumbs/isl_survival2.jpg", scene: "game.scenes.survival2.trees.Trees", x: 550, y: 1350 },
+      { id: "surv_ep3", cat: "survival", tag: "פרק 3", tagClass: "snow", title: "הישרדות 3: אות מצוקה", sub: "הטיפוס למגדל הרדיו בלב הסופה", thumb: "/poptropica-yuli/thumbs/isl_survival3.jpg", scene: "game.scenes.survival3.radioTower.RadioTower", x: 1200, y: 2100 },
+      { id: "surv_ep4", cat: "survival", tag: "פרק 4", tagClass: "snow", title: "הישרדות 4: בקתת הצייד", sub: "תעלומת אחוזת הצייד המסתורית", thumb: "/poptropica-yuli/thumbs/isl_survival4.jpg", scene: "game.scenes.survival4.grounds.Grounds", x: 1000, y: 950 },
+
+      { id: "myth", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "אי המיתולוגיה: האולימפוס", sub: "זאוס, הרקולס ומקדשי יוון העתיקה", thumb: "/poptropica-yuli/thumbs/isl_myth.jpg", scene: "game.scenes.myth.mainStreet.MainStreet", x: 2260, y: 1400 },
+      { id: "arab1", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "לילות ערב 1: הבזאר הקסום", sub: "ארמון הסולטן וגנבי המדבר", thumb: "/poptropica-yuli/thumbs/isl_arab1.jpg", scene: "game.scenes.arab1.bazaar.Bazaar", x: 2906, y: 1550 },
+      { id: "arab2", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "לילות ערב 2: מאורת הקסמים", sub: "מנורת הקסמים והג'יני המסתורי", thumb: "/poptropica-yuli/thumbs/isl_arab2.jpg", scene: "game.scenes.arab2.entrance.Entrance", x: 975, y: 530 },
+      { id: "fairytale", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "אי האגדות: היער והטירה", sub: "נסיכות, דרקונים והרפתקה קסומה", thumb: "/poptropica-yuli/thumbs/isl_fairytale.jpg", scene: "game.scenes.fairytale.mainStreet.MainStreet", x: 1250, y: 910 },
+      { id: "carrot", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "אי 24 גזר: המפעל הנעלם", sub: "תעלומת מפעל הגזרים והארנב הענק", thumb: "/poptropica-yuli/thumbs/isl_carrot.jpg", scene: "game.scenes.carrot.mainStreet.MainStreet", x: 740, y: 940 },
+      { id: "time", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "אי המסע בזמן", sub: "מכונת הזמן ומסע בין תקופות בהיסטוריה", thumb: "/poptropica-yuli/thumbs/isl_time.jpg", scene: "game.scenes.time.mainStreet.MainStreet", x: 972, y: 1933 },
+      { id: "deepDive1", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "צלילה למעמקים 1: אטלנטיס", sub: "ספינת המחקר והצוללת במצולות הים", thumb: "/poptropica-yuli/thumbs/isl_deepDive1.jpg", scene: "game.scenes.deepDive1.ship.Ship", x: 900, y: 1927 },
+      { id: "deepDive2", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "צלילה למעמקים 2: מבצר הים", sub: "הממלכה התת ימית והכרישים", thumb: "/poptropica-yuli/thumbs/isl_deepDive2.jpg", scene: "game.scenes.deepDive2.medusaArea.MedusaArea", x: 800, y: 800 },
+      { id: "jadeScarab", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "חרפושית הירקן", sub: "מסתורי המדבר, הפירמידות ואוצר הפרעונים", thumb: "/poptropica-yuli/thumbs/isl_jadeScarab.jpg", scene: "game.scenes.jadeScarab.mainStreet.MainStreet", x: 500, y: 1400 },
+      { id: "prison", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "הבריחה מסלע השקנאי", sub: "מבצע הבריחה המתוחכם מהאי המבוצר", thumb: "/poptropica-yuli/thumbs/isl_prison.jpg", scene: "game.scenes.prison.mainStreet.MainStreet", x: 3700, y: 1750 },
+      { id: "con1", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "כנס הקומיקס 1: הכניסה לכנס", sub: "תחפושות גיבורי על ותערוכת הענק", thumb: "/poptropica-yuli/thumbs/isl_con1.jpg", scene: "game.scenes.con1.center.Center", x: 500, y: 1790 },
+      { id: "con2", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "כנס הקומיקס 2: אולם התצוגה", sub: "תעלומת התחפושות מאחורי הקלעים", thumb: "/poptropica-yuli/thumbs/isl_con2.jpg", scene: "game.scenes.con2.theater.Theater", x: 1500, y: 480 },
+      { id: "con3", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "כנס הקומיקס 3: המפקדה", sub: "הקרב הגדול על הבמה מול אומגון", thumb: "/poptropica-yuli/thumbs/isl_con3.jpg", scene: "game.scenes.con3.hq.Hq", x: 800, y: 900 },
+      { id: "timmy", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "האי של טימי: בלש פרטי", sub: "פתרון תעלומות בלשיות עם דוב הקוטב", thumb: "/poptropica-yuli/thumbs/isl_timmy.jpg", scene: "game.scenes.timmy.timmysStreet.TimmysStreet", x: 550, y: 953 },
+      { id: "goofball", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "אי השטויות: כיכר העיר", sub: "עיר הצחוק, המבוכים וההפתעות", thumb: "/poptropica-yuli/thumbs/isl_goofball.jpg", scene: "game.scenes.goofball.cityHall.CityHall", x: 800, y: 900 },
+      { id: "zomberry2", cat: "worlds", tag: "עולם פתוח", tagClass: "", title: "אי הזומברי: מתקפת האוכמניות", sub: "הרפתקת הלילה בעיר האוכמניות", thumb: "/poptropica-yuli/thumbs/isl_zomberry2.jpg", scene: "game.scenes.zomberry2.level1.Level1", x: 300, y: 1030 }
+    ];
+
+    let activeCategory = 'all';
+
+    const CORE_DEVICE_PACK_URLS = [
+      "/poptropica-yuli/",
+      "/poptropica-yuli/index.html",
+      "/poptropica-yuli/cmg/play/coolmath.html",
+      "/poptropica-yuli/cmg/play/Poptropica.js",
+      "/poptropica-yuli/cmg/play/resources/assets/ui/inventory/inventoryRedesign.zip",
+      "/poptropica-yuli/cmg/play/resources/assets/ui/costumizer/costumizer.zip",
+      "/poptropica-yuli/cmg/play/resources/assets/ui/costumizer/part_btn.zip",
+      "/poptropica-yuli/cmg/play/resources/data/entity/character/variants/mannequin.bundle.xml",
+      "/poptropica-yuli/cmg/play/resources/assets/items/survival1/wetKindling.zip",
+      "/poptropica-yuli/cmg/play/resources/assets/items/survival1/background.zip",
+      "/poptropica-yuli/cmg/play/resources/assets/scenes/survival1/adMixed1/bundle.zip",
+      "/poptropica-yuli/cmg/play/resources/assets/scenes/survival1/adStreet3/bundle.zip",
+      "/poptropica-yuli/cmg/play/resources/assets/scenes/survival1/cave/bundle.zip",
+      "/poptropica-yuli/cmg/play/resources/assets/scenes/survival1/cliffside/bundle.zip",
+      "/poptropica-yuli/cmg/play/resources/assets/scenes/survival1/crashLanding/crashLanding.zip",
+      "/poptropica-yuli/cmg/play/resources/assets/scenes/survival1/hillside/bundle.zip",
+      "/poptropica-yuli/cmg/play/resources/assets/scenes/survival1/knollside/bundle.zip",
+      "/poptropica-yuli/cmg/play/resources/assets/scenes/survival1/morningAfter/morningAfter.zip",
+      "/poptropica-yuli/cmg/play/resources/assets/scenes/survival1/shared/hud.zip",
+      "/poptropica-yuli/cmg/play/resources/assets/scenes/survival1/woods/backdrop.zip",
+      "/poptropica-yuli/cmg/play/resources/assets/scenes/survival1/woods/bundle.zip",
+      "/poptropica-yuli/cmg/play/resources/data/scenes/hub/store.bundle.xml",
+      "/poptropica-yuli/cmg/play/resources/assets/scenes/hub/store/bundle.zip",
+      "/poptropica-yuli/cmg/play/resources/data/scenes/clubhouse/clubhouse.bundle.xml",
+      "/poptropica-yuli/cmg/play/resources/assets/scenes/clubhouse/clubhouse/bundle.zip"
+    ].concat(WORLD_DESTINATIONS.map((d) => d.thumb));
+
+    function setDeviceDownloadUi(label, installed) {
+      const b1 = document.getElementById('btn-device-download');
+      const b2 = document.getElementById('dock-dl-btn');
+      const badge = document.getElementById('sync-status-badge');
+      if (b1) b1.textContent = label;
+      if (b2) b2.textContent = installed ? '✅ מותקן במכשיר (0₪)' : label;
+      if (badge && installed) {
+        badge.textContent = '✅ מותקן מקומית באייפון | 0₪ צריכת ענן';
+      }
+    }
+
+    function downloadGameToDevice(showToast) {
+      if (!('serviceWorker' in navigator)) return;
+      if (navigator.storage && navigator.storage.persist) {
+        try { navigator.storage.persist(); } catch (eP) {}
+      }
+      setDeviceDownloadUi('📲 מוריד למכשיר (0%)...', false);
+      navigator.serviceWorker.ready.then((reg) => {
+        const targetSw = reg.active || navigator.serviceWorker.controller;
+        if (targetSw) {
+          targetSw.postMessage({ type: 'DOWNLOAD_DEVICE_PACK', urls: CORE_DEVICE_PACK_URLS });
+        }
+      }).catch(() => {});
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', (ev) => {
+        if (!ev.data || ev.data.type !== 'DEVICE_PACK_PROGRESS') return;
+        if (ev.data.finished) {
+          try { window.localStorage.setItem('__yuli_device_pack_v29', '1'); } catch (e) {}
+          setDeviceDownloadUi('✅ מותקן במכשיר (100% מקומי | 0₪ ענן)', true);
+        } else {
+          setDeviceDownloadUi('📲 מוריד למכשיר (' + ev.data.pct + '%)...', false);
+        }
+      });
+      navigator.serviceWorker.register('/poptropica-yuli/sw.js?v=30', { scope: '/poptropica-yuli/' }).then((reg) => {
+        try { reg.update(); } catch (e) {}
+        if (window.localStorage.getItem('__yuli_device_pack_v29') === '1') {
+          setDeviceDownloadUi('✅ מותקן במכשיר (100% מקומי | 0₪ ענן)', true);
+        } else {
+          setTimeout(() => downloadGameToDevice(false), 3500);
+        }
+      }).catch(() => {});
+    }
+
+    function updateOnlineBadge() {
+      const dot = document.getElementById('net-dot');
+      const badge = document.getElementById('sync-status-badge');
+      const on = navigator.onLine;
+      if (dot) dot.classList.toggle('offline', !on);
+      if (badge) badge.textContent = on ? 'VIP פעיל | מחובר לענן ושמור מקומית' : 'מצב אופליין פעיל | נשמר במכשיר ויסונכרן בחזרת רשת';
+      if (on) {
+        const frame = document.getElementById('game-frame');
+        if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: 'flush_offline_queues' }, '*');
+      }
+    }
+    window.addEventListener('online', updateOnlineBadge);
+    window.addEventListener('offline', updateOnlineBadge);
+
+    function setWorldCategory(cat) {
+      activeCategory = cat || 'all';
+      document.querySelectorAll('.cat-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-cat') === activeCategory);
+      });
+      renderWorldGallery();
+    }
+
+    function renderWorldGallery() {
+      const grid = document.getElementById('world-gallery-grid');
+      if (!grid) return;
+      const items = activeCategory === 'all'
+        ? WORLD_DESTINATIONS
+        : WORLD_DESTINATIONS.filter((d) => d.cat === activeCategory);
+      grid.innerHTML = items.map((d) => `
+        <button type="button" class="world-card ${d.highlight ? 'highlight' : ''}" onclick="jumpToScene('${d.scene}', ${d.x}, ${d.y}, 'menu_teleport_${d.id}')">
+          <div class="world-thumb-wrap">
+            <img src="${d.thumb}?v=28" alt="${d.title}" loading="eager" />
+            <span class="world-tag ${d.tagClass || ''}">${d.tag}</span>
+          </div>
+          <div class="world-card-body">
+            <div>
+              <div class="world-card-title">${d.title}</div>
+              <div class="world-card-sub">${d.sub}</div>
+            </div>
+            <div class="world-card-cta">שיגור מיידי ←</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function notifyFrameResize() {
+      const frame = document.getElementById('game-frame');
+      const stage = document.getElementById('stage-box');
+      if (frame && frame.contentWindow && stage) {
+        try {
+          frame.contentWindow.postMessage({ type: 'viewport_sync', w: stage.clientWidth, h: stage.clientHeight }, '*');
+        } catch (e) {}
+      }
+    }
+    window.addEventListener('resize', () => { notifyFrameResize(); setTimeout(notifyFrameResize, 60); });
+    if (typeof ResizeObserver !== 'undefined') {
+      const stgEl = document.getElementById('stage-box');
+      if (stgEl) new ResizeObserver(() => notifyFrameResize()).observe(stgEl);
+    }
+    window.addEventListener('orientationchange', () => setTimeout(notifyFrameResize, 120));
+    document.addEventListener('DOMContentLoaded', () => {
+      renderWorldGallery();
+      updateOnlineBadge();
+      setTimeout(notifyFrameResize, 100);
+    });
+
+    function toggleGuide() {
+      document.getElementById('guide-modal').classList.toggle('open');
+    }
+    function closeGuide() {
+      document.getElementById('guide-modal').classList.remove('open');
+    }
+    function openVipWardrobe(mode) {
+      const frame = document.getElementById('game-frame');
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'open_vip_wardrobe', mode: mode || 'costumizer' }, '*');
+      }
+      closeGuide();
+    }
+    function jumpToScene(sceneClass, x, y, reason) {
+      document.getElementById('rescue-pill').classList.remove('visible');
+      const frame = document.getElementById('game-frame');
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'jump_to_scene', scene: sceneClass, x: x || 0, y: y || 0, reason: reason || 'menu_teleport' }, '*');
+      }
+      closeGuide();
+    }
+    function triggerUnstickRecovery() {
+      document.getElementById('rescue-pill').classList.remove('visible');
+      const frame = document.getElementById('game-frame');
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'unstick_and_restore' }, '*');
+      }
+      closeGuide();
+    }
+    function toggleTouchPad() {
+      const ov = document.getElementById('touch-overlay');
+      const btn = document.getElementById('btn-touch');
+      const hidden = ov.classList.toggle('pads-hidden');
+      btn.classList.toggle('primary', hidden);
+      btn.textContent = !hidden ? '🎮 הסתר חיצים' : '🎮 הצג חיצים';
+      closeGuide();
+      setTimeout(notifyFrameResize, 80);
+    }
+
+    window.addEventListener('message', (ev) => {
+      if (ev.origin !== window.location.origin || !ev.data || typeof ev.data.type !== 'string') return;
+      if (ev.data.type === 'watchdog_hang_detected') {
+        document.getElementById('rescue-pill').classList.add('visible');
+      }
+      if (ev.data.type === 'scene_loaded_cleanly') {
+        document.getElementById('rescue-pill').classList.remove('visible');
+        if (!window.__welcomeShownOnce) {
+          window.__welcomeShownOnce = true;
+          const wt = document.getElementById('welcome-toast');
+          if (wt) {
+            wt.classList.add('show');
+            setTimeout(() => wt.classList.remove('show'), 3200);
+          }
+        }
+      }
+      if (ev.data.type === 'open_31_islands_map') {
+        setWorldCategory('worlds');
+        document.getElementById('guide-modal').classList.add('open');
+      }
+    });
+
+    function bindPadButton(id, dir) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      let holdInterval = null;
+      const sendPhase = (phase) => {
+        const frame = document.getElementById('game-frame');
+        if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: 'move_hold', dir, phase }, '*');
+      };
+      const startHold = (e) => {
+        if (e) e.preventDefault();
+        sendPhase('mousedown');
+        if (dir !== 'jump') {
+          if (holdInterval) clearInterval(holdInterval);
+          holdInterval = setInterval(() => sendPhase('mousemove'), 90);
+        } else {
+          setTimeout(() => sendPhase('mouseup'), 140);
+        }
+      };
+      const endHold = (e) => {
+        if (e) e.preventDefault();
+        if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
+        sendPhase('mouseup');
+      };
+      el.addEventListener('touchstart', startHold, { passive: false });
+      el.addEventListener('touchend', endHold, { passive: false });
+      el.addEventListener('touchcancel', endHold, { passive: false });
+      el.addEventListener('mousedown', startHold);
+      el.addEventListener('mouseup', endHold);
+    }
+    bindPadButton('pad-left', 'left');
+    bindPadButton('pad-right', 'right');
+    bindPadButton('pad-jump', 'jump');
+  </script>
+
+  <div id="yuli-lock-gate" style="position:fixed;inset:0;z-index:999999;display:none;align-items:center;justify-content:center;background:#0F172A;direction:rtl;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:16px;">
+    <div style="background:#FFFFFF;color:#0F172A;border:1.5px solid #2563EB;border-radius:18px;padding:22px 20px;width:min(340px,92vw);text-align:center;box-shadow:0 20px 48px rgba(15,23,42,0.6);">
+      <div style="font-size:32px;margin-bottom:8px;">🔒</div>
+      <div style="font-size:17px;font-weight:800;margin-bottom:6px;">המשחק הפרטי של יולי</div>
+      <div style="font-size:13px;color:#475569;margin-bottom:14px;line-height:1.45;">הגישה מוגנת ופתוחה ליולי בלבד. הזיני את הקוד האישי כדי להיכנס:</div>
+      <input id="yuli-pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="קוד אישי" style="width:100%;padding:10px 12px;border:1.5px solid #CBD5E1;border-radius:10px;font-size:15px;font-weight:800;text-align:center;margin-bottom:10px;outline:none;" onkeydown="if(event.key==='Enter')window.__verifyYuliPin()" />
+      <div id="yuli-pin-err" style="font-size:12px;color:#7F1D1D;background:#FEE2E2;border:1px solid #EF4444;border-radius:8px;padding:6px;margin-bottom:10px;display:none;font-weight:700;">קוד לא נכון, נסי שוב</div>
+      <button type="button" onclick="window.__verifyYuliPin()" style="width:100%;background:#2563EB;color:#FFFFFF;border:none;border-radius:10px;padding:11px;font-size:14px;font-weight:800;cursor:pointer;">כניסה למשחק ←</button>
+    </div>
+  </div>
+  <script>
+    (function() {
+      // Salted FNV-1a digest so no plaintext passcode exists in the repository source
+      function digestPin(str) {
+        var s = 'YULI_VIP_SALT_v30::' + String(str || '').trim().toLowerCase();
+        var h1 = 0x811c9dc5, h2 = 0x811c9dc5;
+        for (var i = 0; i < s.length; i++) {
+          var c = s.charCodeAt(i);
+          h1 ^= c; h1 = Math.imul(h1, 0x01000193) >>> 0;
+          h2 ^= (c + i); h2 = Math.imul(h2, 0x01000193) >>> 0;
+        }
+        return h1.toString(16) + '_' + h2.toString(16);
+      }
+      var ALLOWED_DIGESTS = {
+        '66c96303_30c492d9': true,
+        'a2ce2293_97553482': true,
+        'bd3fd834_370fc7dc': true
+      };
+      function bootAuthorizedFrame() {
+        var gate = document.getElementById('yuli-lock-gate');
+        if (gate) gate.style.display = 'none';
+        var fr = document.getElementById('game-frame');
+        if (fr && fr.getAttribute('data-game-src') && fr.getAttribute('src') === 'about:blank') {
+          fr.setAttribute('src', fr.getAttribute('data-game-src'));
+        }
+      }
+      try {
+        var hsh = (window.location.hash || '').replace(/^#/, '');
+        var qk = new URLSearchParams(window.location.search).get('k') || '';
+        if ((hsh && ALLOWED_DIGESTS[digestPin(hsh)]) || (qk && ALLOWED_DIGESTS[digestPin(qk)])) {
+          window.localStorage.setItem('__yuli_vip_gate_v30', 'AUTHORIZED_YULI_VIP');
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname);
+          }
+        }
+      } catch (eU) {}
+
+      window.__verifyYuliPin = function() {
+        var inp = document.getElementById('yuli-pin-input');
+        var err = document.getElementById('yuli-pin-err');
+        var val = inp ? inp.value : '';
+        if (ALLOWED_DIGESTS[digestPin(val)]) {
+          try { window.localStorage.setItem('__yuli_vip_gate_v30', 'AUTHORIZED_YULI_VIP'); } catch (e) {}
+          bootAuthorizedFrame();
+        } else if (err) {
+          err.style.display = 'block';
+        }
+      };
+
+      document.addEventListener('DOMContentLoaded', function() {
+        if (window.localStorage.getItem('__yuli_vip_gate_v30') === 'AUTHORIZED_YULI_VIP') {
+          bootAuthorizedFrame();
+        } else {
+          var gate = document.getElementById('yuli-lock-gate');
+          if (gate) gate.style.display = 'flex';
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob: data:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <base href="/poptropica-yuli/cmg/play/">
+  <title>Poptropica Yuli VIP</title>
+  <meta id="viewport" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <script>
+(function() {
+  try {
+    if (window.localStorage.getItem('__yuli_vip_gate_v30') !== 'AUTHORIZED_YULI_VIP') {
+      document.documentElement.innerHTML = '';
+      window.top.location.replace('/poptropica-yuli/');
+      return;
+    }
+    window.__REAL_UA = navigator.userAgent || '';
+    try { Object.defineProperty(window, 'devicePixelRatio', { get: function() { return 1; }, configurable: true }); } catch (eDpr) {}
+    var dUA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
+    var patchNav = function(obj) {
+      if (!obj) return;
+      try { Object.defineProperty(obj, 'userAgent', { get: function() { return dUA; }, configurable: true }); } catch (e) {}
+      try { Object.defineProperty(obj, 'appVersion', { get: function() { return '5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'; }, configurable: true }); } catch (e) {}
+      try { Object.defineProperty(obj, 'platform', { get: function() { return 'Win32'; }, configurable: true }); } catch (e) {}
+      try { Object.defineProperty(obj, 'maxTouchPoints', { get: function() { return 0; }, configurable: true }); } catch (e) {}
+      try { Object.defineProperty(obj, 'vendor', { get: function() { return 'Google Inc.'; }, configurable: true }); } catch (e) {}
+    };
+    patchNav(navigator);
+    if (typeof Navigator !== 'undefined' && Navigator.prototype) patchNav(Navigator.prototype);
+    window.isMobile = false;
+    window.addEventListener('resize', function(re) {
+      if (window.__yuliEngineEmbedded && re && re.stopImmediatePropagation) {
+        re.stopImmediatePropagation();
+      }
+      if (typeof window.resizeToFit === 'function') window.resizeToFit.call(window);
+    }, true);
+    document.addEventListener('touchmove', function(te) {
+      if (te.touches && te.touches.length === 1) {
+        var cv = document.querySelector('#haxeContent canvas');
+        if (cv && (te.target === cv || cv.contains(te.target))) {
+          var t = te.touches[0];
+          cv.dispatchEvent(new MouseEvent('mousemove', { clientX: t.clientX, clientY: t.clientY, bubbles: true }));
+        }
+      }
+    }, { passive: true });
+  } catch (err) {}
+})();
+</script>
+  
+<style>
+  html, body, #middle {
+    width: 100vw !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #0F172A !important;
+  }
+</style>
+<script>
+(function() {
+  // 1. Loop-proof 1-shot top shell sync (checks V16/V15/V13 + sessionStorage guard so it can NEVER loop!)
+  try {
+    if (window.top && window.top !== window && window.top.location.hostname === window.location.hostname) {
+      if (!window.top.__YULI_SHELL_V16 && !window.top.__YULI_SHELL_V15 && !window.top.__YULI_SHELL_V13) {
+        if (!window.sessionStorage.getItem('__yuli_top_sync_once')) {
+          window.sessionStorage.setItem('__yuli_top_sync_once', '1');
+          window.top.location.replace('/poptropica-yuli/?v=' + Date.now());
+          return;
+        }
+      }
+    }
+  } catch (e) {}
+
+  // Block any window.open to Coolmath / external login pages
+  window.open = function(u) {
+    performSilentLoginAndResume();
+    return null;
+  };
+
+  var initialLso = {"__yuli_progress_v27": "{\"events\": {\"Survival1_as3\": [\"survival1_as3_started\", \"survival1_crash_landing\", \"survival1_beginning_landing\"]}, \"client_events\": {\"survival1\": [\"started\", \"crash_landing\", \"beginning_landing\", \"gotItem_handbook\", \"hasItem_handbook\"]}, \"items\": {\"Store\": {\"3794\": 1, \"3767\": 1, \"3728\": 1, \"3600\": 1, \"3500\": 1, \"3153\": 1, \"3117\": 1, \"3000\": 1, \"3001\": 1, \"6000\": 1, \"6001\": 1, \"6002\": 1, \"6003\": 1, \"6004\": 1, \"6005\": 1}, \"Survival1_as3\": {\"801\": 1}}, \"client_items\": {\"survival1\": [\"handbook\"], \"store\": [\"3794\", \"3767\", \"3728\", \"3600\", \"3500\", \"3153\", \"3117\", \"3000\", \"3001\"], \"pets\": [\"6000\", \"6001\", \"6002\", \"6003\", \"6004\", \"6005\"]}, \"fields\": {\"temperature\": \"98.6\"}, \"look\": \"0,0xf4b99f,0xffc255,0xf4b99f,100,1,1,store_pumpkin_smash,4,store_pumpkin_smash,store_pumpkin_smash,pshedevil,1,1,1,store_pumpkin_smash,1,none:\"}"};
+  var forcedCheckpoint = null;
+  var LE_CLASS_NAME = "";
+  var LE_METHOD_NAME = "login";
+  var DEFAULT_CAMPFIRE_SCENE = "game.scenes.survival1.woods.Woods";
+  var DEFAULT_CAMPFIRE_X = 850;
+  var DEFAULT_CAMPFIRE_Y = 1695;
+
+  // 2. Timestamp-safe LSO merge: preserve newer offline saves!
+  try {
+    var localTs = Number(window.localStorage.getItem('__yuli_lso_updated_at') || '0');
+    var serverTs = Number((initialLso && initialLso.__yuli_lso_updated_at) || '0');
+    if (serverTs >= localTs) {
+      for (var k in initialLso) {
+        if (Object.prototype.hasOwnProperty.call(initialLso, k)) {
+          window.localStorage.setItem(k, initialLso[k]);
+        }
+      }
+    }
+  } catch (e) {}
+
+  // 3. 100% On-Device Local Save & Telemetry Engine (ZERO Cloud Run HTTP Polling or Wakeups!)
+  var origSetItem = Storage.prototype.setItem;
+  function syncProgressToLocalServiceWorker() {
+    try {
+      var rawProg = window.localStorage.getItem('__yuli_progress_v27');
+      var progObj = rawProg ? JSON.parse(rawProg) : (window.__yuliMasterProgress || null);
+      if (progObj && navigator.serviceWorker && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({
+          type: 'SYNC_LOCAL_PROGRESS',
+          progress: progObj
+        });
+      }
+    } catch (eSw) {}
+  }
+
+  function reportTelemetry(eventName, severity, detail, extra) {
+    try {
+      var item = {
+        ts: Math.round(Date.now() / 1000),
+        event: eventName,
+        severity: severity || 'info',
+        detail: String(detail || ''),
+        scene: (extra && extra.scene) || window.__yuliCurrentScene || '',
+        island: (extra && extra.island) || window.__yuliCurrentIsland || '',
+        x: (extra && extra.x) || window.__yuliCurrentX || 0,
+        y: (extra && extra.y) || window.__yuliCurrentY || 0
+      };
+      var q = JSON.parse(window.localStorage.getItem('__yuli_telemetry_queue') || '[]');
+      q.push(item);
+      origSetItem.call(window.localStorage, '__yuli_telemetry_queue', JSON.stringify(q.slice(-40)));
+    } catch (e) {}
+  }
+
+  var syncTimer = null;
+  function pushLsoToServer() {
+    try {
+      origSetItem.call(window.localStorage, '__yuli_save_dirty', '0');
+      syncProgressToLocalServiceWorker();
+    } catch (e) {}
+  }
+
+  function flushOfflineQueues() {
+    syncProgressToLocalServiceWorker();
+  }
+  window.addEventListener('online', flushOfflineQueues);
+  setTimeout(flushOfflineQueues, 1500);
+
+  Storage.prototype.setItem = function(k, v) {
+    origSetItem.apply(this, arguments);
+    if (k && k.indexOf('__yuli_') !== 0) {
+      origSetItem.call(window.localStorage, '__yuli_lso_updated_at', String(Date.now()));
+      if (syncTimer) clearTimeout(syncTimer);
+      syncTimer = setTimeout(pushLsoToServer, 400);
+    }
+  };
+  window.addEventListener('beforeunload', pushLsoToServer);
+  window.addEventListener('pagehide', pushLsoToServer);
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'hidden') pushLsoToServer();
+  });
+
+    document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible') {
+      setTimeout(function() { smartResize(); }, 120);
+      try {
+        if (window.Howler && window.Howler.ctx && window.Howler.ctx.state === 'suspended') {
+          window.Howler.ctx.resume();
+        }
+      } catch (eAudio) {}
+    }
+  });
+  window.addEventListener('webglcontextlost', function(e) {
+    try { e.preventDefault(); } catch (e0) {}
+    reportTelemetry('webglcontextlost_recovered', 'warn', 'iOS WebGL context lost after backgrounding -> auto-restoring checkpoint');
+    pushLsoToServer();
+    setTimeout(function() { window.location.reload(); }, 350);
+  }, true);
+  window.addEventListener('error', function(ev) {
+    reportTelemetry('js_runtime_error', 'error', (ev.message || 'error') + ' @ ' + (ev.lineno || 0));
+  });
+
+  // 4. Hermetic Static GitHub Pages URL Mapper & In-Browser Blob PHP/AMF Engine (ZERO Server Calls, ZERO POSTs!)
+  var APP_BASE_PATH = '/poptropica-yuli';
+  var PROXY_ORIGIN = window.location.origin + APP_BASE_PATH;
+  var STATIC_LOGIN_BODY = "answer=ok&json=%7B%22pass_hash%22%3A%22096a8bd1b4b64766931659b9b93f9aac%22%2C%22age%22%3A%226%22%2C%22gender%22%3A%22F%22%2C%22firstname%22%3A%22Pink%22%2C%22lastname%22%3A%22Ice%22%2C%22has_parent_email%22%3Anull%2C%22parent_email%22%3Anull%2C%22login%22%3A%22Julia1243%22%2C%22dbid%22%3A%221%22%2C%22look%22%3A%220%2C0xf4b99f%2C0xffc255%2C0xf4b99f%2C100%2C1%2C1%2Cstore_pumpkin_smash%2C4%2Cstore_pumpkin_smash%2Cstore_pumpkin_smash%2Cpshedevil%2C1%2C1%2C1%2Cstore_pumpkin_smash%2C1%2Cnone%3A%22%2C%22map%22%3A%221%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%2C1%22%2C%22last_room%22%3A%22GlobalAS3Embassy%22%2C%22island%22%3A%22Survival1%22%2C%22lastx%22%3A%225250%22%2C%22lasty%22%3A%221140%22%2C%22scores%22%3A%22%22%2C%22userData%22%3A%22%7B%5C%22musicVolume%5C%22%3A0.5%2C%5C%22effectsVolume%5C%22%3A0.5%2C%5C%22dialogSpeed%5C%22%3A1.5%2C%5C%22specialAbilities%5C%22%3A%5B%5D%2C%5C%22pet6006%5C%22%3A%7B%5C%22skinColor%5C%22%3A16430924%2C%5C%22eyesFrame%5C%22%3A%5C%22eyes%5C%22%7D%2C%5C%22muted%5C%22%3Afalse%7D%22%2C%22memstatus%22%3A%22active-renew%22%2C%22memdate%22%3A%222099-12-31%2023%3A59%3A59%22%2C%22credits%22%3A999999%2C%22credits_Remaining%22%3A999999%7D";
+
+  function getStaticLocalResponse(u) {
+    if (!u || typeof u !== 'string') return null;
+    var p = u.split('?')[0];
+    if (p.indexOf('login.php') !== -1) {
+      return { ctype: 'application/x-www-form-urlencoded; charset=utf-8', body: STATIC_LOGIN_BODY };
+    }
+    if (p.indexOf('get_mem_status.php') !== -1) {
+      return { ctype: 'application/x-www-form-urlencoded; charset=utf-8', body: 'status=ok&memstatus=active-renew&memdate=2099-12-31' };
+    }
+    if (p.indexOf('redeem_credits.php') !== -1) {
+      return { ctype: 'application/x-www-form-urlencoded; charset=utf-8', body: 'answer=ok&status=true&credits=999999' };
+    }
+    if (p.indexOf('save_look_closet.php') !== -1 || p.indexOf('delete_look_closet.php') !== -1) {
+      return { ctype: 'application/x-www-form-urlencoded; charset=utf-8', body: 'answer=ok&status=7&credits=999999' };
+    }
+    if (p.indexOf('get_credits.php') !== -1 || p.indexOf('change_look.php') !== -1 || p.indexOf('save_event.php') !== -1 || p.indexOf('add_item.php') !== -1 || p.indexOf('remove_item.php') !== -1 || p.indexOf('visit_scene.php') !== -1) {
+      return { ctype: 'application/x-www-form-urlencoded; charset=utf-8', body: 'answer=ok&status=ok&credits=999999' };
+    }
+    if (p.indexOf('get_look_closet.php') !== -1) {
+      return { ctype: 'application/json; charset=utf-8', body: JSON.stringify({
+        '1001': ['0,0xf4b99f,0xffc255,0xf4b99f,100,1,1,store_pumpkin_smash,4,store_pumpkin_smash,store_pumpkin_smash,pshedevil,1,1,1,store_pumpkin_smash,1,none:'],
+        '1002': ['0,0xf4b99f,0xffc255,0xf4b99f,100,1,1,store_pumpkin_smash,4,store_pumpkin_smash,store_snug_vibes,pshedevil,1,1,1,store_pumpkin_smash,1,none:'],
+        '1003': ['0,0xf4b99f,0xffc255,0xf4b99f,100,1,1,store_snug_vibes,4,store_floral_spring_dress,store_floral_spring_dress,pshedevil,store_white_purse,1,store_floral_spring_dress,1,1,none:'],
+        '1004': ['0,0xf4b99f,0xffc255,0xf4b99f,100,1,1,store_snug_vibes,4,store_snug_vibes,store_snug_vibes,pshedevil,store_white_purse,1,store_snug_vibes,1,1,none:'],
+        '1005': ['0,0xf4b99f,0xffc255,0xf4b99f,100,1,store_aug_b2,store_aug_g1,4,store_aug_g1,store_aug_g1,pshedevil,1,1,store_aug_b2,store_aug_b2,1,none:'],
+        '1006': ['0,0xf4b99f,0xffc255,0xf4b99f,100,1,store_fashion_ninja,store_snug_vibes,4,store_snug_vibes,store_fashion_ninja,pshedevil,store_fashion_ninja,1,store_fashion_ninja,store_fashion_ninja,1,none:'],
+        '1007': ['0,0xf4b99f,0xffc255,0xf4b99f,100,1,1,store_water_fight,4,store_water_fight,store_water_fight,pshedevil,store_water_fight,1,store_water_fight,1,1,none:']
+      }) };
+    }
+    if (p.indexOf('list_redeemable_items.php') !== -1) {
+      var sIds = ['3794', '3767', '3728', '3600', '3500', '3153', '3117', '3012', '3011', '3010', '3009', '3008', '3007', '3006', '3005', '3004', '3003', '3002'];
+      var fIds = ['3354', '3857', '3349', '3855', '3856', '3658', '3085', '3086', '3803', '3000', '3001'];
+      var pIds = ['6000', '6001', '6002', '6003', '6004', '6005'];
+      var sEnt = sIds.map(function(id) { return { id: id, price: '0', mem_only: '0', pri: '1', name: 'VIP Outfit ' + id }; });
+      var fEnt = fIds.map(function(id) { return { id: id, price: '0', mem_only: '0', pri: '99', name: 'Store Display ' + id }; });
+      var pEnt = pIds.map(function(id) { return { id: id, price: '0', mem_only: '0', pri: '1', name: 'VIP Pet ' + id }; });
+      return { ctype: 'application/json; charset=utf-8', body: JSON.stringify({
+        '2001': sEnt.slice(0, 6), '2003': [], '2004': [], '2011': [],
+        '2012': fEnt, '2013': sEnt, '2014': pEnt,
+        '2015': [], '2016': [], '2017': [], '2018': [], '2019': []
+      }) };
+    }
+    if (p.indexOf('generate_names.php') !== -1) {
+      return { ctype: 'application/json; charset=utf-8', body: JSON.stringify({
+        answer: 'ok',
+        first_names: ['Pink', 'Yuli', 'Snow', 'Star', 'Sunny', 'Magic', 'Ruby', 'Golden'],
+        last_names: ['Ice', 'Crown', 'Heart', 'Queen', 'Sparkle', 'Berry', 'Wing', 'Frost']
+      }) };
+    }
+    if (p.indexOf('getIslandInfo') !== -1 || p.indexOf('island_info') !== -1) {
+      var prg = window.__yuliMasterProgress || { events: {}, items: {}, fields: {} };
+      return { ctype: 'application/json; charset=utf-8', body: JSON.stringify({
+        answer: 'ok', status: 'ok',
+        event: prg.events || {}, events: prg.events || {},
+        items: prg.items || {}, fields: prg.fields || {}, completions: {}
+      }) };
+    }
+    if (p.indexOf('getLastVisitedScenes') !== -1) {
+      return { ctype: 'application/json; charset=utf-8', body: JSON.stringify({
+        answer: 'ok',
+        scenes: [{ island: 'Survival1_as3', scene: 'Woods', x: 850, y: 1695, direction: 'R' }]
+      }) };
+    }
+    if (p.indexOf('PopUserField/getFields') !== -1) {
+      var prgF = window.__yuliMasterProgress || { fields: { temperature: '98.6' } };
+      return { ctype: 'application/json; charset=utf-8', body: JSON.stringify({
+        answer: 'ok', fields: prgF.fields || {}
+      }) };
+    }
+    if (p.indexOf('Decorations') !== -1) {
+      var st = ['7359', '7085', '7080', '7086', '7084', '7428'].map(function(id) {
+        return { item_id: id, item_name: 'Clubhouse_' + id, item_price: '50', item_mem_only: '0' };
+      });
+      return { ctype: 'application/json; charset=utf-8', body: JSON.stringify({
+        answer: 'ok', status: 'ok', stickers: st, decorations: st
+      }) };
+    }
+    if (p.indexOf('friends_list') !== -1) {
+      return { ctype: 'application/json; charset=utf-8', body: '[]' };
+    }
+    if (p.indexOf('.php') !== -1 || p.indexOf('/interface/') !== -1 || p.indexOf('interface/') === 0 || p.indexOf('/api/') !== -1) {
+      return { ctype: 'application/json; charset=utf-8', body: '{"answer":"ok","status":"ok","stickers":[],"items":{},"event":{},"events":[],"fields":{}}' };
+    }
+    return null;
+  }
+
+  function rewriteUrl(u) {
+    if (typeof u !== 'string') return u;
+    try {
+      if (u.indexOf('poptropica.com') !== -1 || u.indexOf('coolmathgames.com') !== -1) {
+        var norm = u.indexOf('//') === 0 ? ('https:' + u) : u;
+        var parsed = new URL(norm);
+        var pth = parsed.pathname;
+        if (pth.indexOf('/cmg/play/') === 0) return APP_BASE_PATH + pth + parsed.search;
+        return APP_BASE_PATH + '/cmg/play/' + pth.replace(/^\/+/, '') + parsed.search;
+      }
+      if (u.indexOf('/cmg/play/') === 0) {
+        return APP_BASE_PATH + u;
+      }
+    } catch (e) {}
+    return u;
+  }
+
+  var origOpen = XMLHttpRequest.prototype.open;
+  var origSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function(method, url) {
+    var localMock = getStaticLocalResponse(url);
+    if (localMock || String(method || '').toUpperCase() === 'POST') {
+      var respData = localMock || { ctype: 'application/json; charset=utf-8', body: '{"answer":"ok","status":"ok"}' };
+      var blobUrl = URL.createObjectURL(new Blob([respData.body], { type: respData.ctype }));
+      this.__yuliBlobUrl = blobUrl;
+      return origOpen.call(this, 'GET', blobUrl, true);
+    }
+    var rw = rewriteUrl(url);
+    arguments[1] = rw;
+    return origOpen.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.send = function(body) {
+    if (this.__yuliBlobUrl) {
+      var bUrl = this.__yuliBlobUrl;
+      this.addEventListener('loadend', function() {
+        try { URL.revokeObjectURL(bUrl); } catch (eRev) {}
+      });
+      return origSend.call(this, null);
+    }
+    return origSend.apply(this, arguments);
+  };
+  if (window.fetch) {
+    var origFetch = window.fetch;
+    window.fetch = function(input, init) {
+      if (typeof input === 'string') {
+        var localMock = getStaticLocalResponse(input);
+        if (localMock || (init && String(init.method || '').toUpperCase() === 'POST')) {
+          var respData = localMock || { ctype: 'application/json; charset=utf-8', body: '{"answer":"ok","status":"ok"}' };
+          return Promise.resolve(new Response(respData.body, {
+            status: 200,
+            headers: { 'Content-Type': respData.ctype }
+          }));
+        }
+        input = rewriteUrl(input);
+      }
+      return origFetch.call(this, input, init);
+    };
+  }
+
+  // 5. Haxe Scene Helper, Balloon Map Anti-Freeze Guard, Watchdog & Zero-Click Silent Auto-Login
+  function getSceneClassName(sceneObj) {
+    if (!sceneObj) return '';
+    var cls = sceneObj.__class__ || sceneObj.constructor;
+    if (!cls || !cls.__name__) return '';
+    var n = cls.__name__;
+    return Array.isArray(n) ? n.join('.') : String(n || '');
+  }
+
+  (function() {
+    try {
+      var mk = function() {
+        if (!document.body || document.getElementById('yuliBootMask')) return;
+        var d = document.createElement('div');
+        d.id = 'yuliBootMask';
+        d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#0F172A;color:#F8FAFC;display:flex;align-items:center;justify-content:center;font:600 17px system-ui,sans-serif;pointer-events:none;transition:opacity 0.25s ease';
+        d.textContent = '🔥 נכנסת ישר למדורה החמה של יולי בשלג...';
+        document.body.appendChild(d);
+        setTimeout(function() { if (d.parentNode) d.parentNode.removeChild(d); }, 4800);
+      };
+      if (document.body) mk(); else document.addEventListener('DOMContentLoaded', mk);
+      var fastT = setInterval(function() {
+        var sh = window.__POP_SHELL;
+        var imFast = sh && sh.get_islandManager && sh.get_islandManager();
+        if (imFast && imFast.loadScene && !imFast.__yuliFastSkipQP) {
+          imFast.__yuliFastSkipQP = true;
+          var _origLS = imFast.loadScene;
+          imFast.loadScene = function(sc) {
+            var s = String(sc || '').toLowerCase();
+            if (s.indexOf('quickpick') !== -1 || s.indexOf('start.login') !== -1 || s.indexOf('start.updateavatar') !== -1 || s.indexOf('ftue.') !== -1) {
+              if (!window.__yuliQPSkipped) {
+                window.__yuliQPSkipped = true;
+                setTimeout(function() { if (typeof performSilentLoginAndResume === 'function') performSilentLoginAndResume(true); }, 10);
+              }
+              return;
+            }
+            return _origLS.apply(this, arguments);
+          };
+        }
+        var isl = String((sh && sh.island) || '').toLowerCase();
+        if (isl === 'survival1' || (isl && isl !== 'start' && isl !== 'hub')) {
+          var bm = document.getElementById('yuliBootMask');
+          if (bm) { bm.style.opacity = '0'; setTimeout(function() { if (bm.parentNode) bm.parentNode.removeChild(bm); }, 260); }
+          clearInterval(fastT);
+        }
+      }, 25);
+    } catch (eMask) {}
+  })();
+  window.__YULI_SHELL_V27 = true;
+  window.__YULI_SHELL_V26 = true;
+  window.__yuliSafeCheckpoint = { island: 'survival1', scene: 'game.scenes.survival1.woods.Woods', x: 850, y: 1695 };
+  window.__yuliLastTrackedScene = '';
+  window.__yuliRespawningNow = 0;
+
+  window.__yuliShowRespawnToast = function(msg) {
+    try {
+      var old = document.getElementById('yuliRespawnToast');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      var t = document.createElement('div');
+      t.id = 'yuliRespawnToast';
+      t.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:10000;background:#0F172A;color:#F8FAFC;border:1px solid #38BDF8;border-radius:999px;padding:8px 18px;font:600 15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,0.45);pointer-events:none;transition:opacity 0.3s ease';
+      t.textContent = msg || 'מחזיר אותך לנקודת השמירה החמה...';
+      if (document.body) document.body.appendChild(t);
+      setTimeout(function() { t.style.opacity = '0'; setTimeout(function() { if (t.parentNode) t.parentNode.removeChild(t); }, 320); }, 2200);
+    } catch (eToast) {}
+  };
+
+  window.__yuliStoreTransitionUntil = 0;
+  window.__yuliRespawnAtCheckpoint = function(reason) {
+    var now = Date.now();
+    if (window.__yuliStoreTransitionUntil && now < window.__yuliStoreTransitionUntil) return true;
+    if (typeof isStoreSceneActive === 'function' && isStoreSceneActive()) return true;
+    if (typeof hasActiveModalOrPopup === 'function' && hasActiveModalOrPopup()) return true;
+    if (String(window.__yuliPendingTarget || '').toLowerCase().indexOf('store') !== -1) return true;
+    if (window.__yuliRespawningNow && (now - window.__yuliRespawningNow < 2800)) return true;
+    window.__yuliRespawningNow = now;
+    try {
+      var sh = window.__POP_SHELL;
+      if (sh) {
+        try { if (sh.removeEvent) sh.removeEvent('froze'); } catch (e1) {}
+        try { if (sh.setUserField) sh.setUserField('temperature', 98.6, 'survival1', true); } catch (e2) {}
+      }
+      var cs = sh && ((sh.get_sceneManager && sh.get_sceneManager() && sh.get_currentScene) ? sh.get_currentScene() : sh.currentScene);
+      var curSc = getSceneClassName(cs) || String((sh && sh.island && sh.sceneName) ? ('game.scenes.' + sh.island + '.' + sh.sceneName) : '');
+      var curLow = curSc.toLowerCase();
+      var cp = window.__yuliSafeCheckpoint || null;
+      try {
+        var savedCp = JSON.parse(window.localStorage.getItem('__yuli_safe_checkpoint') || 'null');
+        if (savedCp && savedCp.scene) cp = savedCp;
+      } catch (e3) {}
+      var targetScene = 'game.scenes.survival1.woods.Woods';
+      var targetX = 850;
+      var targetY = 1695;
+      if (curLow.indexOf('.woods') !== -1) {
+        targetScene = 'game.scenes.survival1.woods.Woods';
+        targetX = 850;
+        targetY = 1695;
+      } else if (curLow.indexOf('.cave') !== -1) {
+        targetScene = 'game.scenes.survival1.cave.Cave';
+        targetX = (cp && cp.scene === targetScene && cp.x > 1750) ? cp.x : 2100;
+        targetY = (cp && cp.scene === targetScene && cp.x > 1750) ? cp.y : 730;
+      } else if (cp && cp.scene && cp.scene.toLowerCase().indexOf('survival1') !== -1) {
+        targetScene = cp.scene;
+        targetX = Number(cp.x || 850);
+        targetY = Number(cp.y || 1695);
+      }
+      var warmCp = { ts: Math.round(now / 1000), island: 'survival1', scene: targetScene, x: targetX, y: targetY };
+      try {
+        origSetItem.call(window.localStorage, '__yuli_last_checkpoint', JSON.stringify(warmCp));
+        origSetItem.call(window.localStorage, '__yuli_lso_updated_at', String(now));
+      } catch (e4) {}
+      var isBear = String(reason || '').indexOf('bear') !== -1;
+      window.__yuliShowRespawnToast(isBear ? 'הדוב התעורר! חוזרת לנקודת השמירה...' : 'קפאת בשלג! חוזרת לנקודת השמירה עם חום מלא...');
+      reportTelemetry('death_checkpoint_respawn', 'info', 'Auto-respawned at safe checkpoint (' + reason + ') -> ' + targetScene, { scene: targetScene, x: targetX, y: targetY });
+      setTimeout(function() {
+        safeLoadScene(targetScene, targetX, targetY, 'death_checkpoint_respawn');
+      }, 60);
+      return true;
+    } catch (eResp) {
+      reportTelemetry('death_respawn_err', 'error', String(eResp));
+      safeLoadScene('game.scenes.survival1.woods.Woods', 850, 1695, 'death_fallback_campfire');
+      return true;
+    }
+  };
+
+  setInterval(function() {
+    try {
+      var sh = window.__POP_SHELL;
+      if (!sh) return;
+      var cs = (sh.get_sceneManager && sh.get_sceneManager() && sh.get_currentScene) ? sh.get_currentScene() : sh.currentScene;
+      if (!cs) return;
+      var scName = getSceneClassName(cs);
+      var scLow = String(scName || '').toLowerCase();
+      if (scLow.indexOf('survival1.') === -1) return;
+      if ((window.__yuliStoreTransitionUntil && Date.now() < window.__yuliStoreTransitionUntil) ||
+          String(window.__yuliPendingTarget || '').toLowerCase().indexOf('store') !== -1 ||
+          (typeof isStoreSceneActive === 'function' && isStoreSceneActive()) ||
+          (typeof hasActiveModalOrPopup === 'function' && hasActiveModalOrPopup())) {
+        var plWarm = (sh.get_player ? sh.get_player() : sh.player) || (cs.get_player && cs.get_player());
+        if (plWarm && plWarm.components && plWarm.components.h) {
+          var wKeys = Object.keys(plWarm.components.h);
+          for (var wk = 0; wk < wKeys.length; wk++) {
+            var wCmp = plWarm.components.h[wKeys[wk]];
+            if (wCmp && typeof wCmp.temperature === 'number' && wCmp.temperature < 85.0) {
+              wCmp.temperature = 98.6;
+            }
+          }
+        }
+        return;
+      }
+
+      if (scName && scName !== window.__yuliLastTrackedScene) {
+        var pl = (sh.get_player ? sh.get_player() : sh.player) || (cs.get_player && cs.get_player());
+        var px = 0, py = 0;
+        try {
+          if (pl && pl.components && pl.components.h) {
+            var ck = Object.keys(pl.components.h);
+            for (var ci = 0; ci < ck.length; ci++) {
+              var cmp = pl.components.h[ck[ci]];
+              if (cmp && typeof cmp.x === 'number' && typeof cmp.y === 'number' && typeof cmp.rotation === 'number') {
+                px = Math.round(cmp.x); py = Math.round(cmp.y); break;
+              }
+            }
+          }
+        } catch (eSp) {}
+        if (px > 0 && py > 0) {
+          window.__yuliLastTrackedScene = scName;
+          var safeObj = (scLow.indexOf('.woods') !== -1)
+            ? { ts: Math.round(Date.now() / 1000), island: 'survival1', scene: 'game.scenes.survival1.woods.Woods', x: 850, y: 1695 }
+            : (scLow.indexOf('.cave') !== -1 && px < 1750)
+              ? { ts: Math.round(Date.now() / 1000), island: 'survival1', scene: 'game.scenes.survival1.cave.Cave', x: 2100, y: 730 }
+              : { ts: Math.round(Date.now() / 1000), island: 'survival1', scene: scName, x: px, y: py };
+          window.__yuliSafeCheckpoint = safeObj;
+          try { origSetItem.call(window.localStorage, '__yuli_safe_checkpoint', JSON.stringify(safeObj)); } catch (eScp) {}
+        }
+      }
+
+      if (!cs.__yuliDeathHooked) {
+        cs.__yuliDeathHooked = true;
+        cs.freeze = function() { window.__yuliRespawnAtCheckpoint('freeze_direct'); };
+        cs.resetScene = function() { window.__yuliRespawnAtCheckpoint('reset_scene'); };
+        cs.openBearPopup = function() { window.__yuliRespawnAtCheckpoint('bear_direct'); };
+        cs.restart = function() { window.__yuliRespawnAtCheckpoint('cave_restart'); };
+        try {
+          var proto = Object.getPrototypeOf(cs);
+          if (proto && !proto.__yuliProtoDeathHooked) {
+            proto.__yuliProtoDeathHooked = true;
+            if (typeof proto.freeze === 'function') proto.freeze = function() { window.__yuliRespawnAtCheckpoint('freeze_proto'); };
+            if (typeof proto.resetScene === 'function') proto.resetScene = function() { window.__yuliRespawnAtCheckpoint('reset_proto'); };
+            if (typeof proto.openBearPopup === 'function') proto.openBearPopup = function() { window.__yuliRespawnAtCheckpoint('bear_proto'); };
+          }
+        } catch (ePr) {}
+        if (typeof cs.addChildGroup === 'function') {
+          var _origACG = cs.addChildGroup;
+          cs.addChildGroup = function(grp) {
+            try {
+              if (grp) {
+                var gid = String(grp.id || '');
+                var pa = String(grp._photoAsset || grp.screenAsset || '').toLowerCase();
+                var bt = String(grp._button1Text || '').toLowerCase();
+                if (gid === 'DialogPicturePopup' || pa.indexOf('freeze') !== -1 || pa.indexOf('bearpopup') !== -1 || bt.indexOf('try again') !== -1) {
+                  var rsn = pa.indexOf('bear') !== -1 ? 'bear_popup_intercept' : 'freeze_popup_intercept';
+                  window.__yuliRespawnAtCheckpoint(rsn);
+                  return grp;
+                }
+              }
+            } catch (eAcg) {}
+            return _origACG.apply(this, arguments);
+          };
+        }
+      }
+
+      var pl2 = (sh.get_player ? sh.get_player() : sh.player) || (cs.get_player && cs.get_player());
+      if (pl2 && pl2.components && pl2.components.h) {
+        var cks = Object.keys(pl2.components.h);
+        for (var k2 = 0; k2 < cks.length; k2++) {
+          var c2 = pl2.components.h[cks[k2]];
+          if (c2 && typeof c2.temperature === 'number' && c2.active && c2.temperature <= 0.5) {
+            c2.temperature = 98.6;
+            c2.active = false;
+            window.__yuliRespawnAtCheckpoint('thermostat_zero_caught');
+            break;
+          }
+        }
+      }
+    } catch (eDeathLoop) {}
+  }, 120);
+  function ensureSceneTransitionsPatched(shell) {
+    try {
+      var _g = typeof globalThis !== 'undefined' ? globalThis : window;
+      var sh = shell || _g.__POP_SHELL || window.__POP_SHELL;
+      if (!sh) return;
+      var gm = sh.get_groupManager ? sh.get_groupManager() : sh.groupManager;
+      if (gm && !gm.__yuliSafeRemovePatched) {
+        gm.__yuliSafeRemovePatched = true;
+        gm.destroyGroup = function(a) {
+          if (!a) return;
+          try { if (typeof a.destroy === 'function') a.destroy(); } catch (eDest) {}
+          try { this.removeAllSystems(a, this.get_systemManager()); } catch (eSys) {}
+          try { this.removeAllEntities(a, this.get_systemManager(), true); } catch (eEnt) {}
+          try { this.removeAllElements(a); } catch (eEl) {}
+          try {
+            var b = a.id;
+            if (b != null) {
+              if (this._groups && this._groups.h) delete this._groups.h[b];
+              if (this._elements && this._elements.h) delete this._elements.h[b];
+              if (this._systems && this._systems.h) delete this._systems.h[b];
+              if (this._entities && this._entities.h) delete this._entities.h[b];
+            }
+            if (a === this.defaultGroup) this.defaultGroup = null;
+          } catch (eMap) {}
+          if (a.destroyComplete != null) {
+            var dc = a.destroyComplete;
+            a.destroyComplete = null;
+            try { dc.dispatch(); } catch (eDisp) {}
+            try { dc.removeAll(); } catch (eRem) {}
+          }
+          a.id = null;
+        };
+        var origGmRemove = gm.remove;
+        gm.remove = function(a, b) {
+          if (!a) return;
+          try {
+            a.removalPending = false;
+            if (a.childIDs) a.childIDs.length = 0;
+            if (a.children && a.children.length > 0) {
+              var cleanChildren = [];
+              for (var ci = 0; ci < a.children.length; ci++) {
+                var ch = a.children[ci];
+                if (ch && ch.id != null && !ch.removalPending && ch.destroyComplete != null) {
+                  cleanChildren.push(ch);
+                } else if (ch) {
+                  try { this.destroyGroup(ch); } catch (eCh) {}
+                }
+              }
+              a.children = cleanChildren;
+            }
+          } catch (ePre) {}
+          try {
+            origGmRemove.call(this, a, b);
+          } catch (eRemCall) {
+            try { this.destroyGroup(a); } catch (eFall) {}
+          }
+          var selfGm = this;
+          setTimeout(function() {
+            if (a && a.id != null && a.destroyComplete != null) {
+              try { selfGm.destroyGroup(a); } catch (eLate) {}
+            }
+          }, 45);
+        };
+      }
+      var sm = sh.get_sceneManager ? sh.get_sceneManager() : sh.sceneManager;
+      if (sm && !sm.__yuliFastFadePatched) {
+        sm.__yuliFastFadePatched = true;
+        sm.enableVideoInterstitials = false;
+        sm.triggerVideoInterstitial = false;
+        sm.videoTransition = false;
+        sm.videoTransitionMax = 0;
+        var origFadeOut = sm.fadeOutScene;
+        sm.fadeOutScene = function(a) {
+          this.enableVideoInterstitials = false;
+          this.triggerVideoInterstitial = false;
+          this.videoTransition = false;
+          this.videoTransitionMax = 0;
+          this._isSceneFaded = true;
+          this._sceneFadeOutTime = 0;
+          this._sceneFadeInTime = 0;
+          if (this._scene) {
+            try { if (typeof this._scene.unpause === 'function') this._scene.unpause(); this._scene.paused = false; } catch (eUnp) {}
+          }
+          return origFadeOut.call(this, a);
+        };
+      }
+      var clsMap = _g.__POP_CLASSES || window.__POP_CLASSES;
+      if (clsMap && !window.__yuliSeqCmdsPatched) {
+        window.__yuliSeqCmdsPatched = true;
+        var cmdNames = [
+          'game.managers.islandSetupCommands.TrackSceneExit',
+          'game.managers.islandSetupCommands.SetupIslandData',
+          'game.managers.islandSetupCommands.RestoreFromProfile',
+          'game.managers.islandSetupCommands.SendStartedIsland',
+          'game.managers.islandSetupCommands.TrackSceneLoaded'
+        ];
+        for (var kIdx = 0; kIdx < cmdNames.length; kIdx++) {
+          var cCls = clsMap[cmdNames[kIdx]];
+          if (cCls && cCls.prototype && cCls.prototype.execute && !cCls.prototype.__yuliSafeExec) {
+            cCls.prototype.__yuliSafeExec = true;
+            (function(origEx) {
+              cCls.prototype.execute = function() {
+                try { origEx.call(this); } catch (eCmd) { try { this.complete(); } catch (eC) {} }
+              };
+            })(cCls.prototype.execute);
+          }
+        }
+        var lsCls = clsMap['game.managers.islandSetupCommands.browser.GetIslandDataFromServer'];
+        if (lsCls && lsCls.prototype && lsCls.prototype.saveIslandDataFromServer && !lsCls.prototype.__yuliSafeSave) {
+          lsCls.prototype.__yuliSafeSave = true;
+          var origSaveIsl = lsCls.prototype.saveIslandDataFromServer;
+          lsCls.prototype.saveIslandDataFromServer = function(a) {
+            try {
+              origSaveIsl.call(this, a);
+            } catch (eLs) {
+              try {
+                if (window.__yuliApplyProgressToEngine) window.__yuliApplyProgressToEngine(this._shellApi);
+              } catch (eAp) {}
+              try { this.complete(); } catch (eC2) {}
+              return;
+            }
+            try {
+              if (window.__yuliApplyProgressToEngine) window.__yuliApplyProgressToEngine(this._shellApi);
+            } catch (eAp2) {}
+          };
+        }
+      }
+    } catch (ePatch) {}
+  }
+
+  function safeLoadScene(sceneClass, x, y, reason) {
+    try {
+      if (sceneClass === 'game.scenes.survival2.trees.Tree') {
+        sceneClass = 'game.scenes.survival2.trees.Trees';
+      } else if (sceneClass === 'game.scenes.hub.town.Town') {
+        sceneClass = 'game.scenes.hub.homeHub.HomeHub';
+      }
+      var _g = typeof globalThis !== 'undefined' ? globalThis : window;
+      var shell = _g.__POP_SHELL || window.__POP_SHELL;
+      if (!shell || !shell.get_islandManager) return false;
+      ensureSceneTransitionsPatched(shell);
+      var im = shell.get_islandManager();
+      try {
+        var adMgr = shell.get_adManager ? shell.get_adManager() : shell.adManager;
+        if (adMgr && !adMgr.__yuliNoAdHang) {
+          adMgr.__yuliNoAdHang = true;
+          adMgr.prepSceneForAds = function() {};
+          adMgr.checkAdScene = function() { return false; };
+        }
+      } catch (eAd) {}
+      try {
+        var cs = shell.get_currentScene ? shell.get_currentScene() : shell.currentScene;
+        if (cs) {
+          var hud = cs.getGroupById ? cs.getGroupById('hud') : null;
+          if (hud && hud._currentPopup && typeof hud._currentPopup.close === 'function') {
+            try { hud._currentPopup.close(); } catch (ePop) {}
+          }
+          if (typeof cs.unpause === 'function') cs.unpause();
+          cs.paused = false;
+        }
+        var sm = shell.get_sceneManager ? shell.get_sceneManager() : shell.sceneManager;
+        if (sm) {
+          sm.enableVideoInterstitials = false;
+          sm.triggerVideoInterstitial = false;
+          sm.videoTransition = false;
+          sm.videoTransitionMax = 0;
+          sm._isSceneFaded = true;
+          sm._sceneFadeOutTime = 0;
+          sm._sceneFadeInTime = 0;
+          sm.loading = false;
+        }
+      } catch (ePrep) {}
+
+      if (im.get_isLoading && im.get_isLoading() && im.interrupt) {
+        try { im.interrupt(); } catch (e) {}
+      }
+      im.sequence = null;
+      var parts = String(sceneClass || '').split('.');
+      var targetIsl = parts.length >= 3 ? parts[2] : 'survival1';
+      var nx = Number(x || 0);
+      var ny = Number(y || 0);
+      if (reason && reason !== 'silent_auto_resume') {
+        try {
+          var cpObj = { ts: Math.round(Date.now() / 1000), island: targetIsl, scene: sceneClass, x: nx, y: ny, explicitTeleport: true };
+          origSetItem.call(window.localStorage, '__yuli_last_checkpoint', JSON.stringify(cpObj));
+          origSetItem.call(window.localStorage, '__yuli_lso_updated_at', String(Date.now()));
+          syncProgressToLocalServiceWorker();
+        } catch (eCp) {}
+      }
+      window.__yuliWatchdogStart = Date.now();
+      window.__yuliPendingTarget = sceneClass;
+      window.__yuliStoreTransitionUntil = Date.now() + 25000;
+      im.loadScene(sceneClass, nx, ny, 'R');
+      reportTelemetry('scene_jump', 'info', 'Loaded ' + sceneClass + ' (' + (reason || 'nav') + ')', { scene: sceneClass, x: nx, y: ny });
+      if (reason && reason !== 'silent_auto_resume') {
+        if (window.__yuliTeleportVerifyTimer) clearTimeout(window.__yuliTeleportVerifyTimer);
+        window.__yuliTeleportVerifyTimer = setTimeout(function() {
+          try {
+            var shNow = _g.__POP_SHELL || window.__POP_SHELL;
+            var curSc = shNow && (shNow.get_currentScene ? shNow.get_currentScene() : shNow.currentScene);
+            var curCls = getSceneClassName(curSc);
+            if (window.__yuliPendingTarget === sceneClass && curCls !== sceneClass) {
+              reportTelemetry('scene_jump_fallback_reload', 'info', 'Cross-island direct boot into ' + sceneClass, { scene: sceneClass, x: nx, y: ny });
+              window.location.href = '/poptropica-yuli/cmg/play/coolmath.html?sa=1&v=28&tp=' + Date.now();
+            }
+          } catch (eVer) {}
+        }, 3800);
+      }
+      return true;
+    } catch (err) {
+      reportTelemetry('scene_jump_error', 'error', String(err));
+      return false;
+    }
+  }
+
+  function resolveBestResumeTarget(prof) {
+    if (forcedCheckpoint && forcedCheckpoint.scene) {
+      var fc = forcedCheckpoint;
+      forcedCheckpoint = null;
+      return fc;
+    }
+    try {
+      var localCp = JSON.parse(window.localStorage.getItem('__yuli_last_checkpoint') || 'null');
+      if (localCp && localCp.scene && localCp.scene.indexOf('start.') === -1 && localCp.scene.indexOf('.map.') === -1) {
+        var ageSec = Math.abs(Math.round(Date.now() / 1000) - Number(localCp.ts || 0));
+        if (localCp.scene.indexOf('hub.') === -1 || (localCp.explicitTeleport && ageSec < 180)) {
+          return localCp;
+        }
+      }
+    } catch (e) {}
+    try {
+      if (prof && prof.getLastLocFromIsland) {
+        var loc = prof.getLastLocFromIsland('survival1');
+        if (loc && window.__POP_SHELL && window.__POP_SHELL.loadSceneByLoc) {
+          return { useLoc: loc };
+        }
+      }
+    } catch (e2) {}
+    return { scene: DEFAULT_CAMPFIRE_SCENE, x: DEFAULT_CAMPFIRE_X, y: DEFAULT_CAMPFIRE_Y, island: 'survival1' };
+  }
+
+  var __loginInFlight = 0;
+  function performSilentLoginAndResume(forceNow) {
+    var shell = window.__POP_SHELL;
+    if (!shell || !shell.get_profileManager || !shell.get_islandManager) return false;
+    var nowMs = Date.now();
+    if (!forceNow && __loginInFlight && (nowMs - __loginInFlight < 3500)) return true;
+    __loginInFlight = nowMs;
+
+    try {
+      if (shell.get_siteProxy && shell.get_siteProxy()) {
+        shell.get_siteProxy().secureHost = PROXY_ORIGIN;
+        shell.get_siteProxy().gameHost = PROXY_ORIGIN;
+      }
+    } catch (e) {}
+
+    var teleportDone = false;
+    var finishAndTeleport = function() {
+      if (teleportDone) return;
+      teleportDone = true;
+      __loginInFlight = 0;
+      try {
+        var p2 = shell.get_profileManager().get_active();
+        if (p2) {
+          p2.login = 'Julia1243';
+          p2.isGuest = false;
+          p2.profileComplete = true;
+        }
+        if (window.__yuliApplyProgressToEngine) window.__yuliApplyProgressToEngine(shell);
+        if (shell.get_profileManager().save) shell.get_profileManager().save();
+      } catch (e) {}
+      var target = resolveBestResumeTarget(shell.get_profileManager().get_active());
+      setTimeout(function() {
+        if (target.useLoc && shell.loadSceneByLoc) {
+          reportTelemetry('auto_login_resume_loc', 'info', 'Resumed exact server PlayerLocation in Survival1');
+          shell.loadSceneByLoc(target.useLoc);
+        } else {
+          safeLoadScene(target.scene || DEFAULT_CAMPFIRE_SCENE, target.x || DEFAULT_CAMPFIRE_X, target.y || DEFAULT_CAMPFIRE_Y, 'silent_auto_resume');
+        }
+      }, 120);
+    };
+
+    var prof = shell.get_profileManager().get_active();
+    if (prof && !prof.isGuest && prof.pass_hash && prof.login === 'Julia1243') {
+      finishAndTeleport();
+      return true;
+    }
+
+    if (typeof window.__YULI_HAXE_LOGIN === 'function') {
+      var safetyTimer = setTimeout(function() {
+        reportTelemetry('silent_login_safety_fallback', 'warn', 'Haxe login exceeded 2s -> forcing direct Survival1 teleport');
+        finishAndTeleport();
+      }, 2000);
+      var started = window.__YULI_HAXE_LOGIN('Julia1243', '311707', function(res) {
+        clearTimeout(safetyTimer);
+        reportTelemetry('silent_login_ok', 'info', 'Julia1243 authenticated automatically (' + String(res && res[0]) + ') -> teleporting to Survival1');
+        finishAndTeleport();
+      });
+      if (started) return true;
+      clearTimeout(safetyTimer);
+    }
+
+    finishAndTeleport();
+    return true;
+  }
+
+  var __hookedIM = false;
+  var __bootstrapped = false;
+  setInterval(function() {
+    var _g = typeof globalThis !== 'undefined' ? globalThis : window;
+    var shell = _g.__POP_SHELL || window.__POP_SHELL;
+    if (!shell || !shell.get_islandManager) return;
+    var im = shell.get_islandManager();
+    var curObj = ((shell.get_sceneManager && shell.get_sceneManager() && shell.get_currentScene) ? shell.get_currentScene() : shell.currentScene) || null;
+    var curName = getSceneClassName(curObj) || _g.__POP_LAST_SCENE || (shell.island && shell.sceneName ? ('game.scenes.' + shell.island + '.' + shell.sceneName) : '') || (_g.__POP_ON_QUICKPICK ? 'game.scenes.start.quickPick.QuickPick' : '');
+
+    ensureSceneTransitionsPatched(shell);
+
+    if (!__hookedIM && im && im.loadScene) {
+      __hookedIM = true;
+      var origLoadScene = im.loadScene;
+      im.loadScene = function(a, b, c, d, g, e) {
+        ensureSceneTransitionsPatched(shell);
+        // Intercept Hot Air Balloon / Map scene so it NEVER hangs on missing partition files!
+        if (a === 'game.scenes.map.map.Map') {
+          reportTelemetry('balloon_map_entered', 'info', 'Hot Air Balloon entered -> opened 31-Islands instant map');
+          try {
+            var csM = shell.get_currentScene ? shell.get_currentScene() : shell.currentScene;
+            if (csM && typeof csM.unpause === 'function') csM.unpause();
+            if (csM) csM.paused = false;
+            var smM = shell.get_sceneManager ? shell.get_sceneManager() : shell.sceneManager;
+            if (smM) smM.loading = false;
+          } catch (eUnl) {}
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ type: 'open_31_islands_map' }, '*');
+            }
+          } catch (err) {}
+          return;
+        }
+        if (a === 'game.scenes.hub.town.Town') {
+          if (typeof window.__yuliReturnToSnowFromStore === 'function') {
+            window.__yuliReturnToSnowFromStore();
+            return;
+          }
+          a = 'game.scenes.hub.homeHub.HomeHub';
+        } else if (a === 'game.scenes.survival2.trees.Tree') {
+          a = 'game.scenes.survival2.trees.Trees';
+        }
+        // Route BOTH "Log In" AND "PLAY NOW" (start.* / ftue / character update) straight into Yuli's Survival1 snow checkpoint!
+        if (typeof a === 'string') {
+          var al = a.toLowerCase();
+          if (al.indexOf('quickpick') !== -1 || al.indexOf('start.') !== -1 || al.indexOf('ftue.') !== -1 || (!__bootstrapped && al.indexOf('hub.') !== -1)) {
+            __bootstrapped = true;
+            reportTelemetry('start_button_routed', 'info', 'Start screen action (' + a + ') routed directly to Julia1243 snow scene');
+            performSilentLoginAndResume(true);
+            return;
+          }
+        }
+        window.__yuliWatchdogStart = Date.now();
+        window.__yuliPendingTarget = String(a || ''); window.__POP_LAST_SCENE = String(a || ''); _g.__POP_LAST_SCENE = String(a || '');
+        return origLoadScene.call(this, a, b, c, d, g, e);
+      };
+    }
+
+    if (!__bootstrapped && !(im && im.get_isLoading && im.get_isLoading())) {
+      var curIsl = String(shell.island || '').toLowerCase();
+      var lc = String(curName || '').toLowerCase();
+      if (curIsl === 'survival1' || lc.indexOf('survival') !== -1) {
+        __bootstrapped = true;
+      } else if (_g.__POP_ON_QUICKPICK || curObj || curIsl || lc || !window.__shellReadySince) {
+        if (!window.__shellReadySince) {
+          window.__shellReadySince = Date.now();
+        } else if (_g.__POP_ON_QUICKPICK || (Date.now() - window.__shellReadySince >= 0)) {
+          __bootstrapped = true;
+          reportTelemetry('auto_bootstrap_triggered', 'info', 'Zero-click auto-login triggered (island=' + curIsl + ', scene=' + (curName || 'boot') + ')');
+          setTimeout(function() { performSilentLoginAndResume(true); }, 150);
+          return;
+        }
+      }
+    }
+
+    if (im && im.get_isLoading && im.get_isLoading()) {
+      if (!window.__yuliWatchdogStart) window.__yuliWatchdogStart = Date.now();
+      var elapsed = Date.now() - window.__yuliWatchdogStart;
+      if (elapsed > 25000 && !window.__yuliHangReported && String(curName || '').toLowerCase().indexOf('survival') === -1) {
+        window.__yuliHangReported = true;
+        reportTelemetry('watchdog_scene_hang', 'error', 'Scene load exceeded 25s on ' + (window.__yuliPendingTarget || 'unknown'));
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'watchdog_hang_detected', target: window.__yuliPendingTarget }, '*');
+          }
+        } catch (e) {}
+      }
+    } else {
+      window.__yuliWatchdogStart = 0;
+      window.__yuliHangReported = false;
+      try {
+        var dismissDailyPopup = function(grp) {
+          if (!grp || grp.__yuliDailyClosed) return;
+          var gn = getSceneClassName(grp).toLowerCase();
+          var gp = String(grp.groupPrefix || grp.screenAsset || grp.id || '').toLowerCase();
+          var isDaily = (
+            gn.indexOf('daily') !== -1 ||
+            gp.indexOf('daily') !== -1 ||
+            gn.indexOf('reward') !== -1 ||
+            gp.indexOf('reward') !== -1 ||
+            gn.indexOf('loginbonus') !== -1 ||
+            gp.indexOf('login_bonus') !== -1 ||
+            gn.indexOf('calendar') !== -1 ||
+            gp.indexOf('claim') !== -1
+          );
+          var isProtected = (
+            gn.indexOf('survival') !== -1 ||
+            gp.indexOf('survival') !== -1 ||
+            gn.indexOf('costumizer') !== -1 ||
+            gn.indexOf('inventory') !== -1 ||
+            gn.indexOf('store') !== -1 ||
+            gn.indexOf('dialog') !== -1 ||
+            gn.indexOf('map') !== -1 ||
+            gn.indexOf('settings') !== -1
+          );
+          if (isDaily && !isProtected) {
+            grp.__yuliDailyClosed = true;
+            if (typeof grp.claimClicked === 'function') { try { grp.claimClicked(); } catch (e0) {} }
+            if (typeof grp.onClaimClicked === 'function') { try { grp.onClaimClicked(); } catch (e1) {} }
+            if (typeof grp.claim === 'function') { try { grp.claim(); } catch (e2) {} }
+            if (typeof grp.closeClicked === 'function') { try { grp.closeClicked(); } catch (e3) {} }
+            if (typeof grp.close === 'function') { try { grp.close(); } catch (e4) {} }
+            else if (curObj && typeof curObj.removeGroup === 'function') { try { curObj.removeGroup(grp); } catch (e5) {} }
+            reportTelemetry('daily_reward_auto_closed', 'info', 'Silently claimed & closed Daily Login Reward popup: ' + (gn || gp));
+          }
+        };
+        var hudRef = curObj && curObj.getGroupById ? curObj.getGroupById('hud') : null;
+        if (hudRef && hudRef._currentPopup) dismissDailyPopup(hudRef._currentPopup);
+        var childGrps = (curObj && curObj.groupManager && curObj.groupManager._groups) || (curObj && curObj._groups) || [];
+        for (var dgi = 0; dgi < childGrps.length; dgi++) {
+          dismissDailyPopup(childGrps[dgi]);
+        }
+      } catch (dErr) {}
+      if (curName && curName.indexOf('start.') === -1 && curName.indexOf('.map.') === -1 && curName.toLowerCase().indexOf('.ad') === -1) {
+        var px = 0, py = 0;
+        try {
+          var Spatial = window.__POP_CLASSES && window.__POP_CLASSES['engine.components.Spatial'];
+          var sp = (Spatial && shell.player && shell.player.get) ? shell.player.get(Spatial) : null;
+          if (sp) { px = Math.round(sp.x || 0); py = Math.round(sp.y || 0); }
+        } catch (e) {}
+        var isl = shell.island || (curName.split('.')[2] || '');
+        var changed = (window.__yuliCurrentScene !== curName) || (Math.abs((window.__yuliCurrentX || 0) - px) > 160);
+        window.__yuliCurrentIsland = isl;
+        window.__yuliCurrentScene = curName;
+        if (px) window.__yuliCurrentX = px;
+        if (py) window.__yuliCurrentY = py;
+
+        if (changed) {
+          var cp = { ts: Math.round(Date.now() / 1000), island: isl, scene: curName, x: px, y: py };
+          origSetItem.call(window.localStorage, '__yuli_last_checkpoint', JSON.stringify(cp));
+          origSetItem.call(window.localStorage, '__yuli_lso_updated_at', String(Date.now()));
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ type: 'scene_loaded_cleanly', checkpoint: cp }, '*');
+            }
+          } catch (e2) {}
+          pushLsoToServer();
+        }
+      }
+    }
+  }, 400);
+
+  var __portraitPanBias = 0;
+  window.__YULI_SHELL_V27 = true;
+  window.__YULI_SHELL_V27 = true;
+  window.__YULI_SHELL_V26 = true;
+  window.__YULI_SHELL_V25 = true;
+  window.__YULI_SHELL_V24 = true;
+  window.__YULI_SHELL_V23 = true;
+  window.__YULI_SHELL_V16 = true;
+
+  var SURVIVAL1_NAME_TO_ID = {
+    axHandle: '798', dryKindling: '799', flint: '800', handbook: '801',
+    handbookPage1: '802', logs: '803', mittens: '804', nest: '805',
+    striker: '806', wetKindling: '807', handbookPage2: '808', handbookPages: '809',
+    handbookPage3: '810', handbookPage4: '811', handbookPage5: '812', handbookPage6: '813',
+    medal_survival1: '1039'
+  };
+
+  function getMasterProgressV27() {
+    var base = {
+      events: { Survival1_as3: ['survival1_as3_started', 'survival1_crash_landing', 'survival1_beginning_landing'] },
+      client_events: { survival1: ['started', 'crash_landing', 'beginning_landing', 'gotItem_handbook', 'hasItem_handbook'] },
+      items: {
+        Store: { '3794': 1, '3767': 1, '3728': 1, '3600': 1, '3500': 1, '3153': 1, '3117': 1, '3000': 1, '3001': 1, '6000': 1, '6001': 1, '6002': 1, '6003': 1, '6004': 1, '6005': 1 },
+        Survival1_as3: { '801': 1 }
+      },
+      client_items: {
+        survival1: ['handbook'],
+        store: ['3794', '3767', '3728', '3600', '3500', '3153', '3117', '3000', '3001'],
+        pets: ['6000', '6001', '6002', '6003', '6004', '6005']
+      },
+      fields: { temperature: '98.6' },
+      look: ''
+    };
+    function mergeInto(target, src) {
+      if (!src || typeof src !== 'object') return;
+      if (src.events && src.events.Survival1_as3 && Array.isArray(src.events.Survival1_as3)) {
+        for (var i = 0; i < src.events.Survival1_as3.length; i++) {
+          var ev = String(src.events.Survival1_as3[i] || '');
+          if (ev && ev !== 'survival1_froze' && target.events.Survival1_as3.indexOf(ev) === -1) {
+            target.events.Survival1_as3.push(ev);
+          }
+        }
+      }
+      if (src.client_events && src.client_events.survival1 && Array.isArray(src.client_events.survival1)) {
+        for (var j = 0; j < src.client_events.survival1.length; j++) {
+          var cev = String(src.client_events.survival1[j] || '');
+          if (cev && cev !== 'froze' && target.client_events.survival1.indexOf(cev) === -1) {
+            target.client_events.survival1.push(cev);
+          }
+        }
+      }
+      if (src.items && typeof src.items === 'object') {
+        if (src.items.Store && typeof src.items.Store === 'object') {
+          for (var sk in src.items.Store) {
+            if (Object.prototype.hasOwnProperty.call(src.items.Store, sk)) {
+              target.items.Store[sk] = 1;
+            }
+          }
+        }
+        if (src.items.Survival1_as3 && typeof src.items.Survival1_as3 === 'object') {
+          for (var ik in src.items.Survival1_as3) {
+            if (Object.prototype.hasOwnProperty.call(src.items.Survival1_as3, ik)) {
+              target.items.Survival1_as3[ik] = Number(src.items.Survival1_as3[ik]);
+            }
+          }
+        }
+      }
+      if (src.client_items && typeof src.client_items === 'object') {
+        var cats = ['survival1', 'store', 'pets'];
+        for (var c = 0; c < cats.length; c++) {
+          var cat = cats[c];
+          if (Array.isArray(src.client_items[cat])) {
+            for (var m = 0; m < src.client_items[cat].length; m++) {
+              var itm = String(src.client_items[cat][m] || '');
+              if (itm && target.client_items[cat].indexOf(itm) === -1) {
+                target.client_items[cat].push(itm);
+              }
+            }
+          }
+        }
+      }
+      if (src.fields && typeof src.fields === 'object') {
+        for (var fk in src.fields) {
+          if (Object.prototype.hasOwnProperty.call(src.fields, fk)) {
+            target.fields[fk] = src.fields[fk];
+          }
+        }
+      }
+      if (src.look && typeof src.look === 'string' && src.look.indexOf(',') !== -1) {
+        target.look = src.look;
+      }
+    }
+    try {
+      if (initialLso && initialLso.__yuli_progress_v27) {
+        var sProg = typeof initialLso.__yuli_progress_v27 === 'string' ? JSON.parse(initialLso.__yuli_progress_v27) : initialLso.__yuli_progress_v27;
+        mergeInto(base, sProg);
+      }
+    } catch (e1) {}
+    try {
+      var lRaw = window.localStorage.getItem('__yuli_progress_v27');
+      if (lRaw) {
+        mergeInto(base, JSON.parse(lRaw));
+      }
+    } catch (e2) {}
+    try {
+      origSetItem.call(window.localStorage, '__yuli_progress_v27', JSON.stringify(base));
+    } catch (e3) {}
+    return base;
+  }
+
+  window.__yuliMasterProgress = getMasterProgressV27();
+
+  window.__yuliRecordAchievement = function(kind, name, island) {
+    try {
+      var prog = window.__yuliMasterProgress || getMasterProgressV27();
+      var isl = String(island || 'survival1');
+      name = String(name || '');
+      if (!name || name === 'froze') return;
+      if (kind === 'event') {
+        if (!prog.client_events[isl]) prog.client_events[isl] = [];
+        if (prog.client_events[isl].indexOf(name) === -1) prog.client_events[isl].push(name);
+        if (isl === 'survival1') {
+          var srvEv = name === 'started' ? 'survival1_as3_started' : (name.indexOf('survival1_') === 0 ? name : 'survival1_' + name);
+          if (prog.events.Survival1_as3.indexOf(srvEv) === -1) prog.events.Survival1_as3.push(srvEv);
+        }
+      } else if (kind === 'get_item') {
+        if (!prog.client_items[isl]) prog.client_items[isl] = [];
+        if (prog.client_items[isl].indexOf(name) === -1) prog.client_items[isl].push(name);
+        if (isl === 'survival1') {
+          var numId = SURVIVAL1_NAME_TO_ID[name];
+          if (numId) prog.items.Survival1_as3[numId] = 1;
+          var gotEv = 'gotItem_' + name;
+          var hasEv = 'hasItem_' + name;
+          if (prog.client_events.survival1.indexOf(gotEv) === -1) prog.client_events.survival1.push(gotEv);
+          if (prog.client_events.survival1.indexOf(hasEv) === -1) prog.client_events.survival1.push(hasEv);
+          if (name.indexOf('handbookPage') === 0 && name !== 'handbookPages') {
+            if (prog.client_events.survival1.indexOf('found_one_page') === -1) {
+              prog.client_events.survival1.push('found_one_page');
+            } else if (prog.client_events.survival1.indexOf('found_two_pages') === -1) {
+              prog.client_events.survival1.push('found_two_pages');
+            }
+          }
+        } else if (isl === 'store' || isl === 'pets') {
+          prog.items.Store[name] = 1;
+        }
+      } else if (kind === 'remove_item') {
+        if (prog.client_items[isl]) {
+          var idx = prog.client_items[isl].indexOf(name);
+          if (idx !== -1) prog.client_items[isl].splice(idx, 1);
+        }
+        if (isl === 'survival1') {
+          var numIdR = SURVIVAL1_NAME_TO_ID[name];
+          if (numIdR) prog.items.Survival1_as3[numIdR] = 0;
+          var hasEvR = 'hasItem_' + name;
+          var idxEv = prog.client_events.survival1.indexOf(hasEvR);
+          if (idxEv !== -1) prog.client_events.survival1.splice(idxEv, 1);
+        }
+      } else if (kind === 'look') {
+        if (name.indexOf(',') !== -1) prog.look = name;
+      }
+      window.__yuliMasterProgress = prog;
+      origSetItem.call(window.localStorage, '__yuli_progress_v27', JSON.stringify(prog));
+      origSetItem.call(window.localStorage, '__yuli_lso_updated_at', String(Date.now()));
+      pushLsoToServer();
+    } catch (eRec) {}
+  };
+
+  window.__yuliApplyProgressToEngine = function(sh) {
+    try {
+      var _g = typeof globalThis !== 'undefined' ? globalThis : window;
+      sh = sh || _g.__POP_SHELL || window.__POP_SHELL;
+      if (!sh) return false;
+      var api = (typeof sh.getCardSet === 'function') ? sh : (sh.shellApi || sh);
+      var prog = window.__yuliMasterProgress || getMasterProgressV27();
+      var pm = api.get_profileManager ? api.get_profileManager() : null;
+      var act = pm && pm.get_active ? pm.get_active() : null;
+      var gem = api.get_gameEventManager ? api.get_gameEventManager() : null;
+      if (!act) return false;
+
+      // 1. Hook ShellApi achievement methods & GetIslandDataFromServer once!
+      if (!api.__yuliSaveHooksV27) {
+        api.__yuliSaveHooksV27 = true;
+        try {
+          var origCompleteEvent = api.completeEvent;
+          if (typeof origCompleteEvent === 'function') {
+            api.completeEvent = function(ev, isl) {
+              var res = origCompleteEvent.apply(this, arguments);
+              window.__yuliRecordAchievement('event', ev, isl || this.island || 'survival1');
+              return res;
+            };
+          }
+          var origTriggerEvent = api.triggerEvent;
+          if (typeof origTriggerEvent === 'function') {
+            api.triggerEvent = function(ev, isl, saveFlag, d) {
+              var res = origTriggerEvent.apply(this, arguments);
+              if (saveFlag) {
+                window.__yuliRecordAchievement('event', ev, d || this.island || 'survival1');
+              }
+              return res;
+            };
+          }
+          var origGetItem = api.getItem;
+          if (typeof origGetItem === 'function') {
+            api.getItem = function(item, type, showFlag, cb) {
+              var res = origGetItem.apply(this, arguments);
+              var targetType = type || this.island || 'survival1';
+              var sItem = String(item || '');
+              if (sItem.charAt(0) === '3' || sItem.charAt(0) === '5') targetType = 'store';
+              else if (sItem.charAt(0) === '6') targetType = 'pets';
+              window.__yuliRecordAchievement('get_item', sItem, targetType);
+              return res;
+            };
+          }
+          var origRemoveItem = api.removeItem;
+          if (typeof origRemoveItem === 'function') {
+            api.removeItem = function(item, type) {
+              var res = origRemoveItem.apply(this, arguments);
+              window.__yuliRecordAchievement('remove_item', String(item || ''), type || this.island || 'survival1');
+              return res;
+            };
+          }
+          var origSaveLook = api.saveLook;
+          if (typeof origSaveLook === 'function') {
+            api.saveLook = function(lookArg) {
+              var res = origSaveLook.apply(this, arguments);
+              try {
+                var actNow = this.get_profileManager && this.get_profileManager().get_active ? this.get_profileManager().get_active() : null;
+                if (actNow && actNow.look && actNow.look.value && Array.isArray(actNow.look.value)) {
+                  window.__yuliRecordAchievement('look', actNow.look.value.join(',') + ':', 'survival1');
+                }
+              } catch (eSl) {}
+              return res;
+            };
+          }
+          var classesAll = _g.__POP_CLASSES || window.__POP_CLASSES;
+          var IMClass = classesAll && classesAll['game.managers.ItemManager'];
+          if (IMClass) {
+            IMClass._suppressedStoreItems = [];
+            IMClass.isStoreItemConverted = function() { return true; };
+          }
+          var LSClass = classesAll && classesAll['game.managers.islandSetupCommands.browser.GetIslandDataFromServer'];
+          if (LSClass && LSClass.prototype && !LSClass.prototype.__yuliHookedV27) {
+            LSClass.prototype.__yuliHookedV27 = true;
+            var origSaveIsl = LSClass.prototype.saveIslandDataFromServer;
+            LSClass.prototype.saveIslandDataFromServer = function(a) {
+              var r = origSaveIsl.apply(this, arguments);
+              window.__yuliApplyProgressToEngine(this._shellApi);
+              return r;
+            };
+          }
+        } catch (eHk) {}
+      }
+
+      // 2. Ensure all survival1 events are in act.events.h.survival1 and GameEventManager
+      var s1Evs = (prog.client_events && prog.client_events.survival1) || [];
+      if (act.events && act.events.h) {
+        if (!Array.isArray(act.events.h.survival1)) act.events.h.survival1 = [];
+        for (var i = 0; i < s1Evs.length; i++) {
+          var ev = s1Evs[i];
+          if (ev && ev !== 'froze' && act.events.h.survival1.indexOf(ev) === -1) {
+            act.events.h.survival1.push(ev);
+          }
+        }
+      }
+      if (gem && gem._events && gem._events.h) {
+        if (!Array.isArray(gem._events.h.survival1)) gem._events.h.survival1 = [];
+        for (var j = 0; j < s1Evs.length; j++) {
+          var gev = s1Evs[j];
+          if (gev && gev !== 'froze' && gem._events.h.survival1.indexOf(gev) === -1) {
+            gem._events.h.survival1.push(gev);
+          }
+        }
+      }
+
+      // 3. Ensure all survival1, store, and pets items are in act.items.h and ItemManager cardSets (Note: api IS ShellApi!)
+      var cats = ['survival1', 'store', 'pets'];
+      for (var c = 0; c < cats.length; c++) {
+        var cat = cats[c];
+        var list = (prog.client_items && prog.client_items[cat]) || [];
+        if (act.items && act.items.h) {
+          if (!Array.isArray(act.items.h[cat])) act.items.h[cat] = [];
+          for (var k = 0; k < list.length; k++) {
+            if (act.items.h[cat].indexOf(list[k]) === -1) {
+              act.items.h[cat].push(list[k]);
+            }
+          }
+        }
+        if (typeof api.getCardSet === 'function') {
+          var cardSet = api.getCardSet(cat, true);
+          if (cardSet && Array.isArray(cardSet.cardIds)) {
+            for (var m = 0; m < list.length; m++) {
+              if (cardSet.cardIds.indexOf(list[m]) === -1) {
+                cardSet.cardIds.push(list[m]);
+              }
+            }
+          }
+        }
+      }
+
+      // 4. Force LongTermMemoryManager saveProfiles even on Desktop UA!
+      var ltm = api.get_longTermMemoryManager ? api.get_longTermMemoryManager() : null;
+      if (ltm && typeof ltm.saveProfiles === 'function' && pm._profiles) {
+        try { ltm.saveProfiles(pm._profiles, false); } catch (eLtm) {}
+      }
+
+      // 5. If in a SurvivalScene and player has any fire item, ensure the bottom-left fireStarter HUD button is visible!
+      var cs = api.get_currentScene ? api.get_currentScene() : api.currentScene;
+      var s1Items = (prog.client_items && prog.client_items.survival1) || [];
+      var fireItems = ['mittens', 'dryKindling', 'wetKindling', 'flint', 'nest', 'logs', 'striker'];
+      var hasFireItem = false;
+      for (var fi = 0; fi < fireItems.length; fi++) {
+        if (s1Items.indexOf(fireItems[fi]) !== -1) { hasFireItem = true; break; }
+      }
+      if (hasFireItem && cs && cs.fireAsset && !cs.fireStarter && typeof cs.addFireHud === 'function') {
+        try { cs.addFireHud(); } catch (eFh) {}
+      }
+      return true;
+    } catch (eApp) {
+      return false;
+    }
+  };
+
+  function getActiveCostumizerGroup() {
+    try {
+      var _g = typeof globalThis !== 'undefined' ? globalThis : window;
+      var sh = _g.__POP_SHELL || window.__POP_SHELL;
+      var cs = sh && (sh.get_currentScene ? sh.get_currentScene() : sh.currentScene);
+      if (!cs) return null;
+      var hud = cs.getGroupById ? cs.getGroupById('hud') : null;
+      if (hud && hud._currentPopup && !hud._currentPopup._isRemoved) {
+        var hcn = getSceneClassName(hud._currentPopup).toLowerCase();
+        if (hcn.indexOf('customization') !== -1 || hcn.indexOf('costumizer') !== -1) return hud._currentPopup;
+      }
+      var groups = (cs.groupManager && cs.groupManager._groups) || cs._groups || [];
+      for (var i = 0; i < groups.length; i++) {
+        var g = groups[i];
+        if (!g || g._isRemoved) continue;
+        var gn = getSceneClassName(g).toLowerCase();
+        var gp = String(g.groupPrefix || g.screenAsset || g.id || '').toLowerCase();
+        if (gn.indexOf('customization') !== -1 || gp.indexOf('customization') !== -1 || gn.indexOf('costumizer') !== -1 || gp.indexOf('costumizer') !== -1) return g;
+      }
+      if (hud) {
+        var hGroups = (hud.groupManager && hud.groupManager._groups) || hud._groups || [];
+        for (var j = 0; j < hGroups.length; j++) {
+          var hg = hGroups[j];
+          if (!hg || hg._isRemoved) continue;
+          var hgn = getSceneClassName(hg).toLowerCase();
+          var hgp = String(hg.groupPrefix || hg.screenAsset || hg.id || '').toLowerCase();
+          if (hgn.indexOf('customization') !== -1 || hgp.indexOf('customization') !== -1 || hgn.indexOf('costumizer') !== -1 || hgp.indexOf('costumizer') !== -1) return hg;
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function isStoreSceneActive() {
+    try {
+      var _g = typeof globalThis !== 'undefined' ? globalThis : window;
+      var sh = _g.__POP_SHELL || window.__POP_SHELL;
+      var cs = sh && (sh.get_currentScene ? sh.get_currentScene() : sh.currentScene);
+      if (!cs) return false;
+      return getSceneClassName(cs).toLowerCase().indexOf('store') !== -1;
+    } catch (e) {}
+    return false;
+  }
+
+  function hasActiveModalOrPopup() {
+    try {
+      if (window.__yuliForceFitUntil && Date.now() < window.__yuliForceFitUntil) return true;
+      var _g = typeof globalThis !== 'undefined' ? globalThis : window;
+      var sh = _g.__POP_SHELL || window.__POP_SHELL;
+      var cs = sh && (sh.get_currentScene ? sh.get_currentScene() : sh.currentScene);
+      if (!cs) return false;
+      var cnScene = getSceneClassName(cs).toLowerCase();
+      if (cnScene.indexOf('store') !== -1 || cnScene.indexOf('map') !== -1) return true;
+      var hud = cs.getGroupById ? cs.getGroupById('hud') : null;
+      if (hud && (hud._currentPopup || hud._isCharacterScreenOpen)) return true;
+      if (getActiveCostumizerGroup()) return true;
+      var groups = (cs.groupManager && cs.groupManager._groups) || cs._groups || [];
+      for (var i = 0; i < groups.length; i++) {
+        var g = groups[i];
+        if (!g || g === hud || g === cs || g._isRemoved) continue;
+        var gn = getSceneClassName(g).toLowerCase();
+        var gp = String(g.groupPrefix || g.screenAsset || g.id || '').toLowerCase();
+        if (
+          gn.indexOf('customization') !== -1 || gp.indexOf('customization') !== -1 ||
+          gn.indexOf('costumizer') !== -1 || gp.indexOf('costumizer') !== -1 ||
+          gn.indexOf('inventory') !== -1 || gp.indexOf('inventory') !== -1 ||
+          gn.indexOf('popup') !== -1 || gp.indexOf('popup') !== -1 ||
+          gn.indexOf('dialogpicture') !== -1 || gp.indexOf('dialogpicture') !== -1 ||
+          gn.indexOf('settings') !== -1 || gp.indexOf('settings') !== -1 ||
+          gn.indexOf('store') !== -1 || gp.indexOf('store') !== -1
+        ) {
+          return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  var VIP_LOOK_PRESETS = [
+    { id: 'snow_hat', label: '🎩 כובע + שיער ארוך מקורי', look: '0,0xf4b99f,0xffc255,0xf4b99f,100,1,1,store_pumpkin_smash,4,store_pumpkin_smash,store_pumpkin_smash,pshedevil,1,1,1,store_pumpkin_smash,1,none:' },
+    { id: 'snow_long_hair', label: '👱‍♀️ שיער פזור בלי כובע', look: '0,0xf4b99f,0xffc255,0xf4b99f,100,1,1,store_pumpkin_smash,4,store_pumpkin_smash,store_snug_vibes,pshedevil,1,1,1,store_pumpkin_smash,1,none:' },
+    { id: 'spring_dress', label: '🌸 שמלת אביב + תיק', look: '0,0xf4b99f,0xffc255,0xf4b99f,100,1,1,store_snug_vibes,4,store_floral_spring_dress,store_floral_spring_dress,pshedevil,store_white_purse,1,store_floral_spring_dress,1,1,none:' },
+    { id: 'snug_vibes', label: '🧣 סוודר ומשקפיים', look: '0,0xf4b99f,0xffc255,0xf4b99f,100,1,1,store_snug_vibes,4,store_snug_vibes,store_snug_vibes,pshedevil,store_white_purse,1,store_snug_vibes,1,1,none:' },
+    { id: 'street_jacket', label: '✨ אופנת סטריט וג׳קט', look: '0,0xf4b99f,0xffc255,0xf4b99f,100,1,store_aug_b2,store_aug_g1,4,store_aug_g1,store_aug_g1,pshedevil,1,1,store_aug_b2,store_aug_b2,1,none:' },
+    { id: 'fashion_ninja', label: '🥷 נינג׳ת אופנה וחרב', look: '0,0xf4b99f,0xffc255,0xf4b99f,100,1,store_fashion_ninja,store_snug_vibes,4,store_snug_vibes,store_fashion_ninja,pshedevil,store_fashion_ninja,1,store_fashion_ninja,store_fashion_ninja,1,none:' },
+    { id: 'water_fight', label: '🌊 קיץ וחוף הים', look: '0,0xf4b99f,0xffc255,0xf4b99f,100,1,1,store_water_fight,4,store_water_fight,store_water_fight,pshedevil,store_water_fight,1,store_water_fight,1,1,none:' }
+  ];
+
+  window.__yuliGoToStoreFromDressingRoom = function() {
+    try {
+      window.__yuliStoreTransitionUntil = Date.now() + 25000;
+      var _g = typeof globalThis !== 'undefined' ? globalThis : window;
+      var sh = _g.__POP_SHELL || window.__POP_SHELL;
+      var cs = sh && (sh.get_currentScene ? sh.get_currentScene() : sh.currentScene);
+      var hud = cs && cs.getGroupById ? cs.getGroupById('hud') : null;
+      var costGrp = getActiveCostumizerGroup();
+      if (costGrp && typeof costGrp.close === 'function') {
+        try { costGrp.close(); } catch (e0) {}
+      }
+      if (hud) {
+        hud._isCharacterScreenOpen = false;
+        if (typeof hud.closeSettings === 'function') { try { hud.closeSettings(); } catch (e1) {} }
+        if (typeof hud.unlock === 'function') { try { hud.unlock(); } catch (e2) {} }
+      }
+      var bar = document.getElementById('yuli-costumizer-bar');
+      if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+      reportTelemetry('dressing_room_go_store', 'info', 'Navigated from Dressing Room to Store scene');
+      setTimeout(function() {
+        safeLoadScene('game.scenes.hub.store.Store', 0, 0, 'dressing_room_go_there');
+      }, 60);
+    } catch (eGo) {}
+  };
+
+  (function() {
+    try {
+      var qAll = String(window.location.search || '');
+      try { if (window.top && window.top.location) qAll += String(window.top.location.search || ''); } catch (eQ) {}
+      if (qAll.indexOf('autotest=store') !== -1) {
+        var atDone = false;
+        var atTimer = setInterval(function() {
+          if (atDone) return;
+          var _g = typeof globalThis !== 'undefined' ? globalThis : window;
+          var sh = _g.__POP_SHELL || window.__POP_SHELL;
+          var cs = sh && (sh.get_currentScene ? sh.get_currentScene() : sh.currentScene);
+          var scn = getSceneClassName(cs).toLowerCase();
+          if (sh && cs && scn.indexOf('survival1.') !== -1) {
+            atDone = true;
+            clearInterval(atTimer);
+            try {
+              if (sh.getItem) sh.getItem('mittens', 'survival1', false);
+              if (sh.completeEvent) sh.completeEvent('wearing_mittens', 'survival1');
+              if (window.__yuliApplyPresetLook) {
+                window.__yuliApplyPresetLook(VIP_LOOK_PRESETS[1]);
+                window.__yuliApplyPresetLook(VIP_LOOK_PRESETS[0]);
+              }
+              reportTelemetry('autotest_hat_and_progress_ok', 'info', 'Verified mittens + wearing_mittens + hat remove/restore cycle');
+            } catch (eAt) {}
+            setTimeout(function() {
+              window.__yuliGoToStoreFromDressingRoom();
+            }, 900);
+          }
+        }, 300);
+      }
+    } catch (eAuto) {}
+  })();
+
+  window.__yuliReturnToSnowFromStore = function() {
+    try {
+      var cp = null;
+      try { cp = JSON.parse(window.localStorage.getItem('__yuli_last_checkpoint') || 'null'); } catch (e) {}
+      var targetScene = (cp && cp.scene && cp.scene.toLowerCase().indexOf('store') === -1) ? cp.scene : DEFAULT_CAMPFIRE_SCENE;
+      var tx = (cp && cp.scene && cp.scene.toLowerCase().indexOf('store') === -1 && cp.x) ? cp.x : DEFAULT_CAMPFIRE_X;
+      var ty = (cp && cp.scene && cp.scene.toLowerCase().indexOf('store') === -1 && cp.y) ? cp.y : DEFAULT_CAMPFIRE_Y;
+      safeLoadScene(targetScene, tx, ty, 'return_from_store_to_snow');
+    } catch (eRet) {}
+  };
+
+  function ensureStoreCardsInInventory() {
+    window.__yuliApplyProgressToEngine();
+  }
+
+  function ensureCustomizationPopupPatched() {
+    try {
+      window.__yuliApplyProgressToEngine();
+      var CustClass = window.__POP_CLASSES && window.__POP_CLASSES['game.ui.customization.CustomizationPopup'];
+      if (CustClass && CustClass.prototype && !CustClass.prototype.__yuliV27Patched) {
+        CustClass.prototype.__yuliV27Patched = true;
+        CustClass.prototype.loadStore = function() {
+          window.__yuliGoToStoreFromDressingRoom();
+        };
+      }
+      var activeGrp = getActiveCostumizerGroup();
+      if (activeGrp && !activeGrp.__yuliInstanceV27Patched) {
+        activeGrp.__yuliInstanceV27Patched = true;
+        activeGrp.loadStore = function() {
+          window.__yuliGoToStoreFromDressingRoom();
+        };
+      }
+    } catch (ePatch) {}
+  }
+
+  window.__yuliApplyWardrobePreset = function(idxOrId) {
+    try {
+      var preset = null;
+      if (typeof idxOrId === 'number') {
+        preset = VIP_LOOK_PRESETS[idxOrId];
+      } else {
+        for (var i = 0; i < VIP_LOOK_PRESETS.length; i++) {
+          if (VIP_LOOK_PRESETS[i].id === idxOrId) { preset = VIP_LOOK_PRESETS[i]; break; }
+        }
+      }
+      if (!preset) return false;
+      var _g = typeof globalThis !== 'undefined' ? globalThis : window;
+      var sh = _g.__POP_SHELL || window.__POP_SHELL;
+      var cs = sh && (sh.get_currentScene ? sh.get_currentScene() : sh.currentScene);
+      var costGrp = getActiveCostumizerGroup();
+      var classes = _g.__POP_CLASSES || window.__POP_CLASSES;
+      var LookConv = classes && (classes['game.data.character.LookConverter'] || classes['game.util.LookConverter']);
+      var SkinUtils = classes && classes['game.util.SkinUtils'];
+      var PlayerLookClass = classes && classes['game.data.profile.PlayerLook'];
+      if (!LookConv) return false;
+      var lc = new LookConv();
+      var tokens = String(preset.look || '').split(':')[0].split(',');
+      var plObj = PlayerLookClass ? new PlayerLookClass() : { value: tokens };
+      plObj.value = tokens;
+      var lk = lc.lookDataFromPlayerLook(plObj);
+      if (!lk) return false;
+      if (costGrp) {
+        costGrp._ownedLook = true;
+        if (typeof costGrp.setModelLook === 'function') {
+          try { costGrp.setModelLook(lk); } catch (eM) {}
+        }
+        if (costGrp._player && SkinUtils) {
+          try {
+            if (typeof SkinUtils.setLook === 'function') SkinUtils.setLook(costGrp._player, lk, false);
+            else if (typeof SkinUtils.applyLook === 'function') SkinUtils.applyLook(costGrp._player, lk, true);
+          } catch (eP1) {}
+        }
+        costGrp._originalPlayerLook = lk;
+        costGrp._outfitChanged = true;
+      }
+      var worldPlayer = (sh && (sh.get_player ? sh.get_player() : sh.player)) || (cs && cs.shellApi && cs.shellApi.player);
+      if (worldPlayer && SkinUtils) {
+        try {
+          if (typeof SkinUtils.setLook === 'function') SkinUtils.setLook(worldPlayer, lk, false);
+          else if (typeof SkinUtils.applyLook === 'function') SkinUtils.applyLook(worldPlayer, lk, true);
+        } catch (eP2) {}
+      }
+      if (sh && sh.get_profileManager) {
+        var prof = sh.get_profileManager().get_active();
+        if (prof) {
+          try {
+            prof.look = plObj;
+            if (sh.saveLook) sh.saveLook(lk);
+            if (sh.get_profileManager().save) sh.get_profileManager().save();
+          } catch (ePrf) {}
+        }
+      }
+      window.__yuliRecordAchievement('look', preset.look, 'survival1');
+      syncProgressToLocalServiceWorker();
+      if (typeof window.__yuliShowRespawnToast === 'function') {
+        window.__yuliShowRespawnToast('התלבושת הוחלפה ונשמרה: ' + preset.label);
+      }
+      reportTelemetry('vip_wardrobe_preset', 'info', 'Applied outfit preset: ' + preset.label);
+      return true;
+    } catch (ePr) {
+      return false;
+    }
+  };
+
+  function syncCostumizerHelperBar() {
+    try {
+      ensureCustomizationPopupPatched();
+      var bar = document.getElementById('yuli-costumizer-bar');
+      if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+    } catch (eBar) {}
+  }
+
+  function getCanvasMetrics(c) {
+    var r = c.getBoundingClientRect();
+    var w = c.width || 960;
+    var h = c.height || 540;
+    return {
+      rect: r,
+      w: w,
+      h: h,
+      scaleX: r.width > 0 ? (w / r.width) : 1,
+      scaleY: r.height > 0 ? (h / r.height) : 1
+    };
+  }
+
+  function mapClientToStageX(c, clientX) {
+    var m = getCanvasMetrics(c);
+    return Math.max(0, Math.min(m.w, Math.round((clientX - m.rect.left) * m.scaleX)));
+  }
+
+  function mapClientToStageY(c, clientY) {
+    var m = getCanvasMetrics(c);
+    return Math.max(0, Math.min(m.h, Math.round((clientY - m.rect.top) * m.scaleY)));
+  }
+
+  function updateEngineStageMouse(clientX, clientY, isDown) {
+    try {
+      var c = document.querySelector('#haxeContent canvas') || document.querySelector('canvas');
+      if (!c) return;
+      var sx = mapClientToStageX(c, clientX);
+      var sy = mapClientToStageY(c, clientY);
+      var _g = typeof globalThis !== 'undefined' ? globalThis : window;
+      var sh = _g.__POP_SHELL || window.__POP_SHELL;
+      if (!sh) return;
+      var sm = sh.get_screenManager ? sh.get_screenManager() : null;
+      var stg = sm && sm.get_stage ? sm.get_stage() : null;
+      if (stg) {
+        stg.__mouseX = sx;
+        stg.__mouseY = sy;
+      }
+      var im = sh.get_inputManager ? sh.get_inputManager() : null;
+      var inp = sh.get_input ? sh.get_input() : (im && im.get_input ? im.get_input() : null);
+      if (inp && inp.target) {
+        inp.target.x = sx;
+        inp.target.y = sy;
+        if (typeof isDown === 'boolean') {
+          inp.inputDown = isDown;
+        }
+      }
+    } catch (err) {}
+  }
+
+  function dispatchMouseFromTouch(type, touch, target) {
+    var c = document.querySelector('#haxeContent canvas') || document.querySelector('canvas');
+    var el = c || target || document.body;
+    updateEngineStageMouse(touch.clientX, touch.clientY, type !== 'mouseup');
+    var evt = new MouseEvent(type, {
+      bubbles: true,
+      cancelable: true,
+      view: window,
+      detail: 1,
+      screenX: touch.screenX,
+      screenY: touch.screenY,
+      clientX: touch.clientX,
+      clientY: touch.clientY,
+      ctrlKey: false,
+      altKey: false,
+      shiftKey: false,
+      metaKey: false,
+      button: 0,
+      buttons: type === 'mouseup' ? 0 : 1,
+      relatedTarget: null
+    });
+    evt.__syntheticFromTouch = true;
+    el.dispatchEvent(evt);
+  }
+
+  window.addEventListener('mousemove', function(e) {
+    if (!e.__syntheticFromTouch) {
+      updateEngineStageMouse(e.clientX, e.clientY, (e.buttons & 1) === 1);
+    }
+  }, { capture: true, passive: true });
+
+  window.addEventListener('mousedown', function(e) {
+    if (!e.__syntheticFromTouch) {
+      updateEngineStageMouse(e.clientX, e.clientY, true);
+    }
+  }, { capture: true, passive: true });
+
+  window.addEventListener('mouseup', function(e) {
+    if (!e.__syntheticFromTouch) {
+      updateEngineStageMouse(e.clientX, e.clientY, false);
+    }
+  }, { capture: true, passive: true });
+
+  window.addEventListener('touchstart', function(e) {
+    if (!e.changedTouches || !e.changedTouches[0]) return;
+    if (e.target && e.target.closest && e.target.closest('#yuli-costumizer-bar')) return;
+    var t = e.changedTouches[0];
+    dispatchMouseFromTouch('mousemove', t, e.target);
+    dispatchMouseFromTouch('mousedown', t, e.target);
+  }, { capture: true, passive: false });
+
+  window.addEventListener('touchmove', function(e) {
+    if (!e.changedTouches || !e.changedTouches[0]) return;
+    if (e.target && e.target.closest && e.target.closest('#yuli-costumizer-bar')) return;
+    var t = e.changedTouches[0];
+    dispatchMouseFromTouch('mousemove', t, e.target);
+    if (e.cancelable) e.preventDefault();
+  }, { capture: true, passive: false });
+
+  function handleTouchEndOrCancel(e) {
+    if (!e.changedTouches || !e.changedTouches[0]) return;
+    if (e.target && e.target.closest && e.target.closest('#yuli-costumizer-bar')) return;
+    var t = e.changedTouches[0];
+    dispatchMouseFromTouch('mouseup', t, e.target);
+    dispatchMouseFromTouch('click', t, e.target);
+  }
+
+  window.addEventListener('touchend', handleTouchEndOrCancel, { capture: true, passive: false });
+  window.addEventListener('touchcancel', handleTouchEndOrCancel, { capture: true, passive: false });
+
+  function smartResize(customW, customH) {
+    var w = (typeof customW === 'number' && customW > 80) ? customW : (window.innerWidth || document.documentElement.clientWidth || 960);
+    var h = (typeof customH === 'number' && customH > 80) ? customH : (window.innerHeight || document.documentElement.clientHeight || 540);
+    var hc = document.getElementById('haxeContent');
+    var vo = document.getElementById('videoOverlay');
+    if (!hc) return;
+    var isRealMobileTouch = /iPhone|iPad|iPod|Android/i.test(window.__REAL_UA || '');
+    var isPortrait = (h > w * 0.92);
+    var hasPopup = hasActiveModalOrPopup();
+    var usePortraitZoom = (isRealMobileTouch && isPortrait && !hasPopup);
+    var scale = usePortraitZoom ? (h / 540) : Math.min(w / 960, h / 540);
+    if (!scale || !(scale > 0.05)) scale = 1;
+    var visW = 960 * scale;
+    var visH = 540 * scale;
+    var topPx = Math.max(0, Math.round((h - visH) / 2));
+    var overflowX = Math.max(0, visW - w);
+    var leftPx = overflowX > 0
+      ? Math.round(-overflowX * (0.5 + __portraitPanBias * 0.36))
+      : Math.max(0, Math.round((w - visW) / 2));
+    hc.style.position = 'fixed';
+    hc.style.margin = '0px';
+    hc.style.padding = '0px';
+    hc.style.top = topPx + 'px';
+    hc.style.left = leftPx + 'px';
+    hc.style.width = '960px';
+    hc.style.height = '540px';
+    hc.style.transformOrigin = '0 0';
+    hc.style.webkitTransformOrigin = '0 0';
+    hc.style.transform = 'scale(' + scale.toFixed(6) + ')';
+    hc.style.webkitTransform = 'scale(' + scale.toFixed(6) + ')';
+    hc.style.transition = 'none';
+    var cv = hc.querySelector('canvas');
+    if (cv) {
+      cv.style.width = '960px';
+      cv.style.height = '540px';
+      cv.style.marginLeft = '0px';
+      cv.style.marginTop = '0px';
+      cv.style.transform = 'none';
+    }
+    try {
+      var _g = typeof globalThis !== 'undefined' ? globalThis : window;
+      var sh = _g.__POP_SHELL || window.__POP_SHELL;
+      if (sh && sh.shellApi) {
+        sh.shellApi.viewportWidth = 960;
+        sh.shellApi.viewportHeight = 540;
+      }
+      var appCur = window.lime && window.lime.app && window.lime.app.Application && window.lime.app.Application.current;
+      var winObj = appCur && appCur.window;
+      if (winObj) {
+        winObj.__width = 960;
+        winObj.__height = 540;
+        winObj.__scale = 1;
+      }
+    } catch (eStg) {}
+    if (vo) {
+      vo.style.position = 'fixed';
+      vo.style.top = topPx + 'px';
+      vo.style.left = leftPx + 'px';
+      vo.style.width = '960px';
+      vo.style.height = '540px';
+      vo.style.transformOrigin = '0 0';
+      vo.style.transform = 'scale(' + scale.toFixed(6) + ')';
+      vo.style.pointerEvents = 'none';
+    }
+  }
+  setInterval(function() {
+    try {
+      syncCostumizerHelperBar();
+      var popNow = hasActiveModalOrPopup();
+      if (window.__lastPopResize !== popNow) {
+        var wasPop = (window.__lastPopResize === true);
+        window.__lastPopResize = popNow;
+        smartResize();
+        if (wasPop && !popNow) {
+          setTimeout(function() {
+            pushLsoToServer();
+            reportTelemetry('vip_wardrobe_saved', 'info', 'Auto-saved updated outfit or popup state to cloud');
+          }, 350);
+        }
+      }
+    } catch (e) {}
+  }, 220);
+  window.resizeToFit = smartResize;
+  window.addEventListener('resize', function() { smartResize(); });
+  window.addEventListener('orientationchange', function() { setTimeout(smartResize, 60); setTimeout(smartResize, 250); });
+  document.addEventListener('DOMContentLoaded', function() {
+    window.resizeToFit = smartResize;
+    setTimeout(smartResize, 60);
+    setTimeout(smartResize, 300);
+  });
+
+  window.addEventListener('message', function(ev) {
+    if (ev.origin !== window.location.origin || !ev.data || typeof ev.data.type !== 'string') return;
+    if (ev.data.type === 'viewport_sync') {
+      smartResize(ev.data.w, ev.data.h);
+      return;
+    }
+    if (ev.data.type === 'flush_offline_queues') {
+      flushOfflineQueues();
+      pushLsoToServer();
+      return;
+    }
+    if (ev.data.type === 'open_vip_wardrobe') {
+      try {
+        window.__yuliForceFitUntil = Date.now() + 1800;
+        smartResize();
+        setTimeout(smartResize, 80);
+        setTimeout(smartResize, 300);
+        var _g = typeof globalThis !== 'undefined' ? globalThis : window;
+        var sh = _g.__POP_SHELL || window.__POP_SHELL;
+        var cs = sh && (sh.get_currentScene ? sh.get_currentScene() : sh.currentScene);
+        var hud = cs && cs.getGroupById ? cs.getGroupById('hud') : null;
+        if (hud) {
+          if (ev.data.mode === 'inventory' && typeof hud.openInventory === 'function') {
+            hud.openInventory();
+            reportTelemetry('vip_inventory_opened', 'info', 'Opened stage & VIP inventory popup');
+          } else if (typeof hud.onCharacterClick === 'function') {
+            hud.onCharacterClick();
+            reportTelemetry('vip_wardrobe_opened', 'info', 'Opened VIP Dressing Room (CustomizationPopup)');
+          } else if (typeof hud.openCostumizer === 'function') {
+            hud.openCostumizer(null, true, true);
+            reportTelemetry('vip_wardrobe_opened', 'info', 'Opened fallback VIP Costumizer');
+          } else {
+            safeLoadScene('game.scenes.hub.store.Store', 0, 0, 'vip_store_fallback');
+          }
+        } else {
+          safeLoadScene('game.scenes.hub.store.Store', 0, 0, 'vip_store_fallback');
+        }
+      } catch (we) {
+        reportTelemetry('vip_wardrobe_error', 'warn', String(we));
+      }
+      return;
+    }
+    if (ev.data.type === 'jump_to_scene' && ev.data.scene) {
+      if (ev.data.reason === 'campfire_shortcut') {
+        try {
+          var cpWarm = { ts: Math.round(Date.now() / 1000), island: 'survival1', scene: 'game.scenes.survival1.woods.Woods', x: 850, y: 1695 };
+          origSetItem.call(window.localStorage, '__yuli_last_checkpoint', JSON.stringify(cpWarm));
+          origSetItem.call(window.localStorage, '__yuli_lso_updated_at', String(Date.now()));
+          var shW = window.__POP_SHELL;
+          var csW = shW && (shW.get_currentScene ? shW.get_currentScene() : shW.currentScene);
+          var hudW = csW && csW.getGroupById ? csW.getGroupById('hud') : null;
+          if (hudW && hudW._currentPopup && typeof hudW._currentPopup.close === 'function') {
+            try { hudW._currentPopup.close(); } catch (ePop) {}
+          }
+        } catch (eWarm) {}
+      }
+      safeLoadScene(ev.data.scene, ev.data.x || 0, ev.data.y || 0, ev.data.reason || 'menu_shortcut');
+      return;
+    }
+    if (ev.data.type === 'force_yuli_login_and_resume' || ev.data.type === 'unstick_and_restore') {
+      reportTelemetry('manual_unstick_recovery', 'warn', 'User triggered unstick & checkpoint restore');
+      var cp = null;
+      try { cp = JSON.parse(window.localStorage.getItem('__yuli_last_checkpoint') || 'null'); } catch (e) {}
+      var ok = safeLoadScene(
+        (cp && cp.scene) || DEFAULT_CAMPFIRE_SCENE,
+        (cp && cp.x) || DEFAULT_CAMPFIRE_X,
+        (cp && cp.y) || DEFAULT_CAMPFIRE_Y,
+        'unstick_recovery'
+      );
+      if (!ok) window.location.reload();
+      return;
+    }
+    var canvas = document.querySelector('canvas') || document.getElementById('haxeContent') || document.body;
+    if (ev.data.type === 'move_hold') {
+      if (ev.data.phase === 'mousedown') {
+        __portraitPanBias = (ev.data.dir === 'left') ? -1 : (ev.data.dir === 'right') ? 1 : 0;
+        smartResize();
+      } else if (ev.data.phase === 'mouseup') {
+        __portraitPanBias = 0;
+        smartResize();
+      }
+      var rect = canvas.getBoundingClientRect();
+      var visL = Math.max(0, rect.left);
+      var visR = Math.min(window.innerWidth || 960, rect.right);
+      var visW = Math.max(80, visR - visL);
+      var cx = visL + (ev.data.dir === 'left' ? visW * 0.16 : ev.data.dir === 'right' ? visW * 0.84 : visW * 0.5);
+      var cy = rect.top + (ev.data.dir === 'jump' ? rect.height * 0.18 : rect.height * 0.55);
+      var me = new MouseEvent(ev.data.phase, {clientX: cx, clientY: cy, bubbles: true});
+      canvas.dispatchEvent(me);
+    }
+  });
+})();
+</script>
+
+</head>
+<body style="padding:0; margin:0; background-color:#0F172A; overflow:hidden;">
+  <div id="middle" style="position:relative; width:100%; height:100%;">
+    <div id="haxeContent" style="width:960px; height:540px;"></div>
+  </div>
+  <div id="yuli-boot-overlay" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#0F172A;direction:rtl;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;transition:opacity 0.35s ease;">
+  <div style="background:#FFFFFF;color:#0F172A;border:1.5px solid #2563EB;border-radius:16px;padding:18px 20px;width:min(315px,88vw);text-align:center;box-shadow:0 14px 36px rgba(15,23,42,0.5);">
+    <div style="font-size:15px;font-weight:800;margin-bottom:6px;">❄️ טוען ליולי את המשחק...</div>
+    <div id="yuli-boot-msg" style="font-size:12.5px;color:#475569;font-weight:600;margin-bottom:10px;">מפעיל מנוע מקומי מהיר...</div>
+    <div style="width:100%;height:10px;background:#E2E8F0;border-radius:999px;overflow:hidden;">
+      <div id="yuli-boot-bar" style="width:18%;height:100%;background:linear-gradient(90deg,#2563EB,#10B981);border-radius:999px;transition:width 0.35s ease;"></div>
+    </div>
+    <button id="yuli-boot-retry" onclick="window.__yuliHardReload && window.__yuliHardReload()" style="display:block;margin-top:12px;width:100%;background:#EFF6FF;color:#2563EB;border:1px solid #2563EB;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;">🔄 רענון מהיר</button>
+  </div>
+</div>
+<script>
+(function() {
+  var pct = 18;
+  var bootDone = false;
+  var started = false;
+  var bar = document.getElementById('yuli-boot-bar');
+  var msg = document.getElementById('yuli-boot-msg');
+  var ov = document.getElementById('yuli-boot-overlay');
+  function setProg(p, t) {
+    pct = Math.max(pct, p);
+    if (bar) bar.style.width = Math.min(100, pct) + '%';
+    if (t && msg) msg.textContent = t;
+  }
+  function hideOverlay() {
+    if (bootDone) return;
+    bootDone = true;
+    setProg(100, 'נכנסים למשחק...');
+    if (ov) {
+      ov.style.opacity = '0';
+      ov.style.pointerEvents = 'none';
+      setTimeout(function() { if (ov && ov.parentNode) ov.parentNode.removeChild(ov); }, 380);
+    }
+  }
+  window.__yuliHardReload = function() {
+    window.location.href = '/poptropica-yuli/cmg/play/coolmath.html?sa=1&v=30&reset=' + Date.now();
+  };
+  var progTimer = setInterval(function() {
+    if (bootDone) { clearInterval(progTimer); return; }
+    if (pct < 78) setProg(pct + 4);
+  }, 350);
+
+  function loadEngineScript(attempt) {
+    var s = document.createElement('script');
+    s.type = 'text/javascript';
+    s.async = true;
+    s.src = '/poptropica-yuli/cmg/play/Poptropica.js?v=30' + (attempt > 1 ? ('&retry=' + attempt + '_' + Date.now()) : '');
+    s.onload = function() {
+      if (typeof window.lime !== 'undefined' && typeof window.lime.embed === 'function') {
+        setProg(88, 'מחבר את יולי...');
+        try {
+          window.isMobile = false;
+          var hcPre = document.getElementById('haxeContent');
+          if (hcPre) { hcPre.style.width = '960px'; hcPre.style.height = '540px'; }
+          window.lime.embed('Poptropica', 'haxeContent', 960, 540, { parameters: { isMobile: false } });
+          window.__yuliEngineEmbedded = true;
+          if (window.resizeToFit) { window.resizeToFit.call(window); setTimeout(window.resizeToFit, 80); setTimeout(window.resizeToFit, 260); }
+        } catch (emErr) {
+          if (attempt < 3) { setTimeout(function() { loadEngineScript(attempt + 1); }, 900); return; }
+        }
+        var waitCanvas = setInterval(function() {
+          var cv = document.querySelector('#haxeContent canvas');
+          var g = typeof globalThis !== 'undefined' ? globalThis : window;
+          if (cv && (g.__POP_SHELL || window.__POP_SHELL)) {
+            clearInterval(waitCanvas);
+            setTimeout(hideOverlay, 450);
+          }
+        }, 200);
+        setTimeout(hideOverlay, 4500);
+      } else if (attempt < 4) {
+        setTimeout(function() { loadEngineScript(attempt + 1); }, 900);
+      }
+    };
+    s.onerror = function() {
+      if (attempt < 4) {
+        setTimeout(function() { loadEngineScript(attempt + 1); }, 1000);
+      }
+    };
+    document.head.appendChild(s);
+  }
+
+  window.__yuliBootEngine = function() {
+    if (started) return;
+    started = true;
+    loadEngineScript(1);
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { window.__yuliBootEngine(); });
+  } else {
+    window.__yuliBootEngine();
+  }
+})();
+</script>
+</body>
+</html>

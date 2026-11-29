@@ -1,0 +1,95 @@
+		@font-face {
+			font-family: 'Alternate Gothic No1 D';
+			src: url('fonts/AlternateGotNo1D.eot?#iefix') format('embedded-opentype'),
+			url('fonts/AlternateGotNo1D.woff') format('woff'),
+			url('fonts/AlternateGotNo1D.ttf') format('truetype'),
+			url('fonts/AlternateGotNo1D.svg#Alternate%20Gothic%20No1%20D') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Billy Bold';
+			src: url('fonts/BillyBold.eot?#iefix') format('embedded-opentype'),
+			url('fonts/BillyBold.woff') format('woff'),
+			url('fonts/BillyBold.otf') format('truetype');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Billy Serif';
+			src: url('fonts/BillySerif.eot?#iefix') format('embedded-opentype'),
+			url('fonts/BillySerif.woff') format('woff'),
+			url('fonts/BillySerif.otf') format('truetype');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'CreativeBlock BB Regular';
+			src: url('fonts/CreativeBlockBB.eot?#iefix') format('embedded-opentype'),
+			url('fonts/CreativeBlockBB.woff') format('woff'),
+			url('fonts/CreativeBlockBB.otf') format('truetype');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'CreativeBlock BB';
+			src: url('fonts/CreativeBlockBB.eot?#iefix') format('embedded-opentype'),
+			url('fonts/CreativeBlockBB.woff') format('woff'),
+			url('fonts/CreativeBlockBB.ttf') format('truetype');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'GrilledCheese BTN Wide';
+			src: url('fonts/GrilledCheeseBTNWide.eot?#iefix') format('embedded-opentype'),
+			url('fonts/GrilledCheeseBTNWide.woff') format('woff'),
+			url('fonts/GrilledCheeseBTNWide.ttf') format('truetype'),
+			url('fonts/GrilledCheeseBTNWide.svg#GrilledCheese%20BTN%20Wide') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Modern Destronic';
+			src: url('fonts/ModernDestronic.eot?#iefix') format('embedded-opentype'),
+			url('fonts/ModernDestronic.woff') format('woff'),
+			url('fonts/ModernDestronic.ttf') format('truetype'),
+			url('fonts/ModernDestronic.svg#Modern%20Destronic') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Arial';
+			src: url('fonts/arial.eot?#iefix') format('embedded-opentype'),
+			url('fonts/arial.woff') format('woff'),
+			url('fonts/arial.ttf') format('truetype'),
+			url('fonts/arial.svg#Arial') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Arial Bold';
+			src: url('fonts/arialbd.eot?#iefix') format('embedded-opentype'),
+			url('fonts/arialbd.woff') format('woff'),
+			url('fonts/arialbd.ttf') format('truetype'),
+			url('fonts/arialbd.svg#Arial%20Bold') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'Arial Bold Italic';
+			src: url('fonts/arialbi.eot?#iefix') format('embedded-opentype'),
+			url('fonts/arialbi.woff') format('woff'),
+			url('fonts/arialbi.ttf') format('truetype'),
+			url('fonts/arialbi.svg#Arial%20Bold%20Italic') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
+		@font-face {
+			font-family: 'GhostKid AOE';
+			src: url('fonts/ghostkidaoe.eot?#iefix') format('embedded-opentype'),
+			url('fonts/ghostkidaoe.woff') format('woff'),
+			url('fonts/ghostkidaoe.ttf') format('truetype'),
+			url('fonts/ghostkidaoe.svg#GhostKid%20AOE') format('svg');
+			font-weight: normal;
+			font-style: normal;
+		}
